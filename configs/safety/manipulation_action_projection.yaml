@@ -1,0 +1,12 @@
+{
+  "schema_version": 1,
+  "name": "manipulation_normalized_action_projection_v1",
+  "action_abs_bound": 1.0,
+  "max_action_delta_per_transition": 0.25,
+  "constraints": [
+    "normalized_action_bound",
+    "action_rate_bound"
+  ],
+  "hardware_limit_claim_available": false,
+  "notes": "Runtime-only projection for normalized Factory and Franka task-space actions. It clips the action box and per-transition action change; it does not claim a calibrated joint-torque or hardware safety bound."
+}

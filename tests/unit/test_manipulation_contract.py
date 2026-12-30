@@ -20,9 +20,11 @@ from isaac_smoke import attach_physics_trace, configure_automate_data_cache, con
 
 
 class ManipulationContractTests(unittest.TestCase):
-    def test_catalog_contains_exact_requested_upstream_tasks(self):
-        self.assertEqual(len(TASKS), 5)
+    def test_catalog_contains_audited_and_formal_matrix_tasks(self):
+        self.assertEqual(len(TASKS), 7)
         self.assertEqual(TASKS["peg_insertion"].environment_id, "Isaac-Factory-PegInsert-Direct-v0")
+        self.assertEqual(TASKS["open_drawer"].environment_id, "Isaac-Open-Drawer-Franka-v0")
+        self.assertEqual(TASKS["stack_cube"].environment_id, "Isaac-Stack-Cube-Franka-v0")
         self.assertEqual(TASKS["automate_assembly"].environment_id, "Isaac-AutoMate-Assembly-Direct-v0")
         self.assertEqual(TASKS["wiping"].environment_id, "Wipe")
 

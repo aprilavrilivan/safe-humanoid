@@ -1,0 +1,37 @@
+{
+  "schema_version": 2,
+  "name": "velocity_load_hf_ppo_lagrangian_v1",
+  "method": "ppo_lagrangian",
+  "constraints": [
+    {
+      "name": "load",
+      "cost_signal": "normalized_squared_torque_load",
+      "cost_key": "torque_load",
+      "estimator": "rollout_mean_per_transition",
+      "average_cost_budget": 0.05
+    },
+    {
+      "name": "hf",
+      "cost_signal": "normalized_highpass_torque_energy",
+      "cost_key": "torque_hf",
+      "estimator": "rollout_mean_per_transition",
+      "average_cost_budget": 0.01
+    }
+  ],
+  "cost_critic": {
+    "gamma": 0.99,
+    "gae_lambda": 0.95,
+    "learning_rate": 0.001,
+    "loss_coefficient": 1.0
+  },
+  "lagrangian": {
+    "initial_value": 0.0,
+    "learning_rate": 0.05,
+    "max_value": 100.0
+  },
+  "policy_advantage": {
+    "formula": "reward_advantage_minus_lagrange_cost_advantage",
+    "normalize_after_combination": true
+  },
+  "notes": "Two independent constraints and Lagrange multipliers: transition torque load and causal high-frequency torque energy. Both provisional budgets require clean-PPO calibration before formal comparison."
+}

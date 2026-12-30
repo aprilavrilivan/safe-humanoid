@@ -29,6 +29,12 @@ def rolling_torque_rms_cost(env) -> torch.Tensor:
     return env.safe_humanoid_safety_buffer.time_cost()
 
 
+def transition_torque_load_cost(env) -> torch.Tensor:
+    """The versioned transition-local cost shared with PPO-Lagrangian."""
+
+    return env.safe_humanoid_time_cost_buffer.transition_components()["torque_load"]
+
+
 def high_band_motion_cost(env) -> torch.Tensor:
     """Nonnegative, normalized 25–100 Hz torque/speed-band proxy."""
 

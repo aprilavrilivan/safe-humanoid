@@ -1,0 +1,31 @@
+{
+  "schema_version": 1,
+  "name": "g1_joint_target_projection_v1",
+  "semantics": {
+    "action_type": "normalized_joint_position",
+    "target_mapping": "default_joint_position_plus_scale_times_action",
+    "torque_estimator": "implicit_pd_target_torque",
+    "policy_rate_hz": 50.0
+  },
+  "constraints": {
+    "normalized_action_abs_bound": 1.0,
+    "position_limit_source": "isaaclab_articulation_soft_joint_pos_limits",
+    "max_target_delta_rad_per_transition": 0.25,
+    "torque_limit_source": "isaaclab_articulation_joint_effort_limits",
+    "torque_soft_bound_fraction": 0.8
+  },
+  "allowed_modes": [
+    "position",
+    "position_target_rate",
+    "position_target_rate_torque"
+  ],
+  "constraint_priority_high_to_low": [
+    "joint_position_bound",
+    "normalized_action_bound",
+    "predicted_torque_bound",
+    "target_rate_bound"
+  ],
+  "projection_tolerance": 1e-06,
+  "hardware_limit_claim_available": false,
+  "notes": "Deterministic action-target projection for simulation research. Position, action scale, PD gains and effort limits must be read from the live Isaac Lab articulation and action term. The target-rate value and 0.8 effort fraction are provisional research choices. The PD torque estimate is not measured motor torque, target rate is not measured joint velocity, and none of these bounds is a calibrated Unitree G1 hardware safety limit."
+}

@@ -1,0 +1,31 @@
+{
+  "schema_version": 2,
+  "name": "manipulation_hf_ppo_lagrangian_v1",
+  "method": "ppo_lagrangian",
+  "constraints": [
+    {
+      "name": "hf",
+      "cost_signal": "normalized_highpass_torque_energy",
+      "cost_key": "torque_hf",
+      "estimator": "rollout_mean_per_transition",
+      "average_cost_budget": 0.01
+    }
+  ],
+  "cost_critic": {
+    "gamma": 0.99,
+    "gae_lambda": 0.95,
+    "learning_rate": 0.001,
+    "loss_coefficient": 1.0
+  },
+  "lagrangian": {
+    "initial_value": 0.05,
+    "learning_rate": 0.02,
+    "max_value": 20.0
+  },
+  "policy_advantage": {
+    "formula": "reward_advantage_minus_lagrange_cost_advantage",
+    "normalize_after_combination": true,
+    "normalize_costs_by_budget": true
+  },
+  "notes": "Pure causal high-frequency torque constraint. Cost targets, cost advantages and the dual gap are normalized by the independently calibrated Clean-PPO budget so the algorithm is invariant to the raw HF cost scale. The concrete budget must be calibrated before each formal task comparison."
+}

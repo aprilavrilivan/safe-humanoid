@@ -1,0 +1,37 @@
+{
+  "schema_version": 1,
+  "name": "velocity_time_safe_matrix_v1",
+  "scenarios": ["nominal", "aggressive", "abrupt", "push_recovery"],
+  "methods": [
+    {
+      "name": "clean_ppo",
+      "trainer": "reward_ppo",
+      "reward_profile": "clean",
+      "action_projection": "off"
+    },
+    {
+      "name": "transition_time_reward_ppo",
+      "trainer": "reward_ppo",
+      "reward_profile": "transition_time",
+      "action_projection": "off"
+    },
+    {
+      "name": "ppo_lagrangian",
+      "trainer": "ppo_lagrangian",
+      "reward_profile": "clean",
+      "action_projection": "off"
+    },
+    {
+      "name": "clean_ppo_projection",
+      "trainer": "reward_ppo",
+      "reward_profile": "clean",
+      "action_projection": "position_target_rate_torque"
+    }
+  ],
+  "evaluation": {
+    "action_projection": "training",
+    "physics_trace": true,
+    "video_scope": "within_task_selected_seed"
+  },
+  "notes": "Four-method time-domain comparison: clean PPO, aligned fixed reward penalty, PPO-Lagrangian, and clean PPO with action projection. transition_time reward PPO and PPO-Lagrangian share transition_torque_load_v1 exactly. Legacy rolling-window and frequency-reward PPO remain in the earlier study. The PPO-Lagrangian plus projection combination is excluded from the primary matrix."
+}

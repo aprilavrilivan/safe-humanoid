@@ -1,0 +1,24 @@
+{
+  "schema_version": 1,
+  "name": "transition_torque_load_v1",
+  "physics_sample_rate_hz": 120.0,
+  "policy_rate_hz": 15.0,
+  "physics_samples_per_transition": 8,
+  "torque_normalization": {
+    "source": "isaaclab_articulation_joint_effort_limits",
+    "soft_bound_fraction": 0.8,
+    "bound_kind": "simulation_research_bound"
+  },
+  "aggregation": {
+    "physics_samples": "mean",
+    "joints": "mean",
+    "temporal_scope": "current_policy_transition"
+  },
+  "primary_cost": "normalized_squared_torque_load",
+  "diagnostics": [
+    "torque_violation_fraction",
+    "torque_violation_severity"
+  ],
+  "hardware_limit_claim_available": false,
+  "notes": "Transition-local normalized squared actuator-torque load for manipulation. Factory runs at 120 Hz physics and 15 Hz policy rate; manager tasks replace these rates from the live environment. Bounds are simulation research bounds, not calibrated Franka hardware safety limits."
+}

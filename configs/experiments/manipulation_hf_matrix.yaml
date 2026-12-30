@@ -1,0 +1,31 @@
+{
+  "schema_version": 1,
+  "name": "manipulation_clean_vs_ppo_lagrangian_hf_v1",
+  "seeds": [0, 1, 2],
+  "methods": ["clean", "ppo_lagrangian_hf"],
+  "tasks": {
+    "peg_insertion": {"num_envs": 2048, "num_steps_per_env": 128, "max_iterations": 13},
+    "gear_meshing": {"num_envs": 2048, "num_steps_per_env": 128, "max_iterations": 13},
+    "nut_threading": {"num_envs": 2048, "num_steps_per_env": 128, "max_iterations": 13},
+    "open_drawer": {"num_envs": 4096, "num_steps_per_env": 96, "max_iterations": 400},
+    "stack_cube": {"num_envs": 512, "num_steps_per_env": 96, "max_iterations": 400}
+  },
+  "hf_budget_calibration": {
+    "source": "heldout_clean_ppo_mean_hf_cost_balanced_across_three_seeds",
+    "multiplier": 0.8,
+    "minimum": 1e-06
+  },
+  "evaluation": {
+    "num_envs": 128,
+    "episodes_per_env": 2,
+    "eval_seed": 10000
+  },
+  "execution": {
+    "max_parallel_train": 2,
+    "max_parallel_eval": 2,
+    "max_attempts": 2,
+    "launch_stagger_seconds": 12
+  },
+  "logger": "tensorboard",
+  "notes": "Factory budgets preserve the upstream 128x128x200 transition and minibatch-update budget using 2048 environments and 13 iterations. Drawer uses its upstream RSL-RL 4096x96x400 contract. Stack Cube uses the project-owned stack_dense_v1 reward with a documented 512x96x400 research budget. Clean and PPO-Lagrangian HF share the same policy, task reward, seed, simulator and training budget within each task."
+}

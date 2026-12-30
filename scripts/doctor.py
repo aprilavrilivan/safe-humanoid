@@ -107,6 +107,7 @@ def parse_flat_yaml(path: Path) -> dict[str, Any]:
         "isaac_lab_ref",
         "isaac_lab_commit",
         "rl_library",
+        "rsl_rl_version",
         "wandb_version",
         "official_task_id",
     }
@@ -453,6 +454,7 @@ class Doctor:
             "Isaac Sim": (("isaacsim",), str(self.config["isaac_sim_version"])),
             "PyTorch": (("torch",), str(self.config["torch_version"])),
             "torchvision": (("torchvision",), str(self.config["torchvision_version"])),
+            "RSL-RL": (("rsl-rl-lib", "rsl_rl"), str(self.config["rsl_rl_version"])),
             "Weights & Biases": (("wandb",), str(self.config["wandb_version"])),
         }
         for display_name, (aliases, expected) in expected_packages.items():

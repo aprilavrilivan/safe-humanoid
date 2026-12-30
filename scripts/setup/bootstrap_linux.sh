@@ -118,11 +118,12 @@ ISAAC_SIM_VERSION="$(require_config isaac_sim_version)"
 TORCH_VERSION="$(require_config torch_version)"
 TORCHVISION_VERSION="$(require_config torchvision_version)"
 NVIDIA_INDEX="$(require_config nvidia_python_index)"
-TORCH_INDEX="$(require_config torch_python_index)"
+TORCH_INDEX="${TORCH_INDEX_OVERRIDE:-$(require_config torch_python_index)}"
 ISAACLAB_REPOSITORY="$(require_config isaac_lab_repository)"
 ISAACLAB_REF="$(require_config isaac_lab_ref)"
 ISAACLAB_COMMIT="$(require_config isaac_lab_commit)"
 RL_LIBRARY="$(require_config rl_library)"
+RSL_RL_VERSION="$(require_config rsl_rl_version)"
 WANDB_VERSION="$(require_config wandb_version)"
 OFFICIAL_TASK_ID="$(require_config official_task_id)"
 VENV_DIR="$(resolve_project_path "$(require_config virtualenv_directory)")"
@@ -143,7 +144,7 @@ if [[ "${DRY_RUN}" -eq 1 ]]; then
 [DRY-RUN] Isaac Lab:        ${ISAACLAB_REF} (${ISAACLAB_COMMIT})
 [DRY-RUN] Isaac Lab path:   ${ISAACLAB_DIR}
 [DRY-RUN] Project package:  ${PROJECT_EXTENSION_DIR} (editable)
-[DRY-RUN] RL library:       ${RL_LIBRARY}
+[DRY-RUN] RL library:       ${RL_LIBRARY} ${RSL_RL_VERSION}
 [DRY-RUN] W&B SDK:          ${WANDB_VERSION}
 [DRY-RUN] Smoke-test task:  ${OFFICIAL_TASK_ID}
 [DRY-RUN] No files, packages, repositories, or system settings were changed.
@@ -211,12 +212,6 @@ uv pip install --python "${VENV_PYTHON}" \
     "isaacsim[all,extscache]==${ISAAC_SIM_VERSION}" \
     --extra-index-url "${NVIDIA_INDEX}"
 
-info "Installing CUDA PyTorch ${TORCH_VERSION} from ${TORCH_INDEX}."
-uv pip install --python "${VENV_PYTHON}" --upgrade \
-    "torch==${TORCH_VERSION}" \
-    "torchvision==${TORCHVISION_VERSION}" \
-    --index-url "${TORCH_INDEX}"
-
 ISAACLAB_PARENT="$(dirname -- "${ISAACLAB_DIR}")"
 mkdir -p "${ISAACLAB_PARENT}"
 
@@ -250,6 +245,27 @@ uv pip install --python "${VENV_PYTHON}" --no-build-isolation "flatdict==4.0.1"
 # shellcheck disable=SC1091
 source "${VENV_DIR}/bin/activate"
 "${ISAACLAB_DIR}/isaaclab.sh" --install "${RL_LIBRARY}"
+
+# The upstream extension installer resolves its dependencies from PyPI and can replace the
+# requested CUDA build with another wheel carrying the same public version (for example
+# 2.7.0+cu126 instead of 2.7.0+cu128). Reassert the pinned CUDA wheel only after every Isaac Lab
+# extension has been installed so the environment that doctor validates is deterministic.
+CUDA_LOCAL_TAG="${TORCH_INDEX##*/}"
+[[ "${CUDA_LOCAL_TAG}" == cu[0-9]* ]] || \
+    die "PyTorch index must end in a CUDA wheel tag, for example cu128: ${TORCH_INDEX}"
+info "Installing CUDA PyTorch ${TORCH_VERSION}+${CUDA_LOCAL_TAG} from ${TORCH_INDEX}."
+# The public version alone treats 2.7.0+cu126 as satisfying torch==2.7.0 and
+# leaves an RTX 5090 with an unsupported wheel. Pin the local CUDA tag too.
+uv pip install --python "${VENV_PYTHON}" --upgrade \
+    "torch==${TORCH_VERSION}+${CUDA_LOCAL_TAG}" \
+    "torchvision==${TORCHVISION_VERSION}+${CUDA_LOCAL_TAG}" \
+    --index-url "${TORCH_INDEX}"
+
+# RSL-RL's unconstrained dependency allows current TensorDict releases that
+# import PyTorch APIs introduced after 2.7. Keep the version tested with this
+# pinned Isaac Lab stack. --no-deps prevents a resolver from swapping CUDA
+# wheels again after the explicit pin above.
+uv pip install --python "${VENV_PYTHON}" --no-deps "tensordict==0.9.1"
 
 info "Installing the safe-humanoid extension in editable mode."
 uv pip install --python "${VENV_PYTHON}" --editable "${PROJECT_EXTENSION_DIR}"

@@ -5,13 +5,34 @@ from __future__ import annotations
 from isaaclab.managers import RewardTermCfg
 
 from safe_humanoid.reward_profiles import RewardProfile
+from safe_humanoid.safety.costs import TimeDomainCostConfig
+from safe_humanoid.tasks.manager_based.velocity.cost_runtime import (
+    apply_time_domain_cost_contract,
+)
 from safe_humanoid.tasks.manager_based.velocity.mdp import rewards
 from safe_humanoid.telemetry.online_safety import OnlineSafetyRecorderCfg
 
 
-def apply_reward_profile(env_cfg, profile: RewardProfile) -> None:
+def apply_reward_profile(
+    env_cfg,
+    profile: RewardProfile,
+    time_cost_config: TimeDomainCostConfig | None = None,
+) -> None:
     if profile.name == "clean":
         return
+    if profile.name == "transition_time":
+        if time_cost_config is None:
+            raise ValueError("transition_time reward requires a time-domain cost config")
+        if profile.cost_contract_name != time_cost_config.name:
+            raise ValueError("reward penalty and time-domain cost contracts do not match")
+        apply_time_domain_cost_contract(env_cfg, time_cost_config)
+        env_cfg.rewards.safety_cost = RewardTermCfg(
+            func=rewards.transition_torque_load_cost,
+            weight=profile.weight,
+        )
+        return
+    if time_cost_config is not None:
+        raise ValueError("legacy reward profiles do not accept a transition cost config")
     env_cfg.recorders = OnlineSafetyRecorderCfg()
     buffer_cfg = env_cfg.recorders.safety_buffer
     buffer_cfg.profile = profile.name

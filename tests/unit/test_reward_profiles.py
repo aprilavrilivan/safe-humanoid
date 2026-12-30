@@ -17,6 +17,9 @@ profiles = importlib.util.module_from_spec(SPEC)
 sys.modules[SPEC.name] = profiles
 SPEC.loader.exec_module(profiles)
 MANIFEST = ROOT / "configs" / "experiments" / "velocity_reward_ppo.yaml"
+TRANSITION_MANIFEST = (
+    ROOT / "configs" / "experiments" / "velocity_transition_time_reward.yaml"
+)
 
 
 class TestRewardProfiles(unittest.TestCase):
@@ -55,6 +58,22 @@ class TestRewardProfiles(unittest.TestCase):
             path.write_text(json.dumps(payload))
             with self.assertRaisesRegex(ValueError, "Nyquist"):
                 profiles.load_reward_profile("frequency", path)
+
+    def test_transition_profile_is_bound_to_the_cmdp_cost(self):
+        profile = profiles.load_transition_reward_profile(TRANSITION_MANIFEST)
+        self.assertEqual(profile.name, "transition_time")
+        self.assertEqual(profile.cost_contract_name, "transition_torque_load_v1")
+        self.assertEqual(profile.weight, -0.1)
+        self.assertIn(profile.name, profiles.TRAINING_REWARD_PROFILES)
+
+    def test_transition_profile_rejects_nonpositive_coefficient(self):
+        payload = json.loads(TRANSITION_MANIFEST.read_text())
+        with tempfile.TemporaryDirectory() as folder:
+            path = Path(folder) / "transition_reward.yaml"
+            payload["penalty_coefficient"] = 0.0
+            path.write_text(json.dumps(payload))
+            with self.assertRaisesRegex(ValueError, "positive"):
+                profiles.load_transition_reward_profile(path)
 
 
 if __name__ == "__main__":

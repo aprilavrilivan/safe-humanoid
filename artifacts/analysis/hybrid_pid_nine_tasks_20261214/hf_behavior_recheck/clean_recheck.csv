@@ -1,0 +1,4 @@
+task,seed,torque_clean_recheck_delta_pct,speed_clean_recheck_delta_pct
+nominal,0,0.0,0.0
+aggressive,0,0.0,0.0
+abrupt,0,0.0,0.0

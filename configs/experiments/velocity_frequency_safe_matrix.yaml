@@ -1,0 +1,45 @@
+{
+  "schema_version": 2,
+  "name": "velocity_frequency_safe_matrix_v1",
+  "scenarios": ["nominal", "aggressive", "abrupt", "push_recovery"],
+  "methods": [
+    {
+      "name": "clean_ppo",
+      "trainer": "reward_ppo",
+      "reward_profile": "clean",
+      "action_projection": "off",
+      "safe_rl_config": null,
+      "constraint_names": []
+    },
+    {
+      "name": "ppo_lagrangian",
+      "trainer": "ppo_lagrangian",
+      "reward_profile": "clean",
+      "action_projection": "off",
+      "safe_rl_config": "configs/experiments/velocity_time_safe_rl.yaml",
+      "constraint_names": ["load"]
+    },
+    {
+      "name": "ppo_lagrangian_hf",
+      "trainer": "ppo_lagrangian",
+      "reward_profile": "clean",
+      "action_projection": "off",
+      "safe_rl_config": "configs/experiments/velocity_hf_safe_rl.yaml",
+      "constraint_names": ["hf"]
+    },
+    {
+      "name": "ppo_lagrangian_load_hf",
+      "trainer": "ppo_lagrangian",
+      "reward_profile": "clean",
+      "action_projection": "off",
+      "safe_rl_config": "configs/experiments/velocity_load_hf_safe_rl.yaml",
+      "constraint_names": ["load", "hf"]
+    }
+  ],
+  "evaluation": {
+    "action_projection": "training",
+    "physics_trace": true,
+    "video_scope": "within_task_selected_seed"
+  },
+  "notes": "Frequency-domain ablation: clean PPO, load-only PPO-Lagrangian, causal high-frequency-only PPO-Lagrangian, and independent load plus high-frequency constraints. Reuse validated clean/load checkpoints when possible; run only the two new method names for the incremental 24-run batch."
+}

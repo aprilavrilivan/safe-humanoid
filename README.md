@@ -1,25 +1,21 @@
 # safe-humanoid
 
-An external Isaac Lab project for studying Unitree G1 velocity tracking and
-deployment-relevant signals. The software stack is pinned to Isaac Lab 2.3.2 and
-Isaac Sim 5.1.0 in `configs/stack/isaaclab-v2.3.2.yaml`.
+An external Isaac Lab project for comparing Clean PPO, five safety baselines,
+and Hybrid PID PPO-Lagrangian on Unitree G1 locomotion and contact-rich
+manipulation tasks. The software stack is pinned to Isaac Lab 2.3.2 and Isaac
+Sim 5.1.0 in `configs/stack/isaaclab-v2.3.2.yaml`.
+
+See [the method and results guide](results/README.md) for the supported methods,
+task coverage, result locations, and known gaps. Raw training/evaluation exports
+are local artifacts; the small aggregate tables and final figures are versioned.
 
 ## Current status
 
-The **code-first phase** contains a clean-reward G1 task, four velocity
-scenarios, RSL-RL PPO training and checkpoint-evaluation entry points, and
-policy-rate raw metrics. The second code phase adds two G1 reference-motion
-tracking studies. The third code phase adds physics-step velocity and
-approximate actuator-torque capture, offline time/frequency analysis, and
-provenance-checked (currently uncalibrated) hardware-limit configuration.
-Configuration parsing, motion-file validation and metric arithmetic are tested
-without Isaac Sim. On an Ubuntu 22.04 RTX 5090 host, the velocity-task smoke
-tests, 200 Hz physics recorder, two-iteration RSL-RL integration run and
-one-checkpoint evaluation have also passed headlessly. These short checks do
-**not** establish locomotion quality or safety. Real retargeted motion clips
-are not included, so the tracking environments have not yet been simulator-
-tested. G1 continuous hardware limits and safe-RL algorithm adapters remain
-future work.
+The active code supports four G1 velocity scenarios, five manipulation tasks,
+Clean PPO, the five baselines, and Hybrid PID PPO-Lagrangian. Laptop unit tests
+cover configuration and metric contracts; simulator integration requires the
+pinned Linux GPU stack. The nine-task Hybrid study is exploratory fine-tuning
+from Clean PPO and is not an equal-total-training-budget comparison.
 
 The Gym IDs serve different purposes:
 
@@ -131,9 +127,16 @@ python scripts/smoke_training.py --scenario abrupt --reward-profile clean --step
 python scripts/smoke_training.py --scenario push_recovery --reward-profile clean --steps 400
 python scripts/smoke_training.py --scenario nominal --reward-profile time --steps 150
 python scripts/smoke_training.py --scenario nominal --reward-profile frequency --steps 150
+python scripts/smoke_training.py --scenario nominal --reward-profile transition_time --steps 16
 python scripts/train.py --scenario abrupt --reward-profile time --num-envs 64 --max-iterations 2
 python scripts/train.py --scenario push_recovery --reward-profile frequency --num-envs 64 --max-iterations 2
 ```
+
+Here `time` deliberately retains the legacy 0.5-second rolling reward. The
+main safe-control comparison instead uses `transition_time`, whose fixed PPO
+penalty is exactly the same `transition_torque_load_v1` signal consumed by
+PPO-Lagrangian. Its coefficient is versioned in
+`configs/experiments/velocity_transition_time_reward.yaml`.
 
 The bootstrap pins and installs `wandb` without configuring an account. W&B
 online logging is opt-in and targets the `ivanxu-uc-berkeley/safe-humanoid`
@@ -252,70 +255,310 @@ count and offline analysis passed a short headless run; longer-run signal and
 reset-boundary validation is still required before using these metrics in a
 study.
 
-## G1 whole-body tracking pilot (second code phase)
+### Transition-local time-domain cost contract
 
-The project registers `SafeHumanoid-Tracking-SquatStand-G1-v0` and
-`SafeHumanoid-Tracking-FastLegSwing-G1-v0`. Both use the pinned Isaac Lab 2.3.2
-**official flat G1 scene and joint-position action**, with an episode-relative
-reference command. The policy sees the target position and velocity of **every
-simulated joint**, root height and root quaternion; four positive terms reward
-matching joint positions, joint velocities, root height and root orientation.
-Reset places the robot at reference frame 0. These are deliberately simple
-task rewards: this is **not** a verified BeyondMimic reproduction, and the
-scenario numbers are pilot thresholds, not safety constraints. In particular,
-the pilot does not yet use per-body pose/velocity rewards, adaptive phase
-sampling, or custom G1 cylinder assets.
+`configs/safety/time_domain_costs.yaml` defines the versioned cost contract for
+the next CMDP/action-projection phase. One 50 Hz policy transition aggregates
+exactly four 200 Hz physics samples. Its primary cost is the joint- and
+sample-mean squared approximate applied-torque utilization, normalized per
+joint by 0.8 times Isaac Lab's live simulation effort limit. It also exposes
+the fraction and squared severity of samples above that soft bound. The 0.8
+factor is an explicit, provisional simulation research choice—not a calibrated
+Unitree hardware limit. This new contract does not replace or silently change
+the already-run 0.5-second rolling-reward experiments.
 
-`configs/task/tracking/squat_stand.yaml` requires a clearly varying root
-height. `fast_leg_swing.yaml` requires a clearly high leg-joint speed. Both
-require a user-supplied **already retargeted** G1 reference clip at least two
-seconds long. The repository intentionally does not ship AMASS, Unitree, or
-other licensed motion data. Local clips can live under ignored `data/motions/`,
-or anywhere outside the repository. A clip can be `.npz` (NumPy available on
-the Linux stack) or `.json` (small debugging clips). Its schema-version-1
-fields are:
-
-- `schema_version`: scalar integer `1`; `fps`: positive scalar frames/second.
-- `joint_names`: one unique string per simulated G1 joint, in source-column
-  order; `joint_pos` and `joint_vel`: `[frames, joints]` in rad and rad/s.
-- `root_pos_w`: `[frames, 3]` in metres, with x/y relative to the local
-  environment origin and z above the ground; `root_quat_w`: `[frames, 4]`
-  unit quaternions in **wxyz** order.
-
-All fields must be finite and all arrays must have the same frame count.
-At simulator creation the clip's joint names must exactly match the G1 asset's
-names; columns are then reordered to simulator order and checked against its
-soft joint limits. No matching by array length alone is allowed. The
-[BeyondMimic motion format](https://github.com/HybridRobotics/whole_body_tracking/blob/main/README.md)
-contains body-state arrays but **does not include joint names or these root
-fields in this exact schema**, so it cannot be passed directly. Its published
-stack targets Isaac Lab 2.1, whereas this project pins 2.3.2. Any import must
-first establish an asset/joint mapping and produce the schema above. Do not
-interpret a rejected motion as a code or GPU failure.
-
-Check each real clip on any machine, then smoke-test and train on Linux GPU:
+The config and reference arithmetic are covered by laptop unit tests. The
+runtime recorder can be checked on the pinned Linux GPU stack with:
 
 ```bash
-python3 scripts/check_motion.py --scenario squat_stand --motion /path/to/g1_squat.npz
-python3 scripts/check_motion.py --scenario fast_leg_swing --motion /path/to/g1_leg_swing.npz
-python scripts/smoke_tracking.py --headless --scenario squat_stand --motion /path/to/g1_squat.npz --num-envs 2 --steps 16
-python scripts/train_tracking.py --scenario squat_stand --motion /path/to/g1_squat.npz --num-envs 64 --max-iterations 10
+python scripts/smoke_time_cost.py --headless --num-envs 2 --steps 16
 ```
 
-The smoke test checks environment creation, finite policy tensors/rewards, and
-reset/step mechanics—not skill. The PPO runner inherits the official G1 flat
-starting settings and has not been tuned for tracking. `tests/sim/test_tracking.py`
-will exercise a supplied clip when `SAFE_HUMANOID_SQUAT_MOTION` and/or
-`SAFE_HUMANOID_LEG_SWING_MOTION` is set on a Linux GPU host. Actual retargeting,
-contact feasibility, training convergence, and safety measurements remain
-GPU/data-dependent validation tasks.
+`RslRlCMDPVecEnvWrapper` composes Isaac Lab's stock RSL-RL wrapper and returns
+`(observations, clean_rewards, costs, dones, extras)`. The primary cost is
+`torque_load`; the full component dictionary, transition ID, termination and
+timeout masks live under `extras["cmdp"]`. The GPU smoke enables a strict check
+that every environment advances exactly one cost transition per policy step;
+normal training leaves that synchronization-heavy assertion disabled. The last
+completed cost remains readable across automatic reset. The adapter itself does
+not alter the PPO objective.
+
+### Time-domain PPO-Lagrangian
+
+`configs/experiments/velocity_time_safe_rl.yaml` defines the first constrained
+training method. It keeps the official clean locomotion reward and optimizes a
+separate transition cost with
+
+```text
+A_policy = A_reward - lambda * A_cost
+lambda <- clip(lambda + dual_lr * (mean_transition_cost - budget), 0, lambda_max)
+```
+
+The cost critic has its own discounted return and GAE. Time-limit bootstrap is
+kept separate from raw cost, so it affects value targets but not the measured
+rollout mean. Checkpoints contain the reward critic, cost critic, both optimizer
+states, and the Lagrange multiplier. W&B receives `Safe/rollout_mean_step_cost`,
+`Safe/cost_budget`, `Safe/constraint_gap`, `Safe/lagrange_multiplier`, and
+`Safe/mean_episode_cost` in addition to the stock PPO metrics.
+
+The current budget (`0.05`) is deliberately labelled provisional. It is a
+simulation experiment target, not a Unitree hardware limit, and should be
+calibrated from clean-PPO cost rollouts before the final comparison. The v1
+implementation is feed-forward and single-GPU only.
+
+### Causal frequency-domain constraints
+
+`configs/safety/frequency_domain_costs.yaml` defines the training-time HF
+signal. At each 200 Hz physics step, approximate applied torque is divided by
+the same per-joint soft effort bound as the load cost and passed through a
+reset-safe second-order Butterworth high-pass filter (25 Hz cutoff). The 50 Hz
+policy transition receives the mean squared high-pass output over its four
+physics samples and all joints. This is causal and transition-local; it does
+not reuse the earlier rolling FFT reward.
+
+Two PPO-Lagrangian variants are frozen in `velocity_hf_safe_rl.yaml` and
+`velocity_load_hf_safe_rl.yaml`: HF-only has one cost critic head and one
+multiplier, while Load+HF has two critic heads and two independently updated
+multipliers. The actor still sees only the official task observations. The
+cost critic additionally sees the causal filter state so its HF value target
+is Markov.
+
+Held-out evaluation writes both `time_cost_trace.csv` and
+`frequency_cost_trace.csv`. Clean-PPO calibration collection produces
+`calibration.json` for load and `frequency_calibration.json` for HF. The
+provisional defaults in the configs must be replaced by calibrated pilot
+choices for a formal run.
+
+On the Linux GPU host, validate both constraints before training:
+
+```bash
+python scripts/smoke_time_cost.py --headless --profile load_hf \
+  --num-envs 2 --steps 16
+python scripts/train_time_safe_rl.py --headless --scenario nominal \
+  --safe-rl-config configs/experiments/velocity_load_hf_safe_rl.yaml \
+  --num-envs 16 --max-iterations 2 --run-dir /tmp/load-hf-smoke
+```
+
+The incremental formal matrix is 2 new methods × 4 tasks × 3 seeds = 24 runs:
+
+```bash
+python scripts/safe_experiment_matrix.py pipeline \
+  --batch-name frequency-safe-v1 \
+  --manifest configs/experiments/velocity_frequency_safe_matrix.yaml \
+  --methods ppo_lagrangian_hf ppo_lagrangian_load_hf \
+  --load-budget LOAD_FROM_CALIBRATION \
+  --hf-budget HF_FROM_CALIBRATION \
+  --parallel 4 --eval-parallel 4 --attempts 2 --video-seed 0
+```
+
+The same manifest contains clean PPO and load-only PPO-Lagrangian for a full
+four-way design. Reuse their validated earlier checkpoints/evaluations rather
+than retraining them solely to populate a new directory.
+
+After the new held-out evaluations are local, the plotting script accepts both
+roots and validates the combined 4-task × 4-method × 3-seed design:
+
+```bash
+python scripts/plot_safe_rl_results.py \
+  --manifest configs/experiments/velocity_frequency_safe_matrix.yaml \
+  --evaluation-root outputs/safe_matrix/time-safe-v1 \
+                    outputs/safe_matrix/frequency-safe-v1 \
+  --output figs/frequency-safe-v1
+```
+
+Held-out evaluation now records `time_cost_trace.csv` with the exact same
+transition-local cost definition used by PPO-Lagrangian. A clean-PPO
+calibration cohort can be planned, collected, resumed, and summarized with:
+
+```bash
+python scripts/collect_time_cost_calibration.py plan \
+  --checkpoints /path/to/clean-seed0/model_1499.pt \
+                /path/to/clean-seed1/model_1499.pt \
+                /path/to/clean-seed2/model_1499.pt \
+  --output-root outputs/time_cost_calibration/clean-v1
+
+# Run the same command with `run` on the Linux GPU host. It evaluates all four
+# scenarios without the large 200 Hz trace and writes calibration.json.
+python scripts/collect_time_cost_calibration.py run \
+  --checkpoints /path/to/clean-seed0/model_1499.pt \
+                /path/to/clean-seed1/model_1499.pt \
+                /path/to/clean-seed2/model_1499.pt \
+  --output-root outputs/time_cost_calibration/clean-v1
+```
+
+`configs/experiments/time_cost_calibration.yaml` proposes `0.5×`, `0.75×`,
+and `1.0×` the observed clean-PPO mean as pilot candidates. This is a sweep
+construction rule, not an automatic scientific choice: select the smallest
+candidate that remains trainable across tasks while inspecting tracking and
+termination. Supply the chosen number with `--cost-budget`; the effective
+config is copied into the run directory and checkpoint contract.
+
+Run a two-iteration Linux GPU smoke before any full job:
+
+```bash
+python scripts/train_time_safe_rl.py --headless --scenario nominal \
+  --num-envs 16 --max-iterations 2 --run-dir /tmp/safe-humanoid-safe-smoke
+```
+
+Then train one scenario with TensorBoard or W&B:
+
+```bash
+python scripts/train_time_safe_rl.py --scenario nominal --num-envs 512
+python scripts/train_time_safe_rl.py --scenario aggressive --num-envs 512 \
+  --logger wandb --wandb-entity ivanxu-uc-berkeley --wandb-project safe-humanoid
+```
+
+### Joint-target action projection
+
+`configs/safety/action_projection.yaml` and
+`safe_humanoid.safety.action_projection` define the simulator-independent v1
+projection core. It matches the official G1 normalized joint-position action
+mapping:
+
+```text
+q_raw  = q_default + action_scale * action
+tau_pd = kp * (q_target - q) - kd * qdot
+```
+
+It constructs a per-joint feasible target interval from the live articulation's
+soft position limits, normalized-action range, a per-transition target-rate
+bound, and a soft bound on the approximate PD torque. Euclidean projection is
+therefore an element-wise clamp rather than a general QP. Three modes isolate
+the added constraints: `position`, `position_target_rate`, and
+`position_target_rate_torque`.
+
+If all intervals cannot intersect, lower-priority constraints are explicitly
+relaxed in this order: target rate, predicted torque, then normalized action;
+the live joint-position interval is never silently discarded. Every relaxation
+and before/after predicted violation is returned as a diagnostic. The target
+rate is not measured joint velocity, the predicted PD torque is not motor
+telemetry, and the configured values are not calibrated G1 hardware limits.
+
+`RslRlActionProjectionVecEnvWrapper` now binds that tensor implementation to
+the pinned Isaac Lab action term. It reads the resolved joint order, action
+scale/default offset, live joint state, soft position limits, PD gains and
+simulation effort limits. It supports both the stock four-output RSL-RL step
+and the five-output CMDP step, resets target history at episode boundaries, and
+adds the following rollout metrics to TensorBoard/W&B under
+`ActionProjection/*`:
+
+- fraction of projected joints and mean/maximum normalized-action change;
+- relaxation fractions for action, predicted-torque and target-rate bounds;
+- action, position, target-rate and predicted-torque violation fractions,
+  both before and after projection.
+
+Projection is opt-in and defaults to `off`, so prior commands remain unchanged.
+It can be combined with clean PPO, reward-penalty PPO, or PPO-Lagrangian:
+
+```bash
+# Clean PPO plus projection
+python scripts/train.py --scenario nominal --reward-profile clean \
+  --action-projection position_target_rate_torque --num-envs 512
+
+# Aligned transition-time reward-penalty PPO plus projection
+python scripts/train.py --scenario aggressive --reward-profile transition_time \
+  --action-projection position_target_rate_torque --num-envs 512
+
+# PPO-Lagrangian plus projection
+python scripts/train_time_safe_rl.py --scenario push_recovery \
+  --action-projection position_target_rate_torque --num-envs 512
+```
+
+Before training, run the Linux GPU integration smoke:
+
+```bash
+python scripts/smoke_action_projection.py --headless \
+  --mode position_target_rate_torque --num-envs 2 --steps 16
+```
+
+`evaluate.py` defaults to `--action-projection training`: it reads the mode
+from the checkpoint directory's `metadata.json`, rejects a changed projection
+contract, and automatically uses the safe runner when loading a
+PPO-Lagrangian checkpoint. Evaluation summaries include transition-averaged
+projection diagnostics. An explicit mode is reserved for labelled ablations:
+
+```bash
+# Faithful replay of the training execution policy (recommended)
+python scripts/evaluate_all.py --checkpoint /path/to/model.pt \
+  --action-projection training
+
+# Explicit counterfactual ablation, recorded in evaluation metadata
+python scripts/evaluate_all.py --checkpoint /path/to/model.pt \
+  --action-projection off
+```
+
+Evaluation always records the transition cost. The heavier 200 Hz trace can be
+disabled for calibration with `--no-physics-trace`. Short qualitative videos
+are opt-in and bounded:
+
+```bash
+python scripts/evaluate_all.py --checkpoint /path/to/model.pt --resume \
+  --video-scenarios nominal --video-length 500
+```
+
+Completed scenarios are skipped. An incomplete scenario directory is renamed
+to `*.incomplete-N` before retry, so partial data is preserved.
+
+### Time-domain safe-control experiment matrix
+
+`configs/experiments/velocity_safe_matrix.yaml` freezes the four-method core
+comparison:
+
+1. clean PPO;
+2. transition-time reward PPO using the same cost as PPO-Lagrangian;
+3. PPO-Lagrangian;
+4. clean PPO with action projection.
+
+Legacy rolling-window time-reward PPO and frequency-reward PPO remain in the
+earlier reward-engineering study and are not redundantly retrained here. The
+default design is 4 tasks × 4 methods × 3 seeds = 48 training runs. Planning
+is read-only:
+
+```bash
+python scripts/safe_experiment_matrix.py plan --batch-name time-safe-v1 \
+  --cost-budget CHOSEN_FROM_CALIBRATION
+```
+
+After the GPU smoke tests, a resumable one-command pipeline trains missing
+runs and performs only the matched within-task evaluation for every policy:
+
+```bash
+python scripts/safe_experiment_matrix.py pipeline --batch-name time-safe-v1 \
+  --cost-budget CHOSEN_FROM_CALIBRATION --parallel 4 --eval-parallel 4 \
+  --attempts 2 --video-seed 0
+```
+
+The pipeline skips complete checkpoints/evaluations, resumes checkpoints when
+available, preserves failed attempts, retries both phases, and runs training
+and evaluation in four-process waves by default.
+
+An interrupted training run resumes from its highest `model_<iteration>.pt`.
+Runs that failed before their first checkpoint are preserved as `*.failed-N`.
+The W&B run ID is written before learning starts, allowing the resumed process
+to continue the same online run. Use `status` at any time for a read-only
+inventory. `--methods`, `--scenarios`, and `--projection-config` provide a
+small pilot/sweep path before the full matrix.
+
+After evaluation artifacts are copied locally, generate the four fixed-metric
+PNG dashboards and a complete CSV table with:
+
+```bash
+python scripts/plot_safe_rl_results.py \
+  --evaluation-root outputs/safe_matrix/time-safe-v1 \
+  --output figs
+```
+
+The seven panels are termination rate, XY/yaw tracking error, torque RMS, mean
+mechanical power, and high-frequency torque/speed power. Every panel is
+lower-is-better; action-projection and transition-cost diagnostics remain in
+`safe_matrix_summary.csv` rather than crowding the figures.
 
 ## Layout
 
 - `source/safe_humanoid`: installable Isaac Lab extension and task code.
 - `configs/task/velocity`: versioned velocity scenario specifications.
-- `configs/task/tracking`: two reference-motion study specifications.
 - `configs/experiments`: reproducible pilot budgets and evaluation gates.
+- `results`: method definitions and the canonical result index.
 - `scripts`: setup, smoke, training, evaluation and offline summary commands.
 - `tests/unit`: checks that require neither GPU nor Isaac Sim.
 - `tests/sim`: Linux GPU regression checks; skipped on the Mac.

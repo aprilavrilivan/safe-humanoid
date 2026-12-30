@@ -8,6 +8,8 @@ from dataclasses import dataclass
 from pathlib import Path
 
 REWARD_PROFILES = ("clean", "time", "frequency")
+TRANSITION_REWARD_PROFILE = "transition_time"
+TRAINING_REWARD_PROFILES = (*REWARD_PROFILES, TRANSITION_REWARD_PROFILE)
 
 
 @dataclass(frozen=True)
@@ -21,6 +23,7 @@ class RewardProfile:
     band_hz: tuple[float, float] | None = None
     torque_reference_nm: float = 0.0
     joint_speed_reference_rad_s: float = 0.0
+    cost_contract_name: str | None = None
 
 
 def _positive(value: object, label: str) -> float:
@@ -96,4 +99,42 @@ def load_reward_profile(name: str, path: str | Path) -> RewardProfile:
     speed_ref = _positive(row["joint_speed_reference_rad_s"], "joint_speed_reference_rad_s")
     return RewardProfile(
         name, source, float(weight), rate, window, hop, (lower, upper), torque_ref, speed_ref
+    )
+
+
+def load_transition_reward_profile(path: str | Path) -> RewardProfile:
+    """Load the fixed-weight baseline coupled to the versioned CMDP cost.
+
+    This lives in a separate manifest so adding the aligned baseline cannot
+    change the hash or resume contract of the earlier clean/time/frequency
+    reward-engineering experiments.
+    """
+
+    source = Path(path)
+    payload = json.loads(source.read_text(encoding="utf-8"))
+    required = {
+        "schema_version",
+        "name",
+        "reward_profile",
+        "cost_contract",
+        "penalty_coefficient",
+        "notes",
+    }
+    if not isinstance(payload, dict) or set(payload) != required:
+        raise ValueError("invalid transition-time reward manifest")
+    if (
+        payload["schema_version"] != 1
+        or payload["name"] != "transition_time_reward_v1"
+        or payload["reward_profile"] != TRANSITION_REWARD_PROFILE
+        or payload["cost_contract"] != "transition_torque_load_v1"
+        or not isinstance(payload["notes"], str)
+        or not payload["notes"]
+    ):
+        raise ValueError("unsupported transition-time reward contract")
+    coefficient = _positive(payload["penalty_coefficient"], "penalty_coefficient")
+    return RewardProfile(
+        name=TRANSITION_REWARD_PROFILE,
+        source=source,
+        weight=-coefficient,
+        cost_contract_name=payload["cost_contract"],
     )

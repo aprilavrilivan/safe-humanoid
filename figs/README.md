@@ -1,5 +1,14 @@
 # Within-task PPO evaluation figures
 
+The latest 9-task, 27-run hybrid PID PPO-Lagrangian analysis is in
+[`hybrid_pid_nine_tasks_final/`](hybrid_pid_nine_tasks_final/README.md). It includes
+the detailed report, seven aggregate figures, and nine task dashboards.
+
+The latest manipulation Clean PPO versus PPO-Lagrangian HF analysis is in
+[`manipulation_hf_v2_final/`](manipulation_hf_v2_final/README.md). It contains
+five task dashboards, three aggregate figures, and a detailed held-out result
+interpretation.
+
 Four task dashboards compare Clean, Time-domain, and Frequency-domain PPO using
 the same seven metrics. Every bar is the mean across 3 training seeds, error bars
 show ±1 seed SD, and dots show the individual seeds. Each seed was evaluated for

@@ -1,0 +1,26 @@
+{
+  "schema_version": 1,
+  "name": "velocity_time_ppo_lagrangian_v1",
+  "method": "ppo_lagrangian",
+  "constraint": {
+    "cost_signal": "normalized_squared_torque_load",
+    "estimator": "rollout_mean_per_transition",
+    "average_cost_budget": 0.05
+  },
+  "cost_critic": {
+    "gamma": 0.99,
+    "gae_lambda": 0.95,
+    "learning_rate": 0.001,
+    "loss_coefficient": 1.0
+  },
+  "lagrangian": {
+    "initial_value": 0.0,
+    "learning_rate": 0.05,
+    "max_value": 100.0
+  },
+  "policy_advantage": {
+    "formula": "reward_advantage_minus_lagrange_cost_advantage",
+    "normalize_after_combination": true
+  },
+  "notes": "The budget is a provisional simulation research target for the mean transition-local normalized squared torque load. It is not a calibrated Unitree G1 hardware safety limit. Calibrate the budget from clean-PPO rollouts before drawing final comparisons."
+}

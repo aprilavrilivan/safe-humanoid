@@ -1,0 +1,40 @@
+{
+  "schema_version": 2,
+  "name": "manipulation_clean_vs_ppo_lagrangian_hf_v2",
+  "seeds": [0, 1, 2],
+  "methods": ["clean", "ppo_lagrangian_hf"],
+  "tasks": {
+    "peg_insertion": {"num_envs": 512, "num_steps_per_env": 128, "max_iterations": 50},
+    "gear_meshing": {"num_envs": 512, "num_steps_per_env": 128, "max_iterations": 50},
+    "nut_threading": {"num_envs": 512, "num_steps_per_env": 128, "max_iterations": 50},
+    "open_drawer": {"num_envs": 4096, "num_steps_per_env": 96, "max_iterations": 400},
+    "stack_cube": {"num_envs": 1024, "num_steps_per_env": 96, "max_iterations": 600}
+  },
+  "checkpoint_selection": {
+    "num_envs": 32,
+    "episodes_per_env": 1,
+    "eval_seed": 9000,
+    "criterion": "success_rate_then_mean_episode_return"
+  },
+  "hf_budget_calibration": {
+    "source": "selected_clean_checkpoint_on_separate_calibration_seed",
+    "multiplier": 0.9,
+    "minimum": 1e-06,
+    "num_envs": 128,
+    "episodes_per_env": 1,
+    "eval_seed": 9500
+  },
+  "evaluation": {
+    "num_envs": 128,
+    "episodes_per_env": 2,
+    "eval_seed": 10000
+  },
+  "execution": {
+    "max_parallel_train": 2,
+    "max_parallel_eval": 2,
+    "max_attempts": 2,
+    "launch_stagger_seconds": 12
+  },
+  "logger": "tensorboard",
+  "notes": "V2 validates direct-environment physics-substep HF sampling and adds budget-scale normalization so small raw Factory costs produce meaningful critic and dual updates. Factory uses the same 3.2768M transitions as upstream but 50 on-policy updates instead of 13. Drawer retains the upstream timeout-only training MDP. Stack uses staged grasp/lift/place/release reward v2. Checkpoints are selected on validation seed 9000, budgets are calibrated on seed 9500, and final metrics use heldout seed 10000. Clean and PPO-Lagrangian HF remain matched within each task."
+}

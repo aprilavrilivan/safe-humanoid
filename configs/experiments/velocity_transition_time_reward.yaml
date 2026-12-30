@@ -1,0 +1,8 @@
+{
+  "schema_version": 1,
+  "name": "transition_time_reward_v1",
+  "reward_profile": "transition_time",
+  "cost_contract": "transition_torque_load_v1",
+  "penalty_coefficient": 0.1,
+  "notes": "Fixed-weight PPO baseline using exactly the same transition-local normalized squared torque cost as PPO-Lagrangian. The coefficient is a provisional research hyperparameter and must be reported or tuned without using held-out test results. The legacy 0.5-second rolling-torque reward remains available as reward profile 'time'."
+}

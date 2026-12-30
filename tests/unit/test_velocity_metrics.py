@@ -66,11 +66,16 @@ class TestVelocityMetrics(unittest.TestCase):
                 "push_fired": True,
             }
             writer.record(row)
-            summary = writer.close()
+            summary = writer.close({
+                "projection_samples": 1,
+                "mean_projection_fraction": 0.25,
+            })
             self.assertEqual(summary["samples"], 1)
             self.assertEqual(summary["terminations"], 1)
             self.assertEqual(summary["timeouts"], 0)
             self.assertEqual(summary["pushes"], 1)
+            self.assertEqual(summary["projection_samples"], 1)
+            self.assertEqual(summary["mean_projection_fraction"], 0.25)
             saved = json.loads((Path(folder) / "run" / "summary.json").read_text())
             self.assertEqual(saved, summary)
             report = Path(folder) / "comparison.csv"

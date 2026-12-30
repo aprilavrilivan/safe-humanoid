@@ -1,0 +1,27 @@
+{
+  "schema_version": 1,
+  "name": "causal_torque_highpass_v1",
+  "physics_sample_rate_hz": 120.0,
+  "policy_rate_hz": 15.0,
+  "physics_samples_per_transition": 8,
+  "torque_normalization": {
+    "source": "isaaclab_articulation_joint_effort_limits",
+    "soft_bound_fraction": 0.8,
+    "bound_kind": "simulation_research_bound"
+  },
+  "filter": {
+    "type": "butterworth_highpass",
+    "order": 2,
+    "cutoff_hz": 15.0
+  },
+  "reset_initialization": "first_sample_steady_state_zero_output",
+  "aggregation": {
+    "physics_samples": "mean",
+    "joints": "mean",
+    "temporal_scope": "current_policy_transition"
+  },
+  "primary_cost": "normalized_highpass_torque_energy",
+  "runtime_cost_key": "torque_hf",
+  "hardware_limit_claim_available": false,
+  "notes": "Causal transition-local torque HF research cost for the 120 Hz Factory and AutoMate physics loop. The 15 Hz cutoff is provisional and must be reported as a research choice rather than a hardware safety threshold."
+}

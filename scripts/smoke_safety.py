@@ -34,8 +34,12 @@ try:
     from isaaclab_tasks.utils import parse_env_cfg
 
     from safe_humanoid.safety.analysis import analyze_run
+    from safe_humanoid.safety.costs import load_time_domain_cost_config
     from safe_humanoid.tasks.manager_based.velocity.config.g1 import CLEAN_TASK_ID
-    from safe_humanoid.telemetry.physics_recorder import PhysicsRecorderManagerCfg
+    from safe_humanoid.tasks.manager_based.velocity.cost_runtime import (
+        configure_time_domain_cost_recorder,
+    )
+    from safe_humanoid.telemetry.evaluation_recorder import FullSafetyEvaluationRecorderCfg
     from safe_humanoid.telemetry.physics_trace import read_physics_trace
 
     output_dir = args.output_dir or ROOT / "outputs" / "smoke_safety" / datetime.now().strftime(
@@ -43,7 +47,11 @@ try:
     )
     env_cfg = parse_env_cfg(CLEAN_TASK_ID, device=args.device, num_envs=args.num_envs)
     env_cfg.seed = args.seed
-    env_cfg.recorders = PhysicsRecorderManagerCfg()
+    env_cfg.recorders = FullSafetyEvaluationRecorderCfg()
+    cost_config = load_time_domain_cost_config(
+        ROOT / "configs" / "safety" / "time_domain_costs.yaml"
+    )
+    configure_time_domain_cost_recorder(env_cfg.recorders, cost_config)
     env_cfg.recorders.physics_trace.output_dir = str(output_dir)
     # A zero-action robot may reset often; the smoke test must still record every step.
     env_cfg.recorders.physics_trace.max_episodes_per_env = args.steps + 1
@@ -57,6 +65,11 @@ try:
         with torch.inference_mode():
             for _ in range(args.steps):
                 env.step(actions)
+        cost_components = env.unwrapped.safe_humanoid_time_cost_buffer.transition_components()
+        if not torch.all(cost_components["transition_id"] == args.steps):
+            raise AssertionError("combined evaluation recorder missed a cost transition")
+        if not torch.all(torch.isfinite(cost_components["torque_load"])):
+            raise AssertionError("combined evaluation recorder produced non-finite cost")
     finally:
         if env is not None:
             env.close()
@@ -73,6 +86,7 @@ try:
         raise AssertionError("default hardware limits must remain uncalibrated")
     print(
         f"[PASS] {len(samples)} physics samples at {metadata['sample_rate_hz']:g} Hz; "
+        f"{args.steps} time-cost transitions per environment; "
         f"offline summary: {output_dir / 'safety_summary.json'}"
     )
 finally:

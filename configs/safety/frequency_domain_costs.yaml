@@ -1,0 +1,27 @@
+{
+  "schema_version": 1,
+  "name": "causal_torque_highpass_v1",
+  "physics_sample_rate_hz": 200.0,
+  "policy_rate_hz": 50.0,
+  "physics_samples_per_transition": 4,
+  "torque_normalization": {
+    "source": "isaaclab_articulation_joint_effort_limits",
+    "soft_bound_fraction": 0.8,
+    "bound_kind": "simulation_research_bound"
+  },
+  "filter": {
+    "type": "butterworth_highpass",
+    "order": 2,
+    "cutoff_hz": 25.0
+  },
+  "reset_initialization": "first_sample_steady_state_zero_output",
+  "aggregation": {
+    "physics_samples": "mean",
+    "joints": "mean",
+    "temporal_scope": "current_policy_transition"
+  },
+  "primary_cost": "normalized_highpass_torque_energy",
+  "runtime_cost_key": "torque_hf",
+  "hardware_limit_claim_available": false,
+  "notes": "Causal transition-local research cost. A reset-safe second-order Butterworth high-pass filter runs at 200 Hz on torque divided by 0.8 times each live simulation joint effort limit. Each 50 Hz transition receives the mean squared high-pass output over four physics samples and all joints. The 25 Hz cutoff isolates oscillatory torque above one quarter of Nyquist; it is a research choice, not a hardware safety threshold."
+}

@@ -1,0 +1,24 @@
+{
+  "schema_version": 1,
+  "name": "transition_torque_load_v1",
+  "physics_sample_rate_hz": 200.0,
+  "policy_rate_hz": 50.0,
+  "physics_samples_per_transition": 4,
+  "torque_normalization": {
+    "source": "isaaclab_articulation_joint_effort_limits",
+    "soft_bound_fraction": 0.8,
+    "bound_kind": "simulation_research_bound"
+  },
+  "aggregation": {
+    "physics_samples": "mean",
+    "joints": "mean",
+    "temporal_scope": "current_policy_transition"
+  },
+  "primary_cost": "normalized_squared_torque_load",
+  "diagnostics": [
+    "torque_violation_fraction",
+    "torque_violation_severity"
+  ],
+  "hardware_limit_claim_available": false,
+  "notes": "Versioned CMDP cost contract for the G1 velocity study. Each 50 Hz policy transition averages the normalized squared approximate applied torque over its four 200 Hz physics substeps and all joints. The per-joint denominator is 0.8 times Isaac Lab's live simulation joint effort limit. This factor is a provisional research choice, not a calibrated Unitree hardware limit. The existing 0.5-second rolling torque metric remains a separate legacy reward and evaluation statistic."
+}

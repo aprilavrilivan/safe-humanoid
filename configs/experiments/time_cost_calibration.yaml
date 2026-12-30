@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "name": "clean_ppo_time_cost_calibration_v1",
+  "source_policy": "clean_ppo",
+  "required_action_projection": "off",
+  "cost_signal": "normalized_squared_torque_load",
+  "constraint_estimator": "rollout_mean_per_transition",
+  "baseline_mean_multipliers": [0.5, 0.75, 1.0],
+  "collection": {
+    "scenarios": ["nominal", "aggressive", "abrupt", "push_recovery"],
+    "num_envs": 32,
+    "episodes_per_env": 5,
+    "physics_trace": false
+  },
+  "notes": "The candidates are fractions of the observed clean-PPO mean transition cost. They are simulation research targets, not Unitree G1 hardware limits. Final selection requires short GPU pilot runs and must consider task return and termination together with constraint satisfaction."
+}

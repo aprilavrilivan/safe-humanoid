@@ -1,5 +1,7 @@
 # Local Python environments and caches.
 .venv/
+.venv-remote/
+.venv-analysis/
 __pycache__/
 *.py[cod]
 *.egg-info/
@@ -9,11 +11,26 @@ __pycache__/
 # Isaac Sim / Isaac Lab dependencies are installed or cloned locally, not vendored.
 .deps/
 
+# Local remote-access bundle contains a private SSH key; never commit it.
+cloud-remote/
+cloud-remote-mac/
+/docs/remote_access.md
+/scripts/connect_cloud_remote.sh
+
 # Generated training and evaluation artifacts.
 logs/
 outputs/
 wandb/
 reports/generated/
+
+# Local raw exports and media intermediates. Version only curated summaries
+# and final figures; the raw run locations are indexed in results/README.md.
+/artifacts/remote_exports/
+/artifacts/subtitles/
+/artifacts/analysis/frequency_safe_diagnostics_20261104/
+/artifacts/manipulation_training_benchmark_20261119/
+/artifacts/manipulation_remote_20261119/gear_remote_001/
+/figs/frequency_safe_v1_final/EXPERIMENT_PROGRESS.md
 
 # Retargeted reference motions may be large or license-restricted.
 data/motions/

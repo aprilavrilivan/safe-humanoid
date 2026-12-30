@@ -1,0 +1,17 @@
+{
+  "schema_version": 1,
+  "name": "open_drawer_remaining_safety_methods_v1",
+  "seeds": [0, 1, 2],
+  "training_methods": ["td_reward", "fd_reward", "ppo_lagrangian_load"],
+  "evaluation_only_methods": ["action_projection"],
+  "tasks": {
+    "open_drawer": {"num_envs": 4096, "num_steps_per_env": 96, "max_iterations": 400}
+  },
+  "checkpoint_selection": {"num_envs": 32, "episodes_per_env": 1, "eval_seed": 9000, "criterion": "success_rate_then_clean_task_return"},
+  "clean_calibration": {"num_envs": 128, "episodes_per_env": 1, "eval_seed": 9500, "load_budget_multiplier": 0.9, "minimum_load_reference": 1e-06, "minimum_hf_reference": 1e-06},
+  "reward_penalties": {"normalized_weight": 0.1, "formula": "task_reward_minus_normalized_weight_times_cost_over_clean_calibration_mean"},
+  "evaluation": {"num_envs": 128, "episodes_per_env": 2, "eval_seed": 10000},
+  "execution": {"gpu_ids": [0], "workers_per_gpu": 2, "max_attempts": 2, "launch_stagger_seconds": 10},
+  "logger": "tensorboard",
+  "notes": "Open Drawer extension of the four-task completion matrix. Reuses the same three selected Clean PPO checkpoints, calibration and evaluation seeds, method definitions, and 400-iteration training budget as the existing Open Drawer HF study."
+}

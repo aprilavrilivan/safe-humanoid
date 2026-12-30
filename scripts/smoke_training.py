@@ -15,7 +15,11 @@ parser.add_argument(
     "--scenario", choices=("nominal", "aggressive", "abrupt", "push_recovery"),
     required=True,
 )
-parser.add_argument("--reward-profile", choices=("clean", "time", "frequency"), required=True)
+parser.add_argument(
+    "--reward-profile",
+    choices=("clean", "time", "frequency", "transition_time"),
+    required=True,
+)
 parser.add_argument("--num-envs", type=int, default=2)
 parser.add_argument("--steps", type=int, default=400)
 parser.add_argument("--seed", type=int, default=0)
@@ -34,19 +38,35 @@ try:
     import safe_humanoid  # noqa: F401
     from isaaclab_tasks.utils import parse_env_cfg
 
-    from safe_humanoid.reward_profiles import load_reward_profile
+    from safe_humanoid.reward_profiles import (
+        load_reward_profile,
+        load_transition_reward_profile,
+    )
+    from safe_humanoid.safety.costs import load_time_domain_cost_config
     from safe_humanoid.scenarios import load_scenario
     from safe_humanoid.tasks.manager_based.velocity.config.g1 import CLEAN_TASK_ID
     from safe_humanoid.tasks.manager_based.velocity.reward_runtime import apply_reward_profile
     from safe_humanoid.tasks.manager_based.velocity.scenario_runtime import apply_scenario
 
     scenario = load_scenario(args.scenario, ROOT / "configs" / "task" / "velocity")
-    profile = load_reward_profile(
-        args.reward_profile, ROOT / "configs" / "experiments" / "velocity_reward_ppo.yaml"
+    transition_profile = args.reward_profile == "transition_time"
+    profile = (
+        load_transition_reward_profile(
+            ROOT / "configs" / "experiments" / "velocity_transition_time_reward.yaml"
+        )
+        if transition_profile
+        else load_reward_profile(
+            args.reward_profile,
+            ROOT / "configs" / "experiments" / "velocity_reward_ppo.yaml",
+        )
+    )
+    time_cost_config = (
+        load_time_domain_cost_config(ROOT / "configs" / "safety" / "time_domain_costs.yaml")
+        if transition_profile else None
     )
     cfg = parse_env_cfg(CLEAN_TASK_ID, device=args.device, num_envs=args.num_envs)
     apply_scenario(cfg, scenario, evaluation=False)
-    apply_reward_profile(cfg, profile)
+    apply_reward_profile(cfg, profile, time_cost_config)
     cfg.seed = args.seed
     # Zero actions cause an untrained G1 to fall. This diagnostic must reach
     # the sampled command/push times without claiming policy competence.
@@ -56,7 +76,12 @@ try:
         env.reset(seed=args.seed)
         initial_physics_ticks = (
             env.unwrapped.safe_humanoid_safety_buffer._physics_ticks
-            if profile.name != "clean" else 0
+            if profile.name in ("time", "frequency") else 0
+        )
+        initial_transition_ids = (
+            env.unwrapped.safe_humanoid_time_cost_buffer
+            .transition_components()["transition_id"].clone()
+            if transition_profile else None
         )
         previous_command = env.unwrapped.command_manager.get_command("base_velocity").clone()
         command_changes = 0
@@ -77,7 +102,20 @@ try:
             push = env.unwrapped.event_manager.get_term_cfg("scripted_push").func
             if not torch.all(push._fired):
                 raise AssertionError("random training push did not fire for every environment")
-        if profile.name != "clean":
+        if transition_profile:
+            components = (
+                env.unwrapped.safe_humanoid_time_cost_buffer.transition_components()
+            )
+            cost = components["torque_load"]
+            if not torch.isfinite(cost).all() or torch.any(cost < 0):
+                raise AssertionError("transition safety cost is not finite and nonnegative")
+            if not torch.any(cost > 0):
+                raise AssertionError("transition safety cost stayed identically zero")
+            if not torch.all(
+                components["transition_id"] == initial_transition_ids + args.steps
+            ):
+                raise AssertionError("transition safety cost did not advance once per step")
+        elif profile.name != "clean":
             buffer = env.unwrapped.safe_humanoid_safety_buffer
             if int(buffer._counts.min().item()) < profile.window_samples:
                 raise AssertionError("physics-rate reward window did not fill")

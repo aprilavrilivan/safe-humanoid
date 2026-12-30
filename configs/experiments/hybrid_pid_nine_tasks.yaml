@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "name": "hybrid_pid_nine_tasks_exploratory_v1",
+  "seeds": [0, 1, 2],
+  "tasks": {
+    "nominal": {"family": "locomotion", "num_envs": 512, "max_iterations": 300},
+    "aggressive": {"family": "locomotion", "num_envs": 512, "max_iterations": 300},
+    "abrupt": {"family": "locomotion", "num_envs": 512, "max_iterations": 300},
+    "push_recovery": {"family": "locomotion", "num_envs": 512, "max_iterations": 300},
+    "peg_insertion": {"family": "manipulation", "num_envs": 512, "num_steps_per_env": 128, "max_iterations": 50},
+    "gear_meshing": {"family": "manipulation", "num_envs": 512, "num_steps_per_env": 128, "max_iterations": 50},
+    "nut_threading": {"family": "manipulation", "num_envs": 512, "num_steps_per_env": 128, "max_iterations": 50},
+    "open_drawer": {"family": "manipulation", "num_envs": 4096, "num_steps_per_env": 96, "max_iterations": 150},
+    "stack_cube": {"family": "manipulation", "num_envs": 1024, "num_steps_per_env": 96, "max_iterations": 200}
+  },
+  "calibration": {"eval_seed": 9500, "num_envs": 64, "episodes_per_env": 1, "budget_multiplier": 0.95, "minimum_budget": 1e-6},
+  "validation": {"eval_seed": 9000, "num_envs": 64, "episodes_per_env": 1, "success_tolerance_pp": 5.0, "tracking_relative_tolerance": 0.10},
+  "heldout": {"eval_seed": 10000, "num_envs": 128, "episodes_per_env": 2},
+  "contact_weight": 2.0,
+  "notes": "Exploratory matched-seed Clean PPO warm start with 300 extra G1 updates and task-specific manipulation fine-tuning. These budgets do not constitute equal-training-budget comparisons. Stack Cube clean success is zero; success-conditioned calibration falls back to all episodes and Stack results are diagnostic only."
+}

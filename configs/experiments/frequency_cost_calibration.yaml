@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "name": "clean_ppo_time_cost_calibration_v1",
+  "source_policy": "clean_ppo",
+  "required_action_projection": "off",
+  "cost_signal": "causal_high_frequency_torque",
+  "constraint_estimator": "rollout_mean_per_transition",
+  "baseline_mean_multipliers": [0.5, 0.75, 1.0],
+  "collection": {
+    "scenarios": ["nominal", "aggressive", "abrupt", "push_recovery"],
+    "num_envs": 32,
+    "episodes_per_env": 1,
+    "physics_trace": false
+  },
+  "notes": "Each checkpoint-scenario cohort contains 32 independently randomized vectorized episodes. Across 12 clean checkpoints, every evaluation scenario contributes 384 episodes. This is sufficient for estimating the global mean transition HF cost while avoiding the fivefold oversampling used by time_cost_calibration.yaml. Candidates are simulation research targets, not Unitree G1 hardware limits; final selection requires short GPU pilots."
+}

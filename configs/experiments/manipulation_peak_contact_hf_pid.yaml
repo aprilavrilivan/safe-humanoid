@@ -1,0 +1,14 @@
+{
+  "schema_version": 3,
+  "name": "manipulation_peak_contact_hf_pid_v1",
+  "method": "ppo_lagrangian",
+  "constraints": [
+    {"name": "peak", "cost_signal": "normalized_topk_torque_excess", "cost_key": "torque_peak_excess", "estimator": "rollout_mean_per_transition", "average_cost_budget": 0.01},
+    {"name": "contact_hf", "cost_signal": "contact_weighted_highpass_torque_energy", "cost_key": "contact_torque_hf", "estimator": "rollout_mean_per_transition", "average_cost_budget": 0.01}
+  ],
+  "cost_critic": {"gamma": 0.99, "gae_lambda": 0.95, "learning_rate": 0.001, "loss_coefficient": 1.0},
+  "lagrangian": {"initial_value": 0.0, "learning_rate": 0.02, "max_value": 20.0},
+  "pid": {"kp": 0.02, "ki": 0.0005, "kd": 0.005, "ema": 0.9, "integral_limit": 10.0},
+  "policy_advantage": {"formula": "reward_advantage_minus_lagrange_cost_advantage", "normalize_after_combination": true, "normalize_costs_by_budget": true},
+  "notes": "Provisional budgets require separate Clean PPO calibration. HF is weighted by current contact-stage proxy and never gated to zero; successful checkpoints require validation selection."
+}

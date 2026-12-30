@@ -1,0 +1,50 @@
+% Required packages: \usepackage{booktabs,tabularx,array,xcolor}
+\providecommand{\good}[1]{\textcolor{green!50!black}{#1}}
+\providecommand{\bad}[1]{\textcolor{red!70!black}{#1}}
+\providecommand{\plain}[1]{#1}
+\begin{table*}[t]
+\caption{Normalized composite comparison of task performance, actuator load, and high-frequency behavior. Lower is better; Clean PPO is normalized to 100.}
+\label{tab:safe-humanoid-results}
+\centering
+\scriptsize
+\setlength{\tabcolsep}{3.0pt}
+\renewcommand{\arraystretch}{1.04}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}m{1.72cm}*{6}{>{\centering\arraybackslash}X}@{}}
+\toprule
+Task & \shortstack{Clean\\PPO} & \shortstack{TD\\Reward} & \shortstack{FD\\Reward} & \shortstack{TD\\Constraint} & \shortstack{HF\\Constraint} & \shortstack{Action\\Projection} \\
+\midrule
+\multicolumn{7}{@{}l}{\textbf{A. Task Performance --- Normalized Tracking Score}} \\
+Nominal & \plain{$100.0\!\pm\!0.0$} & \bad{$115.1\!\pm\!23.2$} & \good{$97.5\!\pm\!5.4$} & \bad{$133.3\!\pm\!27.9$} & \bad{$117.7\!\pm\!42.1$} & \bad{$241.1\!\pm\!65.1$} \\
+Aggressive & \plain{$100.0\!\pm\!0.0$} & \good{$92.1\!\pm\!24.7$} & \bad{$103.0\!\pm\!60.6$} & \good{$66.5\!\pm\!26.5$} & \good{$43.9\!\pm\!10.7$} & \bad{$108.4\!\pm\!17.5$} \\
+Abrupt & \plain{$100.0\!\pm\!0.0$} & \good{$92.3\!\pm\!57.0$} & \bad{$180.5\!\pm\!118.4$} & \bad{$117.1\!\pm\!87.1$} & \good{$77.1\!\pm\!14.7$} & \bad{$146.3\!\pm\!58.6$} \\
+Push Recovery & \plain{$100.0\!\pm\!0.0$} & \bad{$118.0\!\pm\!50.1$} & \bad{$265.5\!\pm\!72.9$} & \good{$88.0\!\pm\!3.3$} & \good{$86.8\!\pm\!29.2$} & \bad{$260.3\!\pm\!80.4$} \\
+\addlinespace[1pt]
+Peg Insertion & -- & -- & -- & -- & -- & -- \\
+Gear Meshing & -- & -- & -- & -- & -- & -- \\
+Nut Threading & -- & -- & -- & -- & -- & -- \\
+Stack Cube & -- & -- & -- & -- & -- & -- \\
+\addlinespace[2pt]\midrule
+\multicolumn{7}{@{}l}{\textbf{B. Actuator Load --- Normalized Load Score}} \\
+Nominal & \plain{$100.0\!\pm\!0.0$} & \bad{$146.2\!\pm\!122.4$} & \bad{$106.3\!\pm\!25.4$} & \good{$79.8\!\pm\!24.1$} & \bad{$118.4\!\pm\!40.8$} & \good{$19.7\!\pm\!3.3$} \\
+Aggressive & \plain{$100.0\!\pm\!0.0$} & \bad{$120.2\!\pm\!39.9$} & \bad{$121.2\!\pm\!29.0$} & \good{$37.5\!\pm\!13.9$} & \good{$70.0\!\pm\!9.3$} & \good{$14.8\!\pm\!4.3$} \\
+Abrupt & \plain{$100.0\!\pm\!0.0$} & \bad{$117.6\!\pm\!44.2$} & \bad{$143.4\!\pm\!70.6$} & \good{$68.8\!\pm\!11.2$} & \good{$99.0\!\pm\!30.8$} & \good{$20.9\!\pm\!11.8$} \\
+Push Recovery & \plain{$100.0\!\pm\!0.0$} & \good{$93.6\!\pm\!7.4$} & \bad{$118.7\!\pm\!54.6$} & \good{$71.3\!\pm\!20.7$} & \bad{$107.7\!\pm\!14.8$} & \good{$21.7\!\pm\!11.9$} \\
+\addlinespace[1pt]
+Peg Insertion & -- & -- & -- & -- & -- & -- \\
+Gear Meshing & -- & -- & -- & -- & -- & -- \\
+Nut Threading & -- & -- & -- & -- & -- & -- \\
+Stack Cube & -- & -- & -- & -- & -- & -- \\
+\addlinespace[2pt]\midrule
+\multicolumn{7}{@{}l}{\textbf{C. High-Frequency Behavior --- Normalized HF Score}} \\
+Nominal & \plain{$100.0\!\pm\!0.0$} & \bad{$101.3\!\pm\!113.1$} & \bad{$102.1\!\pm\!16.7$} & \good{$55.5\!\pm\!11.9$} & \good{$21.3\!\pm\!4.7$} & \good{$4.5\!\pm\!1.3$} \\
+Aggressive & \plain{$100.0\!\pm\!0.0$} & \bad{$115.6\!\pm\!44.8$} & \bad{$122.2\!\pm\!50.2$} & \good{$17.4\!\pm\!10.5$} & \good{$12.7\!\pm\!1.2$} & \good{$1.7\!\pm\!0.3$} \\
+Abrupt & \plain{$100.0\!\pm\!0.0$} & \bad{$116.4\!\pm\!11.0$} & \bad{$298.0\!\pm\!327.1$} & \good{$60.7\!\pm\!25.2$} & \good{$19.1\!\pm\!2.0$} & \good{$5.7\!\pm\!4.4$} \\
+Push Recovery & \plain{$100.0\!\pm\!0.0$} & \bad{$126.9\!\pm\!87.6$} & \bad{$113.7\!\pm\!68.8$} & \good{$75.4\!\pm\!49.9$} & \good{$18.0\!\pm\!9.6$} & \good{$7.2\!\pm\!1.1$} \\
+\addlinespace[1pt]
+Peg Insertion & -- & -- & -- & -- & -- & -- \\
+Gear Meshing & -- & -- & -- & -- & -- & -- \\
+Nut Threading & -- & -- & -- & -- & -- & -- \\
+Stack Cube & -- & -- & -- & -- & -- & -- \\
+\bottomrule
+\end{tabularx}
+\end{table*}

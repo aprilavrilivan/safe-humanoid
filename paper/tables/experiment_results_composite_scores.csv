@@ -1,0 +1,577 @@
+record_type,section,task,method,seed,component_names,method_component_values,clean_component_values,component_ratios,composite_score,mean,sample_sd_ddof1,n,status,method_source,clean_source
+seed,tracking,nominal,clean_ppo,0,tracking_xy;tracking_yaw,0.121244169778;0.333882051743,0.121244169778;0.333882051743,1;1,100,,,1,available,outputs/safe_matrix/time-safe-v1/nominal_clean_ppo_seed0/comparison.csv,outputs/safe_matrix/time-safe-v1/nominal_clean_ppo_seed0/comparison.csv
+seed,load,nominal,clean_ppo,0,torque_rms;power,56.4902336161;2645.22848527,56.4902336161;2645.22848527,1;1,100,,,1,available,outputs/safe_matrix/time-safe-v1/nominal_clean_ppo_seed0/comparison.csv,outputs/safe_matrix/time-safe-v1/nominal_clean_ppo_seed0/comparison.csv
+seed,hf,nominal,clean_ppo,0,torque_hf;speed_hf,379.69911787;1.38065119668,379.69911787;1.38065119668,1;1,100,,,1,available,outputs/safe_matrix/time-safe-v1/nominal_clean_ppo_seed0/comparison.csv,outputs/safe_matrix/time-safe-v1/nominal_clean_ppo_seed0/comparison.csv
+seed,tracking,nominal,clean_ppo,1,tracking_xy;tracking_yaw,0.11573433091;0.682069843827,0.11573433091;0.682069843827,1;1,100,,,1,available,outputs/safe_matrix/time-safe-v1/nominal_clean_ppo_seed1/comparison.csv,outputs/safe_matrix/time-safe-v1/nominal_clean_ppo_seed1/comparison.csv
+seed,load,nominal,clean_ppo,1,torque_rms;power,39.1802365723;1341.32131855,39.1802365723;1341.32131855,1;1,100,,,1,available,outputs/safe_matrix/time-safe-v1/nominal_clean_ppo_seed1/comparison.csv,outputs/safe_matrix/time-safe-v1/nominal_clean_ppo_seed1/comparison.csv
+seed,hf,nominal,clean_ppo,1,torque_hf;speed_hf,200.281341564;0.847353564406,200.281341564;0.847353564406,1;1,100,,,1,available,outputs/safe_matrix/time-safe-v1/nominal_clean_ppo_seed1/comparison.csv,outputs/safe_matrix/time-safe-v1/nominal_clean_ppo_seed1/comparison.csv
+seed,tracking,nominal,clean_ppo,2,tracking_xy;tracking_yaw,0.0745249980092;0.304245724063,0.0745249980092;0.304245724063,1;1,100,,,1,available,outputs/safe_matrix/time-safe-v1/nominal_clean_ppo_seed2/comparison.csv,outputs/safe_matrix/time-safe-v1/nominal_clean_ppo_seed2/comparison.csv
+seed,load,nominal,clean_ppo,2,torque_rms;power,35.6257384262;3202.68055838,35.6257384262;3202.68055838,1;1,100,,,1,available,outputs/safe_matrix/time-safe-v1/nominal_clean_ppo_seed2/comparison.csv,outputs/safe_matrix/time-safe-v1/nominal_clean_ppo_seed2/comparison.csv
+seed,hf,nominal,clean_ppo,2,torque_hf;speed_hf,389.777069631;1.51412712913,389.777069631;1.51412712913,1;1,100,,,1,available,outputs/safe_matrix/time-safe-v1/nominal_clean_ppo_seed2/comparison.csv,outputs/safe_matrix/time-safe-v1/nominal_clean_ppo_seed2/comparison.csv
+seed,tracking,nominal,td_reward,0,tracking_xy;tracking_yaw,0.149610008533;0.448117749543,0.121244169778;0.333882051743,1.23395631153;1.34214387148,128.80500915,,,1,available,outputs/safe_matrix/time-safe-v1/nominal_transition_time_reward_ppo_seed0/comparison.csv,outputs/safe_matrix/time-safe-v1/nominal_clean_ppo_seed0/comparison.csv
+seed,load,nominal,td_reward,0,torque_rms;power,51.1685971057;1334.70659262,56.4902336161;2645.22848527,0.905795459327;0.504571382037,70.5183420682,,,1,available,outputs/safe_matrix/time-safe-v1/nominal_transition_time_reward_ppo_seed0/comparison.csv,outputs/safe_matrix/time-safe-v1/nominal_clean_ppo_seed0/comparison.csv
+seed,hf,nominal,td_reward,0,torque_hf;speed_hf,177.147910444;0.576691417854,379.69911787;1.38065119668,0.466548122202;0.417695229064,44.2121675633,,,1,available,outputs/safe_matrix/time-safe-v1/nominal_transition_time_reward_ppo_seed0/comparison.csv,outputs/safe_matrix/time-safe-v1/nominal_clean_ppo_seed0/comparison.csv
+seed,tracking,nominal,td_reward,1,tracking_xy;tracking_yaw,0.0864020306243;0.695852734501,0.11573433091;0.682069843827,0.746554889503;1.02020744767,88.3381168585,,,1,available,outputs/safe_matrix/time-safe-v1/nominal_transition_time_reward_ppo_seed1/comparison.csv,outputs/safe_matrix/time-safe-v1/nominal_clean_ppo_seed1/comparison.csv
+seed,load,nominal,td_reward,1,torque_rms;power,48.2891136445;6056.75420273,39.1802365723;1341.32131855,1.23248652558;4.51551326217,287.399989388,,,1,available,outputs/safe_matrix/time-safe-v1/nominal_transition_time_reward_ppo_seed1/comparison.csv,outputs/safe_matrix/time-safe-v1/nominal_clean_ppo_seed1/comparison.csv
+seed,hf,nominal,td_reward,1,torque_hf;speed_hf,418.402430835;2.15332847588,200.281341564;0.847353564406,2.08907343824;2.54123965052,231.515654438,,,1,available,outputs/safe_matrix/time-safe-v1/nominal_transition_time_reward_ppo_seed1/comparison.csv,outputs/safe_matrix/time-safe-v1/nominal_clean_ppo_seed1/comparison.csv
+seed,tracking,nominal,td_reward,2,tracking_xy;tracking_yaw,0.0942717189075;0.394386586776,0.0745249980092;0.304245724063,1.26496774808;1.29627651462,128.062213135,,,1,available,outputs/safe_matrix/time-safe-v1/nominal_transition_time_reward_ppo_seed2/comparison.csv,outputs/safe_matrix/time-safe-v1/nominal_clean_ppo_seed2/comparison.csv
+seed,load,nominal,td_reward,2,torque_rms;power,42.0569479746;1387.53358908,35.6257384262;3202.68055838,1.1805214385;0.433241331376,80.6881384939,,,1,available,outputs/safe_matrix/time-safe-v1/nominal_transition_time_reward_ppo_seed2/comparison.csv,outputs/safe_matrix/time-safe-v1/nominal_clean_ppo_seed2/comparison.csv
+seed,hf,nominal,td_reward,2,torque_hf;speed_hf,106.731459177;0.435428184278,389.777069631;1.51412712913,0.273826932092;0.287577030951,28.0701981522,,,1,available,outputs/safe_matrix/time-safe-v1/nominal_transition_time_reward_ppo_seed2/comparison.csv,outputs/safe_matrix/time-safe-v1/nominal_clean_ppo_seed2/comparison.csv
+seed,tracking,nominal,fd_reward,0,tracking_xy;tracking_yaw,0.0937065359437;0.378601526014,0.121244169778;0.333882051743,0.772874572984;1.13393794017,95.3406256578,,,1,available,outputs/archives/reward-ppo-v1-20260922/data/outputs/reward_matrix/reward-ppo-v1/nominal_frequency_seed0/comparison.csv,outputs/safe_matrix/time-safe-v1/nominal_clean_ppo_seed0/comparison.csv
+seed,load,nominal,fd_reward,0,torque_rms;power,49.747969195;3541.94719149,56.4902336161;2645.22848527,0.880647255472;1.33899480185,110.982102866,,,1,available,outputs/archives/reward-ppo-v1-20260922/data/outputs/reward_matrix/reward-ppo-v1/nominal_frequency_seed0/comparison.csv,outputs/safe_matrix/time-safe-v1/nominal_clean_ppo_seed0/comparison.csv
+seed,hf,nominal,fd_reward,0,torque_hf;speed_hf,446.490947024;1.54495954016,379.69911787;1.38065119668,1.17590725396;1.11900785939,114.745755667,,,1,available,outputs/archives/reward-ppo-v1-20260922/data/outputs/reward_matrix/reward-ppo-v1/nominal_frequency_seed0/comparison.csv,outputs/safe_matrix/time-safe-v1/nominal_clean_ppo_seed0/comparison.csv
+seed,tracking,nominal,fd_reward,1,tracking_xy;tracking_yaw,0.159158765184;0.475976901901,0.11573433091;0.682069843827,1.37520789149;0.697841879697,103.652488559,,,1,available,outputs/archives/reward-ppo-v1-20260922/data/outputs/reward_matrix/reward-ppo-v1/nominal_frequency_seed1/comparison.csv,outputs/safe_matrix/time-safe-v1/nominal_clean_ppo_seed1/comparison.csv
+seed,load,nominal,fd_reward,1,torque_rms;power,47.4802540981;1833.69244422,39.1802365723;1341.32131855,1.21184194512;1.36707917698,128.946056105,,,1,available,outputs/archives/reward-ppo-v1-20260922/data/outputs/reward_matrix/reward-ppo-v1/nominal_frequency_seed1/comparison.csv,outputs/safe_matrix/time-safe-v1/nominal_clean_ppo_seed1/comparison.csv
+seed,hf,nominal,fd_reward,1,torque_hf;speed_hf,194.993136785;1.01245288543,200.281341564;0.847353564406,0.973596118654;1.19484112413,108.421862139,,,1,available,outputs/archives/reward-ppo-v1-20260922/data/outputs/reward_matrix/reward-ppo-v1/nominal_frequency_seed1/comparison.csv,outputs/safe_matrix/time-safe-v1/nominal_clean_ppo_seed1/comparison.csv
+seed,tracking,nominal,fd_reward,2,tracking_xy;tracking_yaw,0.0637156870515;0.30898113599,0.0745249980092;0.304245724063,0.854957245938;1.01556443214,93.526083904,,,1,available,outputs/archives/reward-ppo-v1-20260922/data/outputs/reward_matrix/reward-ppo-v1/nominal_frequency_seed2/comparison.csv,outputs/safe_matrix/time-safe-v1/nominal_clean_ppo_seed2/comparison.csv
+seed,load,nominal,fd_reward,2,torque_rms;power,32.9837806856;2086.45061048,35.6257384262;3202.68055838,0.925841319864;0.651470095892,78.8655707878,,,1,available,outputs/archives/reward-ppo-v1-20260922/data/outputs/reward_matrix/reward-ppo-v1/nominal_frequency_seed2/comparison.csv,outputs/safe_matrix/time-safe-v1/nominal_clean_ppo_seed2/comparison.csv
+seed,hf,nominal,fd_reward,2,torque_hf;speed_hf,258.015678662;1.51537002147,389.777069631;1.51412712913,0.661957048695;1.00082086392,83.138895631,,,1,available,outputs/archives/reward-ppo-v1-20260922/data/outputs/reward_matrix/reward-ppo-v1/nominal_frequency_seed2/comparison.csv,outputs/safe_matrix/time-safe-v1/nominal_clean_ppo_seed2/comparison.csv
+seed,tracking,nominal,td_constraint,0,tracking_xy;tracking_yaw,0.105153401014;0.408633911127,0.121244169778;0.333882051743,0.867286247306;1.22388702536,104.558663633,,,1,available,outputs/safe_matrix/time-safe-v1/nominal_ppo_lagrangian_seed0/comparison.csv,outputs/safe_matrix/time-safe-v1/nominal_clean_ppo_seed0/comparison.csv
+seed,load,nominal,td_constraint,0,torque_rms;power,34.8666458553;1641.83686665,56.4902336161;2645.22848527,0.617215465814;0.620678658117,61.8947061966,,,1,available,outputs/safe_matrix/time-safe-v1/nominal_ppo_lagrangian_seed0/comparison.csv,outputs/safe_matrix/time-safe-v1/nominal_clean_ppo_seed0/comparison.csv
+seed,hf,nominal,td_constraint,0,torque_hf;speed_hf,169.771064928;0.734603500236,379.69911787;1.38065119668,0.447119987742;0.532070302769,48.9595145256,,,1,available,outputs/safe_matrix/time-safe-v1/nominal_ppo_lagrangian_seed0/comparison.csv,outputs/safe_matrix/time-safe-v1/nominal_clean_ppo_seed0/comparison.csv
+seed,tracking,nominal,td_constraint,1,tracking_xy;tracking_yaw,0.154468574797;0.933296043882,0.11573433091;0.682069843827,1.33468240221;1.36832914155,135.150577188,,,1,available,outputs/safe_matrix/time-safe-v1/nominal_ppo_lagrangian_seed1/comparison.csv,outputs/safe_matrix/time-safe-v1/nominal_clean_ppo_seed1/comparison.csv
+seed,load,nominal,td_constraint,1,torque_rms;power,33.2389717731;1736.9939982,39.1802365723;1341.32131855,0.848360670609;1.29498724443,107.167395752,,,1,available,outputs/safe_matrix/time-safe-v1/nominal_ppo_lagrangian_seed1/comparison.csv,outputs/safe_matrix/time-safe-v1/nominal_clean_ppo_seed1/comparison.csv
+seed,hf,nominal,td_constraint,1,torque_hf;speed_hf,117.732911317;0.674720256403,200.281341564;0.847353564406,0.587837640781;0.79626767945,69.2052660116,,,1,available,outputs/safe_matrix/time-safe-v1/nominal_ppo_lagrangian_seed1/comparison.csv,outputs/safe_matrix/time-safe-v1/nominal_clean_ppo_seed1/comparison.csv
+seed,tracking,nominal,td_constraint,2,tracking_xy;tracking_yaw,0.158786328729;0.327358927072,0.0745249980092;0.304245724063,2.13064519249;1.07596886721,160.330702985,,,1,available,outputs/safe_matrix/time-safe-v1/nominal_ppo_lagrangian_seed2/comparison.csv,outputs/safe_matrix/time-safe-v1/nominal_clean_ppo_seed2/comparison.csv
+seed,load,nominal,td_constraint,2,torque_rms;power,33.2872958929;1505.35652792,35.6257384262;3202.68055838,0.934360868389;0.470030182681,70.2195525535,,,1,available,outputs/safe_matrix/time-safe-v1/nominal_ppo_lagrangian_seed2/comparison.csv,outputs/safe_matrix/time-safe-v1/nominal_clean_ppo_seed2/comparison.csv
+seed,hf,nominal,td_constraint,2,torque_hf;speed_hf,140.679194989;0.915931704709,389.777069631;1.51412712913,0.360922193608;0.604923911002,48.2923052305,,,1,available,outputs/safe_matrix/time-safe-v1/nominal_ppo_lagrangian_seed2/comparison.csv,outputs/safe_matrix/time-safe-v1/nominal_clean_ppo_seed2/comparison.csv
+seed,tracking,nominal,hf_constraint,0,tracking_xy;tracking_yaw,0.0839896831861;0.293359924251,0.121244169778;0.333882051743,0.692731727555;0.878633405778,78.5682566667,,,1,available,artifacts/remote_exports/frequency-safe-v1-final-20261024/outputs/safe_matrix/frequency-safe-v1/nominal_ppo_lagrangian_hf_seed0/comparison.csv,outputs/safe_matrix/time-safe-v1/nominal_clean_ppo_seed0/comparison.csv
+seed,load,nominal,hf_constraint,0,torque_rms;power,41.2690955665;2892.30576856,56.4902336161;2645.22848527,0.730552750887;1.09340489287,91.1978821879,,,1,available,artifacts/remote_exports/frequency-safe-v1-final-20261024/outputs/safe_matrix/frequency-safe-v1/nominal_ppo_lagrangian_hf_seed0/comparison.csv,outputs/safe_matrix/time-safe-v1/nominal_clean_ppo_seed0/comparison.csv
+seed,hf,nominal,hf_constraint,0,torque_hf;speed_hf,91.1670327562;0.289583369203,379.69911787;1.38065119668,0.240103356752;0.209744046794,22.4923701773,,,1,available,artifacts/remote_exports/frequency-safe-v1-final-20261024/outputs/safe_matrix/frequency-safe-v1/nominal_ppo_lagrangian_hf_seed0/comparison.csv,outputs/safe_matrix/time-safe-v1/nominal_clean_ppo_seed0/comparison.csv
+seed,tracking,nominal,hf_constraint,1,tracking_xy;tracking_yaw,0.176736319129;1.17126158121,0.11573433091;0.682069843827,1.52708636875;1.71721648716,162.215142795,,,1,available,artifacts/remote_exports/frequency-safe-v1-final-20261024/outputs/safe_matrix/frequency-safe-v1/nominal_ppo_lagrangian_hf_seed1/comparison.csv,outputs/safe_matrix/time-safe-v1/nominal_clean_ppo_seed1/comparison.csv
+seed,load,nominal,hf_constraint,1,torque_rms;power,45.3218706924;2884.28907532,39.1802365723;1341.32131855,1.15675337;2.15033417827,165.354377414,,,1,available,artifacts/remote_exports/frequency-safe-v1-final-20261024/outputs/safe_matrix/frequency-safe-v1/nominal_ppo_lagrangian_hf_seed1/comparison.csv,outputs/safe_matrix/time-safe-v1/nominal_clean_ppo_seed1/comparison.csv
+seed,hf,nominal,hf_constraint,1,torque_hf;speed_hf,56.634274925;0.188430321409,200.281341564;0.847353564406,0.282773594798;0.22237508559,25.2574340194,,,1,available,artifacts/remote_exports/frequency-safe-v1-final-20261024/outputs/safe_matrix/frequency-safe-v1/nominal_ppo_lagrangian_hf_seed1/comparison.csv,outputs/safe_matrix/time-safe-v1/nominal_clean_ppo_seed1/comparison.csv
+seed,tracking,nominal,hf_constraint,2,tracking_xy;tracking_yaw,0.0972431676936;0.287302168218,0.0745249980092;0.304245724063,1.30483958794;0.944309633612,112.457461078,,,1,available,artifacts/remote_exports/frequency-safe-v1-final-20261024/outputs/safe_matrix/frequency-safe-v1/nominal_ppo_lagrangian_hf_seed2/comparison.csv,outputs/safe_matrix/time-safe-v1/nominal_clean_ppo_seed2/comparison.csv
+seed,load,nominal,hf_constraint,2,torque_rms;power,51.7753988837;1669.49343443,35.6257384262;3202.68055838,1.45331440613;0.52128003527,98.7297220698,,,1,available,artifacts/remote_exports/frequency-safe-v1-final-20261024/outputs/safe_matrix/frequency-safe-v1/nominal_ppo_lagrangian_hf_seed2/comparison.csv,outputs/safe_matrix/time-safe-v1/nominal_clean_ppo_seed2/comparison.csv
+seed,hf,nominal,hf_constraint,2,torque_hf;speed_hf,61.1100794976;0.251291777453,389.777069631;1.51412712913,0.156782130759;0.16596478104,16.1373455899,,,1,available,artifacts/remote_exports/frequency-safe-v1-final-20261024/outputs/safe_matrix/frequency-safe-v1/nominal_ppo_lagrangian_hf_seed2/comparison.csv,outputs/safe_matrix/time-safe-v1/nominal_clean_ppo_seed2/comparison.csv
+seed,tracking,nominal,action_projection,0,tracking_xy;tracking_yaw,0.238844868989;0.904700940618,0.121244169778;0.333882051743,1.96994931325;2.70964232996,233.979582161,,,1,available,outputs/safe_matrix/time-safe-v1/nominal_clean_ppo_projection_seed0/comparison.csv,outputs/safe_matrix/time-safe-v1/nominal_clean_ppo_seed0/comparison.csv
+seed,load,nominal,action_projection,0,torque_rms;power,14.4593377702;564.389274061,56.4902336161;2645.22848527,0.255961727269;0.21336125677,23.4661492019,,,1,available,outputs/safe_matrix/time-safe-v1/nominal_clean_ppo_projection_seed0/comparison.csv,outputs/safe_matrix/time-safe-v1/nominal_clean_ppo_seed0/comparison.csv
+seed,hf,nominal,action_projection,0,torque_hf;speed_hf,27.141081815;0.0639751043409,379.69911787;1.38065119668,0.0714804974191;0.0463369057259,5.89087015725,,,1,available,outputs/safe_matrix/time-safe-v1/nominal_clean_ppo_projection_seed0/comparison.csv,outputs/safe_matrix/time-safe-v1/nominal_clean_ppo_seed0/comparison.csv
+seed,tracking,nominal,action_projection,1,tracking_xy;tracking_yaw,0.336573377834;0.469375588552,0.11573433091;0.682069843827,2.90815504084;0.688163525775,179.815928331,,,1,available,outputs/safe_matrix/time-safe-v1/nominal_clean_ppo_projection_seed1/comparison.csv,outputs/safe_matrix/time-safe-v1/nominal_clean_ppo_seed1/comparison.csv
+seed,load,nominal,action_projection,1,torque_rms;power,8.0319782649;197.717288963,39.1802365723;1341.32131855,0.20500075976;0.147404865806,17.6202812783,,,1,available,outputs/safe_matrix/time-safe-v1/nominal_clean_ppo_projection_seed1/comparison.csv,outputs/safe_matrix/time-safe-v1/nominal_clean_ppo_seed1/comparison.csv
+seed,hf,nominal,action_projection,1,torque_hf;speed_hf,7.78715499691;0.0397796621031,200.281341564;0.847353564406,0.0388810806644;0.0469457659401,4.29134233022,,,1,available,outputs/safe_matrix/time-safe-v1/nominal_clean_ppo_projection_seed1/comparison.csv,outputs/safe_matrix/time-safe-v1/nominal_clean_ppo_seed1/comparison.csv
+seed,tracking,nominal,action_projection,2,tracking_xy;tracking_yaw,0.292832148012;0.687931692583,0.0745249980092;0.304245724063,3.92931440234;2.26110554126,309.52099718,,,1,available,outputs/safe_matrix/time-safe-v1/nominal_clean_ppo_projection_seed2/comparison.csv,outputs/safe_matrix/time-safe-v1/nominal_clean_ppo_seed2/comparison.csv
+seed,load,nominal,action_projection,2,torque_rms;power,10.0001850597;251.828686411,35.6257384262;3202.68055838,0.280701130741;0.0786305976573,17.9665864199,,,1,available,outputs/safe_matrix/time-safe-v1/nominal_clean_ppo_projection_seed2/comparison.csv,outputs/safe_matrix/time-safe-v1/nominal_clean_ppo_seed2/comparison.csv
+seed,hf,nominal,action_projection,2,torque_hf;speed_hf,14.7313211611;0.042561898548,389.777069631;1.51412712913,0.0377942221564;0.0281098579697,3.29520400631,,,1,available,outputs/safe_matrix/time-safe-v1/nominal_clean_ppo_projection_seed2/comparison.csv,outputs/safe_matrix/time-safe-v1/nominal_clean_ppo_seed2/comparison.csv
+seed,tracking,aggressive,clean_ppo,0,tracking_xy;tracking_yaw,0.873755097113;2.79727522963,0.873755097113;2.79727522963,1;1,100,,,1,available,outputs/safe_matrix/time-safe-v1/aggressive_clean_ppo_seed0/comparison.csv,outputs/safe_matrix/time-safe-v1/aggressive_clean_ppo_seed0/comparison.csv
+seed,load,aggressive,clean_ppo,0,torque_rms;power,51.3217710115;9569.05600232,51.3217710115;9569.05600232,1;1,100,,,1,available,outputs/safe_matrix/time-safe-v1/aggressive_clean_ppo_seed0/comparison.csv,outputs/safe_matrix/time-safe-v1/aggressive_clean_ppo_seed0/comparison.csv
+seed,hf,aggressive,clean_ppo,0,torque_hf;speed_hf,1289.5020093;6.28314005886,1289.5020093;6.28314005886,1;1,100,,,1,available,outputs/safe_matrix/time-safe-v1/aggressive_clean_ppo_seed0/comparison.csv,outputs/safe_matrix/time-safe-v1/aggressive_clean_ppo_seed0/comparison.csv
+seed,tracking,aggressive,clean_ppo,1,tracking_xy;tracking_yaw,0.507183406276;3.67592963677,0.507183406276;3.67592963677,1;1,100,,,1,available,outputs/safe_matrix/time-safe-v1/aggressive_clean_ppo_seed1/comparison.csv,outputs/safe_matrix/time-safe-v1/aggressive_clean_ppo_seed1/comparison.csv
+seed,load,aggressive,clean_ppo,1,torque_rms;power,55.8783662064;10023.7398874,55.8783662064;10023.7398874,1;1,100,,,1,available,outputs/safe_matrix/time-safe-v1/aggressive_clean_ppo_seed1/comparison.csv,outputs/safe_matrix/time-safe-v1/aggressive_clean_ppo_seed1/comparison.csv
+seed,hf,aggressive,clean_ppo,1,torque_hf;speed_hf,718.538004204;2.91040565506,718.538004204;2.91040565506,1;1,100,,,1,available,outputs/safe_matrix/time-safe-v1/aggressive_clean_ppo_seed1/comparison.csv,outputs/safe_matrix/time-safe-v1/aggressive_clean_ppo_seed1/comparison.csv
+seed,tracking,aggressive,clean_ppo,2,tracking_xy;tracking_yaw,0.482260686787;2.48038553619,0.482260686787;2.48038553619,1;1,100,,,1,available,outputs/safe_matrix/time-safe-v1/aggressive_clean_ppo_seed2/comparison.csv,outputs/safe_matrix/time-safe-v1/aggressive_clean_ppo_seed2/comparison.csv
+seed,load,aggressive,clean_ppo,2,torque_rms;power,56.6463711683;9884.62738507,56.6463711683;9884.62738507,1;1,100,,,1,available,outputs/safe_matrix/time-safe-v1/aggressive_clean_ppo_seed2/comparison.csv,outputs/safe_matrix/time-safe-v1/aggressive_clean_ppo_seed2/comparison.csv
+seed,hf,aggressive,clean_ppo,2,torque_hf;speed_hf,930.380137371;4.90054767656,930.380137371;4.90054767656,1;1,100,,,1,available,outputs/safe_matrix/time-safe-v1/aggressive_clean_ppo_seed2/comparison.csv,outputs/safe_matrix/time-safe-v1/aggressive_clean_ppo_seed2/comparison.csv
+seed,tracking,aggressive,td_reward,0,tracking_xy;tracking_yaw,0.406946143722;2.29801078437,0.873755097113;2.79727522963,0.465743942515;0.821517582549,64.3630762532,,,1,available,outputs/safe_matrix/time-safe-v1/aggressive_transition_time_reward_ppo_seed0/comparison.csv,outputs/safe_matrix/time-safe-v1/aggressive_clean_ppo_seed0/comparison.csv
+seed,load,aggressive,td_reward,0,torque_rms;power,54.4374795651;11908.4899455,51.3217710115;9569.05600232,1.06070929534;1.24447907324,115.259418429,,,1,available,outputs/safe_matrix/time-safe-v1/aggressive_transition_time_reward_ppo_seed0/comparison.csv,outputs/safe_matrix/time-safe-v1/aggressive_clean_ppo_seed0/comparison.csv
+seed,hf,aggressive,td_reward,0,torque_hf;speed_hf,738.053338953;4.54142737261,1289.5020093;6.28314005886,0.572355322929;0.722795820253,64.7575571591,,,1,available,outputs/safe_matrix/time-safe-v1/aggressive_transition_time_reward_ppo_seed0/comparison.csv,outputs/safe_matrix/time-safe-v1/aggressive_clean_ppo_seed0/comparison.csv
+seed,tracking,aggressive,td_reward,1,tracking_xy;tracking_yaw,0.702539018179;2.28185744229,0.507183406276;3.67592963677,1.38517745156;0.620756561678,100.296700662,,,1,available,outputs/safe_matrix/time-safe-v1/aggressive_transition_time_reward_ppo_seed1/comparison.csv,outputs/safe_matrix/time-safe-v1/aggressive_clean_ppo_seed1/comparison.csv
+seed,load,aggressive,td_reward,1,torque_rms;power,46.4399831033;8316.33099183,55.8783662064;10023.7398874,0.831090567891;0.829663487406,83.0377027648,,,1,available,outputs/safe_matrix/time-safe-v1/aggressive_transition_time_reward_ppo_seed1/comparison.csv,outputs/safe_matrix/time-safe-v1/aggressive_clean_ppo_seed1/comparison.csv
+seed,hf,aggressive,td_reward,1,torque_hf;speed_hf,807.068432388;4.47464948023,718.538004204;2.91040565506,1.12320911026;1.53746591045,133.033751035,,,1,available,outputs/safe_matrix/time-safe-v1/aggressive_transition_time_reward_ppo_seed1/comparison.csv,outputs/safe_matrix/time-safe-v1/aggressive_clean_ppo_seed1/comparison.csv
+seed,tracking,aggressive,td_reward,2,tracking_xy;tracking_yaw,0.61228100209;2.39370195166,0.482260686787;2.48038553619,1.26960587679;0.965052374615,111.73291257,,,1,available,outputs/safe_matrix/time-safe-v1/aggressive_transition_time_reward_ppo_seed2/comparison.csv,outputs/safe_matrix/time-safe-v1/aggressive_clean_ppo_seed2/comparison.csv
+seed,load,aggressive,td_reward,2,torque_rms;power,80.4269351703;18051.3444968,56.6463711683;9884.62738507,1.41980736827;1.82620384093,162.30056046,,,1,available,outputs/safe_matrix/time-safe-v1/aggressive_transition_time_reward_ppo_seed2/comparison.csv,outputs/safe_matrix/time-safe-v1/aggressive_clean_ppo_seed2/comparison.csv
+seed,hf,aggressive,td_reward,2,torque_hf;speed_hf,1671.07078456;5.80303328411,930.380137371;4.90054767656,1.79611614376;1.18416015252,149.013814814,,,1,available,outputs/safe_matrix/time-safe-v1/aggressive_transition_time_reward_ppo_seed2/comparison.csv,outputs/safe_matrix/time-safe-v1/aggressive_clean_ppo_seed2/comparison.csv
+seed,tracking,aggressive,fd_reward,0,tracking_xy;tracking_yaw,0.382552699881;3.01342293337,0.873755097113;2.79727522963,0.437826000839;1.07727080319,75.7548402015,,,1,available,outputs/archives/reward-ppo-v1-20260922/data/outputs/reward_matrix/reward-ppo-v1/aggressive_frequency_seed0/comparison.csv,outputs/safe_matrix/time-safe-v1/aggressive_clean_ppo_seed0/comparison.csv
+seed,load,aggressive,fd_reward,0,torque_rms;power,57.2117793216;10942.7358882,51.3217710115;9569.05600232,1.11476627158;1.14355437835,112.916032497,,,1,available,outputs/archives/reward-ppo-v1-20260922/data/outputs/reward_matrix/reward-ppo-v1/aggressive_frequency_seed0/comparison.csv,outputs/safe_matrix/time-safe-v1/aggressive_clean_ppo_seed0/comparison.csv
+seed,hf,aggressive,fd_reward,0,torque_hf;speed_hf,1087.0646847;4.71447871753,1289.5020093;6.28314005886,0.843011237557;0.75033799555,79.6674616554,,,1,available,outputs/archives/reward-ppo-v1-20260922/data/outputs/reward_matrix/reward-ppo-v1/aggressive_frequency_seed0/comparison.csv,outputs/safe_matrix/time-safe-v1/aggressive_clean_ppo_seed0/comparison.csv
+seed,tracking,aggressive,fd_reward,1,tracking_xy;tracking_yaw,0.380764317947;1.71316984393,0.507183406276;3.67592963677,0.750742854036;0.4660507717,60.8396812868,,,1,available,outputs/archives/reward-ppo-v1-20260922/data/outputs/reward_matrix/reward-ppo-v1/aggressive_frequency_seed1/comparison.csv,outputs/safe_matrix/time-safe-v1/aggressive_clean_ppo_seed1/comparison.csv
+seed,load,aggressive,fd_reward,1,torque_rms;power,78.8946282658;16610.4724531,55.8783662064;10023.7398874,1.41189933819;1.65711327705,153.450630762,,,1,available,outputs/archives/reward-ppo-v1-20260922/data/outputs/reward_matrix/reward-ppo-v1/aggressive_frequency_seed1/comparison.csv,outputs/safe_matrix/time-safe-v1/aggressive_clean_ppo_seed1/comparison.csv
+seed,hf,aggressive,fd_reward,1,torque_hf;speed_hf,1096.9631741;5.89351628942,718.538004204;2.91040565506,1.52665992291;2.0249810466,177.582048475,,,1,available,outputs/archives/reward-ppo-v1-20260922/data/outputs/reward_matrix/reward-ppo-v1/aggressive_frequency_seed1/comparison.csv,outputs/safe_matrix/time-safe-v1/aggressive_clean_ppo_seed1/comparison.csv
+seed,tracking,aggressive,fd_reward,2,tracking_xy;tracking_yaw,1.08312568684;2.98839049568,0.482260686787;2.48038553619,2.24593402803;1.20480887027,172.537144915,,,1,available,outputs/archives/reward-ppo-v1-20260922/data/outputs/reward_matrix/reward-ppo-v1/aggressive_frequency_seed2/comparison.csv,outputs/safe_matrix/time-safe-v1/aggressive_clean_ppo_seed2/comparison.csv
+seed,load,aggressive,fd_reward,2,torque_rms;power,58.0050077893;9107.05172137,56.6463711683;9884.62738507,1.02398453057;0.921334853262,97.2659691917,,,1,available,outputs/archives/reward-ppo-v1-20260922/data/outputs/reward_matrix/reward-ppo-v1/aggressive_frequency_seed2/comparison.csv,outputs/safe_matrix/time-safe-v1/aggressive_clean_ppo_seed2/comparison.csv
+seed,hf,aggressive,fd_reward,2,torque_hf;speed_hf,1009.81117366;5.41134817568,930.380137371;4.90054767656,1.0853748195;1.10423334958,109.480408454,,,1,available,outputs/archives/reward-ppo-v1-20260922/data/outputs/reward_matrix/reward-ppo-v1/aggressive_frequency_seed2/comparison.csv,outputs/safe_matrix/time-safe-v1/aggressive_clean_ppo_seed2/comparison.csv
+seed,tracking,aggressive,td_constraint,0,tracking_xy;tracking_yaw,0.330292679762;1.30246129577,0.873755097113;2.79727522963,0.378015167927;0.465617856253,42.181651209,,,1,available,outputs/safe_matrix/time-safe-v1/aggressive_ppo_lagrangian_seed0/comparison.csv,outputs/safe_matrix/time-safe-v1/aggressive_clean_ppo_seed0/comparison.csv
+seed,load,aggressive,td_constraint,0,torque_rms;power,30.9143224409;4143.14633447,51.3217710115;9569.05600232,0.602362736741;0.432973360535,51.7668048638,,,1,available,outputs/safe_matrix/time-safe-v1/aggressive_ppo_lagrangian_seed0/comparison.csv,outputs/safe_matrix/time-safe-v1/aggressive_clean_ppo_seed0/comparison.csv
+seed,hf,aggressive,td_constraint,0,torque_hf;speed_hf,143.69613023;0.920938164798,1289.5020093;6.28314005886,0.111435367447;0.146572916754,12.90041421,,,1,available,outputs/safe_matrix/time-safe-v1/aggressive_ppo_lagrangian_seed0/comparison.csv,outputs/safe_matrix/time-safe-v1/aggressive_clean_ppo_seed0/comparison.csv
+seed,tracking,aggressive,td_constraint,1,tracking_xy;tracking_yaw,0.41970883814;1.56520594546,0.507183406276;3.67592963677,0.827528726189;0.425798668668,62.6663697429,,,1,available,outputs/safe_matrix/time-safe-v1/aggressive_ppo_lagrangian_seed1/comparison.csv,outputs/safe_matrix/time-safe-v1/aggressive_clean_ppo_seed1/comparison.csv
+seed,load,aggressive,td_constraint,1,torque_rms;power,26.7518651068;2593.9253905,55.8783662064;10023.7398874,0.478751741023;0.258778202511,36.8764971767,,,1,available,outputs/safe_matrix/time-safe-v1/aggressive_ppo_lagrangian_seed1/comparison.csv,outputs/safe_matrix/time-safe-v1/aggressive_clean_ppo_seed1/comparison.csv
+seed,hf,aggressive,td_constraint,1,torque_hf;speed_hf,158.756571474;1.06878736363,718.538004204;2.91040565506,0.220943875682;0.367229689021,29.4086782352,,,1,available,outputs/safe_matrix/time-safe-v1/aggressive_ppo_lagrangian_seed1/comparison.csv,outputs/safe_matrix/time-safe-v1/aggressive_clean_ppo_seed1/comparison.csv
+seed,tracking,aggressive,td_constraint,2,tracking_xy;tracking_yaw,0.550171088488;1.86928104618,0.482260686787;2.48038553619,1.14081678968;0.75362520016,94.7220994918,,,1,available,outputs/safe_matrix/time-safe-v1/aggressive_ppo_lagrangian_seed2/comparison.csv,outputs/safe_matrix/time-safe-v1/aggressive_clean_ppo_seed2/comparison.csv
+seed,load,aggressive,td_constraint,2,torque_rms;power,19.4298240252;1340.16502727,56.6463711683;9884.62738507,0.343002095711;0.135580733098,23.9291414405,,,1,available,outputs/safe_matrix/time-safe-v1/aggressive_ppo_lagrangian_seed2/comparison.csv,outputs/safe_matrix/time-safe-v1/aggressive_clean_ppo_seed2/comparison.csv
+seed,hf,aggressive,td_constraint,2,torque_hf;speed_hf,65.1366403396;0.637968888699,930.380137371;4.90054767656,0.0700107813175;0.130183181719,10.0096981518,,,1,available,outputs/safe_matrix/time-safe-v1/aggressive_ppo_lagrangian_seed2/comparison.csv,outputs/safe_matrix/time-safe-v1/aggressive_clean_ppo_seed2/comparison.csv
+seed,tracking,aggressive,hf_constraint,0,tracking_xy;tracking_yaw,0.3187431974;2.06929698539,0.873755097113;2.79727522963,0.364796953349;0.739754516637,55.2275734993,,,1,available,artifacts/remote_exports/frequency-safe-v1-final-20261024/outputs/safe_matrix/frequency-safe-v1/aggressive_ppo_lagrangian_hf_seed0/comparison.csv,outputs/safe_matrix/time-safe-v1/aggressive_clean_ppo_seed0/comparison.csv
+seed,load,aggressive,hf_constraint,0,torque_rms;power,59.0310094623;4339.83395523,51.3217710115;9569.05600232,1.15021380398;0.453527908518,80.187085625,,,1,available,artifacts/remote_exports/frequency-safe-v1-final-20261024/outputs/safe_matrix/frequency-safe-v1/aggressive_ppo_lagrangian_hf_seed0/comparison.csv,outputs/safe_matrix/time-safe-v1/aggressive_clean_ppo_seed0/comparison.csv
+seed,hf,aggressive,hf_constraint,0,torque_hf;speed_hf,121.131338641;0.840029055194,1289.5020093;6.28314005886,0.0939365257033;0.133695739284,11.3816132494,,,1,available,artifacts/remote_exports/frequency-safe-v1-final-20261024/outputs/safe_matrix/frequency-safe-v1/aggressive_ppo_lagrangian_hf_seed0/comparison.csv,outputs/safe_matrix/time-safe-v1/aggressive_clean_ppo_seed0/comparison.csv
+seed,tracking,aggressive,hf_constraint,1,tracking_xy;tracking_yaw,0.165235066241;1.30131798066,0.507183406276;3.67592963677,0.325789574731;0.354010579431,33.9900077081,,,1,available,artifacts/remote_exports/frequency-safe-v1-final-20261024/outputs/safe_matrix/frequency-safe-v1/aggressive_ppo_lagrangian_hf_seed1/comparison.csv,outputs/safe_matrix/time-safe-v1/aggressive_clean_ppo_seed1/comparison.csv
+seed,load,aggressive,hf_constraint,1,torque_rms;power,65.1656670517;1893.37359197,55.8783662064;10023.7398874,1.16620566197;0.188888938983,67.7547300478,,,1,available,artifacts/remote_exports/frequency-safe-v1-final-20261024/outputs/safe_matrix/frequency-safe-v1/aggressive_ppo_lagrangian_hf_seed1/comparison.csv,outputs/safe_matrix/time-safe-v1/aggressive_clean_ppo_seed1/comparison.csv
+seed,hf,aggressive,hf_constraint,1,torque_hf;speed_hf,71.4861451377;0.506270996507,718.538004204;2.91040565506,0.099488328689;0.173952038482,13.6720183585,,,1,available,artifacts/remote_exports/frequency-safe-v1-final-20261024/outputs/safe_matrix/frequency-safe-v1/aggressive_ppo_lagrangian_hf_seed1/comparison.csv,outputs/safe_matrix/time-safe-v1/aggressive_clean_ppo_seed1/comparison.csv
+seed,tracking,aggressive,hf_constraint,2,tracking_xy;tracking_yaw,0.210866835568;1.02394488308,0.482260686787;2.48038553619,0.437246579175;0.412816825506,42.503170234,,,1,available,artifacts/remote_exports/frequency-safe-v1-final-20261024/outputs/safe_matrix/frequency-safe-v1/aggressive_ppo_lagrangian_hf_seed2/comparison.csv,outputs/safe_matrix/time-safe-v1/aggressive_clean_ppo_seed2/comparison.csv
+seed,load,aggressive,hf_constraint,2,torque_rms;power,51.6504871025;3242.58456056,56.6463711683;9884.62738507,0.91180575273;0.328043175959,61.9924464344,,,1,available,artifacts/remote_exports/frequency-safe-v1-final-20261024/outputs/safe_matrix/frequency-safe-v1/aggressive_ppo_lagrangian_hf_seed2/comparison.csv,outputs/safe_matrix/time-safe-v1/aggressive_clean_ppo_seed2/comparison.csv
+seed,hf,aggressive,hf_constraint,2,torque_hf;speed_hf,98.6564720366;0.751881760274,930.380137371;4.90054767656,0.106038884617;0.153428108427,12.9733496522,,,1,available,artifacts/remote_exports/frequency-safe-v1-final-20261024/outputs/safe_matrix/frequency-safe-v1/aggressive_ppo_lagrangian_hf_seed2/comparison.csv,outputs/safe_matrix/time-safe-v1/aggressive_clean_ppo_seed2/comparison.csv
+seed,tracking,aggressive,action_projection,0,tracking_xy;tracking_yaw,1.29920950263;0.907579726704,0.873755097113;2.79727522963,1.48692637893;0.324451350761,90.5688864848,,,1,available,outputs/safe_matrix/time-safe-v1/aggressive_clean_ppo_projection_seed0/comparison.csv,outputs/safe_matrix/time-safe-v1/aggressive_clean_ppo_seed0/comparison.csv
+seed,load,aggressive,action_projection,0,torque_rms;power,15.5352783428;830.92869819,51.3217710115;9569.05600232,0.302703473334;0.0868349707628,19.4769222048,,,1,available,outputs/safe_matrix/time-safe-v1/aggressive_clean_ppo_projection_seed0/comparison.csv,outputs/safe_matrix/time-safe-v1/aggressive_clean_ppo_seed0/comparison.csv
+seed,hf,aggressive,action_projection,0,torque_hf;speed_hf,21.5513766179;0.128400318136,1289.5020093;6.28314005886,0.016712945356;0.0204356924934,1.85743189247,,,1,available,outputs/safe_matrix/time-safe-v1/aggressive_clean_ppo_projection_seed0/comparison.csv,outputs/safe_matrix/time-safe-v1/aggressive_clean_ppo_seed0/comparison.csv
+seed,tracking,aggressive,action_projection,1,tracking_xy;tracking_yaw,0.94715230135;1.16690719547,0.507183406276;3.67592963677,1.86747494029;0.317445465713,109.2460203,,,1,available,outputs/safe_matrix/time-safe-v1/aggressive_clean_ppo_projection_seed1/comparison.csv,outputs/safe_matrix/time-safe-v1/aggressive_clean_ppo_seed1/comparison.csv
+seed,load,aggressive,action_projection,1,torque_rms;power,10.832872536;246.756344238,55.8783662064;10023.7398874,0.193865233926;0.0246171934836,10.9241213705,,,1,available,outputs/safe_matrix/time-safe-v1/aggressive_clean_ppo_projection_seed1/comparison.csv,outputs/safe_matrix/time-safe-v1/aggressive_clean_ppo_seed1/comparison.csv
+seed,hf,aggressive,action_projection,1,torque_hf;speed_hf,14.1406202937;0.0567802037183,718.538004204;2.91040565506,0.0196797110396;0.0195093778833,1.95945444615,,,1,available,outputs/safe_matrix/time-safe-v1/aggressive_clean_ppo_projection_seed1/comparison.csv,outputs/safe_matrix/time-safe-v1/aggressive_clean_ppo_seed1/comparison.csv
+seed,tracking,aggressive,action_projection,2,tracking_xy;tracking_yaw,0.99512760463;1.10804487951,0.482260686787;2.48038553619,2.06346408051;0.446722843422,125.509346197,,,1,available,outputs/safe_matrix/time-safe-v1/aggressive_clean_ppo_projection_seed2/comparison.csv,outputs/safe_matrix/time-safe-v1/aggressive_clean_ppo_seed2/comparison.csv
+seed,load,aggressive,action_projection,2,torque_rms;power,13.3847985947;416.743923204,56.6463711683;9884.62738507,0.236286955698;0.0421608126406,13.9223884169,,,1,available,outputs/safe_matrix/time-safe-v1/aggressive_clean_ppo_projection_seed2/comparison.csv,outputs/safe_matrix/time-safe-v1/aggressive_clean_ppo_seed2/comparison.csv
+seed,hf,aggressive,action_projection,2,torque_hf;speed_hf,12.094125599;0.0684589617553,930.380137371;4.90054767656,0.0129991227383;0.0139696552862,1.34843890123,,,1,available,outputs/safe_matrix/time-safe-v1/aggressive_clean_ppo_projection_seed2/comparison.csv,outputs/safe_matrix/time-safe-v1/aggressive_clean_ppo_seed2/comparison.csv
+seed,tracking,abrupt,clean_ppo,0,tracking_xy;tracking_yaw,0.19045906005;0.76712687103,0.19045906005;0.76712687103,1;1,100,,,1,available,outputs/safe_matrix/time-safe-v1/abrupt_clean_ppo_seed0/comparison.csv,outputs/safe_matrix/time-safe-v1/abrupt_clean_ppo_seed0/comparison.csv
+seed,load,abrupt,clean_ppo,0,torque_rms;power,39.3267571083;2848.67122663,39.3267571083;2848.67122663,1;1,100,,,1,available,outputs/safe_matrix/time-safe-v1/abrupt_clean_ppo_seed0/comparison.csv,outputs/safe_matrix/time-safe-v1/abrupt_clean_ppo_seed0/comparison.csv
+seed,hf,abrupt,clean_ppo,0,torque_hf;speed_hf,299.420985145;1.04483034717,299.420985145;1.04483034717,1;1,100,,,1,available,outputs/safe_matrix/time-safe-v1/abrupt_clean_ppo_seed0/comparison.csv,outputs/safe_matrix/time-safe-v1/abrupt_clean_ppo_seed0/comparison.csv
+seed,tracking,abrupt,clean_ppo,1,tracking_xy;tracking_yaw,0.232701304162;1.39819705158,0.232701304162;1.39819705158,1;1,100,,,1,available,outputs/safe_matrix/time-safe-v1/abrupt_clean_ppo_seed1/comparison.csv,outputs/safe_matrix/time-safe-v1/abrupt_clean_ppo_seed1/comparison.csv
+seed,load,abrupt,clean_ppo,1,torque_rms;power,44.2883126622;2783.72457298,44.2883126622;2783.72457298,1;1,100,,,1,available,outputs/safe_matrix/time-safe-v1/abrupt_clean_ppo_seed1/comparison.csv,outputs/safe_matrix/time-safe-v1/abrupt_clean_ppo_seed1/comparison.csv
+seed,hf,abrupt,clean_ppo,1,torque_hf;speed_hf,234.030192502;0.929778573999,234.030192502;0.929778573999,1;1,100,,,1,available,outputs/safe_matrix/time-safe-v1/abrupt_clean_ppo_seed1/comparison.csv,outputs/safe_matrix/time-safe-v1/abrupt_clean_ppo_seed1/comparison.csv
+seed,tracking,abrupt,clean_ppo,2,tracking_xy;tracking_yaw,0.154796700832;0.435303117809,0.154796700832;0.435303117809,1;1,100,,,1,available,outputs/safe_matrix/time-safe-v1/abrupt_clean_ppo_seed2/comparison.csv,outputs/safe_matrix/time-safe-v1/abrupt_clean_ppo_seed2/comparison.csv
+seed,load,abrupt,clean_ppo,2,torque_rms;power,26.3077540139;2438.46065283,26.3077540139;2438.46065283,1;1,100,,,1,available,outputs/safe_matrix/time-safe-v1/abrupt_clean_ppo_seed2/comparison.csv,outputs/safe_matrix/time-safe-v1/abrupt_clean_ppo_seed2/comparison.csv
+seed,hf,abrupt,clean_ppo,2,torque_hf;speed_hf,225.444969182;1.99157279442,225.444969182;1.99157279442,1;1,100,,,1,available,outputs/safe_matrix/time-safe-v1/abrupt_clean_ppo_seed2/comparison.csv,outputs/safe_matrix/time-safe-v1/abrupt_clean_ppo_seed2/comparison.csv
+seed,tracking,abrupt,td_reward,0,tracking_xy;tracking_yaw,0.123529350922;0.685993788666,0.19045906005;0.76712687103,0.648587422884;0.894237725952,77.1412574418,,,1,available,outputs/safe_matrix/time-safe-v1/abrupt_transition_time_reward_ppo_seed0/comparison.csv,outputs/safe_matrix/time-safe-v1/abrupt_clean_ppo_seed0/comparison.csv
+seed,load,abrupt,td_reward,0,torque_rms;power,32.3372934276;2604.58977309,39.3267571083;2848.67122663,0.82227205611;0.914317436404,86.8294746257,,,1,available,outputs/safe_matrix/time-safe-v1/abrupt_transition_time_reward_ppo_seed0/comparison.csv,outputs/safe_matrix/time-safe-v1/abrupt_clean_ppo_seed0/comparison.csv
+seed,hf,abrupt,td_reward,0,torque_hf;speed_hf,280.085953198;1.23078719563,299.420985145;1.04483034717,0.935425261065;1.17797803151,105.670164629,,,1,available,outputs/safe_matrix/time-safe-v1/abrupt_transition_time_reward_ppo_seed0/comparison.csv,outputs/safe_matrix/time-safe-v1/abrupt_clean_ppo_seed0/comparison.csv
+seed,tracking,abrupt,td_reward,1,tracking_xy;tracking_yaw,0.117751260505;0.537237842255,0.232701304162;1.39819705158,0.506018910937;0.384236143,44.5127526968,,,1,available,outputs/safe_matrix/time-safe-v1/abrupt_transition_time_reward_ppo_seed1/comparison.csv,outputs/safe_matrix/time-safe-v1/abrupt_clean_ppo_seed1/comparison.csv
+seed,load,abrupt,td_reward,1,torque_rms;power,46.9276714782;2486.08149831,44.2883126622;2783.72457298,1.05959492827;0.893077397973,97.6336163119,,,1,available,outputs/safe_matrix/time-safe-v1/abrupt_transition_time_reward_ppo_seed1/comparison.csv,outputs/safe_matrix/time-safe-v1/abrupt_clean_ppo_seed1/comparison.csv
+seed,hf,abrupt,td_reward,1,torque_hf;speed_hf,302.177605134;1.17418302659,234.030192502;0.929778573999,1.29119068742;1.26286307238,127.70268799,,,1,available,outputs/safe_matrix/time-safe-v1/abrupt_transition_time_reward_ppo_seed1/comparison.csv,outputs/safe_matrix/time-safe-v1/abrupt_clean_ppo_seed1/comparison.csv
+seed,tracking,abrupt,td_reward,2,tracking_xy;tracking_yaw,0.158026637184;0.908081265344,0.154796700832;0.435303117809,1.02086566661;2.08608950451,155.347758556,,,1,available,outputs/safe_matrix/time-safe-v1/abrupt_transition_time_reward_ppo_seed2/comparison.csv,outputs/safe_matrix/time-safe-v1/abrupt_clean_ppo_seed2/comparison.csv
+seed,load,abrupt,td_reward,2,torque_rms;power,49.1060735622;3652.9829216,26.3077540139;2438.46065283,1.86660075719;1.4980692501,168.233500365,,,1,available,outputs/safe_matrix/time-safe-v1/abrupt_transition_time_reward_ppo_seed2/comparison.csv,outputs/safe_matrix/time-safe-v1/abrupt_clean_ppo_seed2/comparison.csv
+seed,hf,abrupt,td_reward,2,torque_hf;speed_hf,387.586720483;1.19391701419,225.444969182;1.99157279442,1.71920767134;0.599484496639,115.934608399,,,1,available,outputs/safe_matrix/time-safe-v1/abrupt_transition_time_reward_ppo_seed2/comparison.csv,outputs/safe_matrix/time-safe-v1/abrupt_clean_ppo_seed2/comparison.csv
+seed,tracking,abrupt,fd_reward,0,tracking_xy;tracking_yaw,0.255822888229;1.32856500431,0.19045906005;0.76712687103,1.34319096273;1.73187129076,153.753112674,,,1,available,outputs/archives/reward-ppo-v1-20260922/data/outputs/reward_matrix/reward-ppo-v1/abrupt_frequency_seed0/comparison.csv,outputs/safe_matrix/time-safe-v1/abrupt_clean_ppo_seed0/comparison.csv
+seed,load,abrupt,fd_reward,0,torque_rms;power,38.689984239;3459.57005186,39.3267571083;2848.67122663,0.983808152106;1.21445044957,109.912930084,,,1,available,outputs/archives/reward-ppo-v1-20260922/data/outputs/reward_matrix/reward-ppo-v1/abrupt_frequency_seed0/comparison.csv,outputs/safe_matrix/time-safe-v1/abrupt_clean_ppo_seed0/comparison.csv
+seed,hf,abrupt,fd_reward,0,torque_hf;speed_hf,268.055064743;0.97934305463,299.420985145;1.04483034717,0.895244749173;0.9373225589,91.6283654037,,,1,available,outputs/archives/reward-ppo-v1-20260922/data/outputs/reward_matrix/reward-ppo-v1/abrupt_frequency_seed0/comparison.csv,outputs/safe_matrix/time-safe-v1/abrupt_clean_ppo_seed0/comparison.csv
+seed,tracking,abrupt,fd_reward,1,tracking_xy;tracking_yaw,0.243450077173;0.714793975733,0.232701304162;1.39819705158,1.04619128823;0.511225492089,77.8708390159,,,1,available,outputs/archives/reward-ppo-v1-20260922/data/outputs/reward_matrix/reward-ppo-v1/abrupt_frequency_seed1/comparison.csv,outputs/safe_matrix/time-safe-v1/abrupt_clean_ppo_seed1/comparison.csv
+seed,load,abrupt,fd_reward,1,torque_rms;power,43.2608320349;2616.18716317,44.2883126622;2783.72457298,0.976800185749;0.939815378492,95.830778212,,,1,available,outputs/archives/reward-ppo-v1-20260922/data/outputs/reward_matrix/reward-ppo-v1/abrupt_frequency_seed1/comparison.csv,outputs/safe_matrix/time-safe-v1/abrupt_clean_ppo_seed1/comparison.csv
+seed,hf,abrupt,fd_reward,1,torque_hf;speed_hf,266.130352865;1.30874060892,234.030192502;0.929778573999,1.13716247472;1.40758310152,127.237278812,,,1,available,outputs/archives/reward-ppo-v1-20260922/data/outputs/reward_matrix/reward-ppo-v1/abrupt_frequency_seed1/comparison.csv,outputs/safe_matrix/time-safe-v1/abrupt_clean_ppo_seed1/comparison.csv
+seed,tracking,abrupt,fd_reward,2,tracking_xy;tracking_yaw,0.207127396242;2.1165621256,0.154796700832;0.435303117809,1.33806079283;4.86227191814,310.016635548,,,1,available,outputs/archives/reward-ppo-v1-20260922/data/outputs/reward_matrix/reward-ppo-v1/abrupt_frequency_seed2/comparison.csv,outputs/safe_matrix/time-safe-v1/abrupt_clean_ppo_seed2/comparison.csv
+seed,load,abrupt,fd_reward,2,torque_rms;power,40.6206445749;7181.77211499,26.3077540139;2438.46065283,1.54405596743;2.9452072998,224.463163361,,,1,available,outputs/archives/reward-ppo-v1-20260922/data/outputs/reward_matrix/reward-ppo-v1/abrupt_frequency_seed2/comparison.csv,outputs/safe_matrix/time-safe-v1/abrupt_clean_ppo_seed2/comparison.csv
+seed,hf,abrupt,fd_reward,2,torque_hf;speed_hf,1683.49136002;12.0175061624,225.444969182;1.99157279442,7.46741595579;6.03417871343,675.079733461,,,1,available,outputs/archives/reward-ppo-v1-20260922/data/outputs/reward_matrix/reward-ppo-v1/abrupt_frequency_seed2/comparison.csv,outputs/safe_matrix/time-safe-v1/abrupt_clean_ppo_seed2/comparison.csv
+seed,tracking,abrupt,td_constraint,0,tracking_xy;tracking_yaw,0.111024288854;0.661507872658,0.19045906005;0.76712687103,0.582929942135;0.862318734541,72.2624338338,,,1,available,outputs/safe_matrix/time-safe-v1/abrupt_ppo_lagrangian_seed0/comparison.csv,outputs/safe_matrix/time-safe-v1/abrupt_clean_ppo_seed0/comparison.csv
+seed,load,abrupt,td_constraint,0,torque_rms;power,22.625189022;1734.29833186,39.3267571083;2848.67122663,0.57531285785;0.608809579585,59.2061218718,,,1,available,outputs/safe_matrix/time-safe-v1/abrupt_ppo_lagrangian_seed0/comparison.csv,outputs/safe_matrix/time-safe-v1/abrupt_clean_ppo_seed0/comparison.csv
+seed,hf,abrupt,td_constraint,0,torque_hf;speed_hf,165.598191093;1.15651980478,299.420985145;1.04483034717,0.55306140621;1.1068972182,82.9979312205,,,1,available,outputs/safe_matrix/time-safe-v1/abrupt_ppo_lagrangian_seed0/comparison.csv,outputs/safe_matrix/time-safe-v1/abrupt_clean_ppo_seed0/comparison.csv
+seed,tracking,abrupt,td_constraint,1,tracking_xy;tracking_yaw,0.152517761148;0.806523918755,0.232701304162;1.39819705158,0.65542288943;0.57683136854,61.6127128985,,,1,available,outputs/safe_matrix/time-safe-v1/abrupt_ppo_lagrangian_seed1/comparison.csv,outputs/safe_matrix/time-safe-v1/abrupt_clean_ppo_seed1/comparison.csv
+seed,load,abrupt,td_constraint,1,torque_rms;power,25.6593923698;2071.88117753,44.2883126622;2783.72457298,0.579371640675;0.744283826654,66.1827733665,,,1,available,outputs/safe_matrix/time-safe-v1/abrupt_ppo_lagrangian_seed1/comparison.csv,outputs/safe_matrix/time-safe-v1/abrupt_clean_ppo_seed1/comparison.csv
+seed,hf,abrupt,td_constraint,1,torque_hf;speed_hf,126.166422465;0.718695523902,234.030192502;0.929778573999,0.539103186284;0.772974925429,65.6039055857,,,1,available,outputs/safe_matrix/time-safe-v1/abrupt_ppo_lagrangian_seed1/comparison.csv,outputs/safe_matrix/time-safe-v1/abrupt_clean_ppo_seed1/comparison.csv
+seed,tracking,abrupt,td_constraint,2,tracking_xy;tracking_yaw,0.371496681719;0.848399438539,0.154796700832;0.435303117809,2.39990051289;1.94898543987,217.444297638,,,1,available,outputs/safe_matrix/time-safe-v1/abrupt_ppo_lagrangian_seed2/comparison.csv,outputs/safe_matrix/time-safe-v1/abrupt_clean_ppo_seed2/comparison.csv
+seed,load,abrupt,td_constraint,2,torque_rms;power,28.9785796372;1270.64965578,26.3077540139;2438.46065283,1.10152237329;0.521086798878,81.1304586083,,,1,available,outputs/safe_matrix/time-safe-v1/abrupt_ppo_lagrangian_seed2/comparison.csv,outputs/safe_matrix/time-safe-v1/abrupt_clean_ppo_seed2/comparison.csv
+seed,hf,abrupt,td_constraint,2,torque_hf;speed_hf,80.5579671611;0.619808754141,225.444969182;1.99157279442,0.357328741704;0.311215716481,33.4272229092,,,1,available,outputs/safe_matrix/time-safe-v1/abrupt_ppo_lagrangian_seed2/comparison.csv,outputs/safe_matrix/time-safe-v1/abrupt_clean_ppo_seed2/comparison.csv
+seed,tracking,abrupt,hf_constraint,0,tracking_xy;tracking_yaw,0.241588129255;0.353176663336,0.19045906005;0.76712687103,1.26845175647;0.460388857011,86.4420306739,,,1,available,artifacts/remote_exports/frequency-safe-v1-final-20261024/outputs/safe_matrix/frequency-safe-v1/abrupt_ppo_lagrangian_hf_seed0/comparison.csv,outputs/safe_matrix/time-safe-v1/abrupt_clean_ppo_seed0/comparison.csv
+seed,load,abrupt,hf_constraint,0,torque_rms;power,36.1239867744;1698.73003464,39.3267571083;2848.67122663,0.918560019453;0.596323653906,75.744183668,,,1,available,artifacts/remote_exports/frequency-safe-v1-final-20261024/outputs/safe_matrix/frequency-safe-v1/abrupt_ppo_lagrangian_hf_seed0/comparison.csv,outputs/safe_matrix/time-safe-v1/abrupt_clean_ppo_seed0/comparison.csv
+seed,hf,abrupt,hf_constraint,0,torque_hf;speed_hf,71.7528512383;0.176496527911,299.420985145;1.04483034717,0.239638685323;0.168923623235,20.4281154279,,,1,available,artifacts/remote_exports/frequency-safe-v1-final-20261024/outputs/safe_matrix/frequency-safe-v1/abrupt_ppo_lagrangian_hf_seed0/comparison.csv,outputs/safe_matrix/time-safe-v1/abrupt_clean_ppo_seed0/comparison.csv
+seed,tracking,abrupt,hf_constraint,1,tracking_xy;tracking_yaw,0.195691113369;0.50658437591,0.232701304162;1.39819705158,0.840954089509;0.362312576282,60.1633332895,,,1,available,artifacts/remote_exports/frequency-safe-v1-final-20261024/outputs/safe_matrix/frequency-safe-v1/abrupt_ppo_lagrangian_hf_seed1/comparison.csv,outputs/safe_matrix/time-safe-v1/abrupt_clean_ppo_seed1/comparison.csv
+seed,load,abrupt,hf_constraint,1,torque_rms;power,50.7110150329;1676.1822233,44.2883126622;2783.72457298,1.14502025444;0.602136518665,87.357838655,,,1,available,artifacts/remote_exports/frequency-safe-v1-final-20261024/outputs/safe_matrix/frequency-safe-v1/abrupt_ppo_lagrangian_hf_seed1/comparison.csv,outputs/safe_matrix/time-safe-v1/abrupt_clean_ppo_seed1/comparison.csv
+seed,hf,abrupt,hf_constraint,1,torque_hf;speed_hf,51.7424421337;0.168533745713,234.030192502;0.929778573999,0.221093020436;0.181262238586,20.1177629511,,,1,available,artifacts/remote_exports/frequency-safe-v1-final-20261024/outputs/safe_matrix/frequency-safe-v1/abrupt_ppo_lagrangian_hf_seed1/comparison.csv,outputs/safe_matrix/time-safe-v1/abrupt_clean_ppo_seed1/comparison.csv
+seed,tracking,abrupt,hf_constraint,2,tracking_xy;tracking_yaw,0.114731897285;0.414178832817,0.154796700832;0.435303117809,0.74117792349;0.951472240543,84.6325082016,,,1,available,artifacts/remote_exports/frequency-safe-v1-final-20261024/outputs/safe_matrix/frequency-safe-v1/abrupt_ppo_lagrangian_hf_seed2/comparison.csv,outputs/safe_matrix/time-safe-v1/abrupt_clean_ppo_seed2/comparison.csv
+seed,load,abrupt,hf_constraint,2,torque_rms;power,50.7452240762;1826.02677702,26.3077540139;2438.46065283,1.92890750192;0.748844060655,133.887578129,,,1,available,artifacts/remote_exports/frequency-safe-v1-final-20261024/outputs/safe_matrix/frequency-safe-v1/abrupt_ppo_lagrangian_hf_seed2/comparison.csv,outputs/safe_matrix/time-safe-v1/abrupt_clean_ppo_seed2/comparison.csv
+seed,hf,abrupt,hf_constraint,2,torque_hf;speed_hf,56.7419753837;0.16528381272,225.444969182;1.99157279442,0.251688807205;0.0829915999971,16.7340203601,,,1,available,artifacts/remote_exports/frequency-safe-v1-final-20261024/outputs/safe_matrix/frequency-safe-v1/abrupt_ppo_lagrangian_hf_seed2/comparison.csv,outputs/safe_matrix/time-safe-v1/abrupt_clean_ppo_seed2/comparison.csv
+seed,tracking,abrupt,action_projection,0,tracking_xy;tracking_yaw,0.543787367746;0.197363060283,0.19045906005;0.76712687103,2.85514045698;0.257275644664,155.620805082,,,1,available,outputs/safe_matrix/time-safe-v1/abrupt_clean_ppo_projection_seed0/comparison.csv,outputs/safe_matrix/time-safe-v1/abrupt_clean_ppo_seed0/comparison.csv
+seed,load,abrupt,action_projection,0,torque_rms;power,11.081700368;45.0874604252,39.3267571083;2848.67122663,0.281785257235;0.0158275409264,14.8806399081,,,1,available,outputs/safe_matrix/time-safe-v1/abrupt_clean_ppo_projection_seed0/comparison.csv,outputs/safe_matrix/time-safe-v1/abrupt_clean_ppo_seed0/comparison.csv
+seed,hf,abrupt,action_projection,0,torque_hf;speed_hf,8.65106611255;0.0245826269457,299.420985145;1.04483034717,0.0288926512895;0.0235278646071,2.62102579483,,,1,available,outputs/safe_matrix/time-safe-v1/abrupt_clean_ppo_projection_seed0/comparison.csv,outputs/safe_matrix/time-safe-v1/abrupt_clean_ppo_seed0/comparison.csv
+seed,tracking,abrupt,action_projection,1,tracking_xy;tracking_yaw,0.260796590572;0.772145119187,0.232701304162;1.39819705158,1.12073540589;0.552243418274,83.6489412084,,,1,available,outputs/safe_matrix/time-safe-v1/abrupt_clean_ppo_projection_seed1/comparison.csv,outputs/safe_matrix/time-safe-v1/abrupt_clean_ppo_seed1/comparison.csv
+seed,load,abrupt,action_projection,1,torque_rms;power,17.5293753088;815.870569574,44.2883126622;2783.72457298,0.395801380886;0.293085953077,34.4443666981,,,1,available,outputs/safe_matrix/time-safe-v1/abrupt_clean_ppo_projection_seed1/comparison.csv,outputs/safe_matrix/time-safe-v1/abrupt_clean_ppo_seed1/comparison.csv
+seed,hf,abrupt,action_projection,1,torque_hf;speed_hf,21.6139873942;0.112536867859,234.030192502;0.929778573999,0.092355551064;0.121036202603,10.6695876834,,,1,available,outputs/safe_matrix/time-safe-v1/abrupt_clean_ppo_projection_seed1/comparison.csv,outputs/safe_matrix/time-safe-v1/abrupt_clean_ppo_seed1/comparison.csv
+seed,tracking,abrupt,action_projection,2,tracking_xy;tracking_yaw,0.530729654635;0.245817748939,0.154796700832;0.435303117809,3.42855921208;0.564704774402,199.663199324,,,1,available,outputs/safe_matrix/time-safe-v1/abrupt_clean_ppo_projection_seed2/comparison.csv,outputs/safe_matrix/time-safe-v1/abrupt_clean_ppo_seed2/comparison.csv
+seed,load,abrupt,action_projection,2,torque_rms;power,6.52363509321;42.4328388495,26.3077540139;2438.46065283,0.247973851731;0.0174014859744,13.2687668853,,,1,available,outputs/safe_matrix/time-safe-v1/abrupt_clean_ppo_projection_seed2/comparison.csv,outputs/safe_matrix/time-safe-v1/abrupt_clean_ppo_seed2/comparison.csv
+seed,hf,abrupt,action_projection,2,torque_hf;speed_hf,14.2143323479;0.0243427534943,225.444969182;1.99157279442,0.0630501199449;0.0122228791046,3.76364995248,,,1,available,outputs/safe_matrix/time-safe-v1/abrupt_clean_ppo_projection_seed2/comparison.csv,outputs/safe_matrix/time-safe-v1/abrupt_clean_ppo_seed2/comparison.csv
+seed,tracking,push_recovery,clean_ppo,0,tracking_xy;tracking_yaw,0.0963562860748;0.266922370572,0.0963562860748;0.266922370572,1;1,100,,,1,available,outputs/safe_matrix/time-safe-v1/push_recovery_clean_ppo_seed0/comparison.csv,outputs/safe_matrix/time-safe-v1/push_recovery_clean_ppo_seed0/comparison.csv
+seed,load,push_recovery,clean_ppo,0,torque_rms;power,36.8648831699;1695.09318145,36.8648831699;1695.09318145,1;1,100,,,1,available,outputs/safe_matrix/time-safe-v1/push_recovery_clean_ppo_seed0/comparison.csv,outputs/safe_matrix/time-safe-v1/push_recovery_clean_ppo_seed0/comparison.csv
+seed,hf,push_recovery,clean_ppo,0,torque_hf;speed_hf,162.044431907;0.775953020225,162.044431907;0.775953020225,1;1,100,,,1,available,outputs/safe_matrix/time-safe-v1/push_recovery_clean_ppo_seed0/comparison.csv,outputs/safe_matrix/time-safe-v1/push_recovery_clean_ppo_seed0/comparison.csv
+seed,tracking,push_recovery,clean_ppo,1,tracking_xy;tracking_yaw,0.113592766067;0.462861617278,0.113592766067;0.462861617278,1;1,100,,,1,available,outputs/safe_matrix/time-safe-v1/push_recovery_clean_ppo_seed1/comparison.csv,outputs/safe_matrix/time-safe-v1/push_recovery_clean_ppo_seed1/comparison.csv
+seed,load,push_recovery,clean_ppo,1,torque_rms;power,41.974140018;4437.66212325,41.974140018;4437.66212325,1;1,100,,,1,available,outputs/safe_matrix/time-safe-v1/push_recovery_clean_ppo_seed1/comparison.csv,outputs/safe_matrix/time-safe-v1/push_recovery_clean_ppo_seed1/comparison.csv
+seed,hf,push_recovery,clean_ppo,1,torque_hf;speed_hf,361.782167129;1.91799467986,361.782167129;1.91799467986,1;1,100,,,1,available,outputs/safe_matrix/time-safe-v1/push_recovery_clean_ppo_seed1/comparison.csv,outputs/safe_matrix/time-safe-v1/push_recovery_clean_ppo_seed1/comparison.csv
+seed,tracking,push_recovery,clean_ppo,2,tracking_xy;tracking_yaw,0.0789956688059;0.431057052963,0.0789956688059;0.431057052963,1;1,100,,,1,available,outputs/safe_matrix/time-safe-v1/push_recovery_clean_ppo_seed2/comparison.csv,outputs/safe_matrix/time-safe-v1/push_recovery_clean_ppo_seed2/comparison.csv
+seed,load,push_recovery,clean_ppo,2,torque_rms;power,50.7554434964;2045.60843775,50.7554434964;2045.60843775,1;1,100,,,1,available,outputs/safe_matrix/time-safe-v1/push_recovery_clean_ppo_seed2/comparison.csv,outputs/safe_matrix/time-safe-v1/push_recovery_clean_ppo_seed2/comparison.csv
+seed,hf,push_recovery,clean_ppo,2,torque_hf;speed_hf,289.871663114;0.820627653857,289.871663114;0.820627653857,1;1,100,,,1,available,outputs/safe_matrix/time-safe-v1/push_recovery_clean_ppo_seed2/comparison.csv,outputs/safe_matrix/time-safe-v1/push_recovery_clean_ppo_seed2/comparison.csv
+seed,tracking,push_recovery,td_reward,0,tracking_xy;tracking_yaw,0.219446460432;0.311943528016,0.0963562860748;0.266922370572,2.27744830537;1.16866760679,172.305795608,,,1,available,outputs/safe_matrix/time-safe-v1/push_recovery_transition_time_reward_ppo_seed0/comparison.csv,outputs/safe_matrix/time-safe-v1/push_recovery_clean_ppo_seed0/comparison.csv
+seed,load,push_recovery,td_reward,0,torque_rms;power,30.8162766911;1987.51294797,36.8648831699;1695.09318145,0.83592497904;1.17250955271,100.421726587,,,1,available,outputs/safe_matrix/time-safe-v1/push_recovery_transition_time_reward_ppo_seed0/comparison.csv,outputs/safe_matrix/time-safe-v1/push_recovery_clean_ppo_seed0/comparison.csv
+seed,hf,push_recovery,td_reward,0,torque_hf;speed_hf,298.900761154;2.10417933512,162.044431907;0.775953020225,1.84456051736;2.71173547918,227.814799827,,,1,available,outputs/safe_matrix/time-safe-v1/push_recovery_transition_time_reward_ppo_seed0/comparison.csv,outputs/safe_matrix/time-safe-v1/push_recovery_clean_ppo_seed0/comparison.csv
+seed,tracking,push_recovery,td_reward,1,tracking_xy;tracking_yaw,0.105355011539;0.250909504738,0.113592766067;0.462861617278,0.927479937214;0.542083195867,73.4781566541,,,1,available,outputs/safe_matrix/time-safe-v1/push_recovery_transition_time_reward_ppo_seed1/comparison.csv,outputs/safe_matrix/time-safe-v1/push_recovery_clean_ppo_seed1/comparison.csv
+seed,load,push_recovery,td_reward,1,torque_rms;power,60.4300632872;2004.83688668,41.974140018;4437.66212325,1.43969747233;0.451777722367,94.573759735,,,1,available,outputs/safe_matrix/time-safe-v1/push_recovery_transition_time_reward_ppo_seed1/comparison.csv,outputs/safe_matrix/time-safe-v1/push_recovery_clean_ppo_seed1/comparison.csv
+seed,hf,push_recovery,td_reward,1,torque_hf;speed_hf,236.620013246;1.4439172663,361.782167129;1.91799467986,0.654040012874;0.752826523171,70.3433268022,,,1,available,outputs/safe_matrix/time-safe-v1/push_recovery_transition_time_reward_ppo_seed1/comparison.csv,outputs/safe_matrix/time-safe-v1/push_recovery_clean_ppo_seed1/comparison.csv
+seed,tracking,push_recovery,td_reward,2,tracking_xy;tracking_yaw,0.131654042879;0.213954348613,0.0789956688059;0.431057052963,1.66659824354;0.496348098568,108.147317105,,,1,available,outputs/safe_matrix/time-safe-v1/push_recovery_transition_time_reward_ppo_seed2/comparison.csv,outputs/safe_matrix/time-safe-v1/push_recovery_clean_ppo_seed2/comparison.csv
+seed,load,push_recovery,td_reward,2,torque_rms;power,45.3957405191;1680.42990797,50.7554434964;2045.60843775,0.894401415727;0.821481705375,85.7941560551,,,1,available,outputs/safe_matrix/time-safe-v1/push_recovery_transition_time_reward_ppo_seed2/comparison.csv,outputs/safe_matrix/time-safe-v1/push_recovery_clean_ppo_seed2/comparison.csv
+seed,hf,push_recovery,td_reward,2,torque_hf;speed_hf,140.950202606;0.957854522938,289.871663114;0.820627653857,0.486250367118;1.16722184347,82.6736105294,,,1,available,outputs/safe_matrix/time-safe-v1/push_recovery_transition_time_reward_ppo_seed2/comparison.csv,outputs/safe_matrix/time-safe-v1/push_recovery_clean_ppo_seed2/comparison.csv
+seed,tracking,push_recovery,fd_reward,0,tracking_xy;tracking_yaw,0.125371486345;1.42386993289,0.0963562860748;0.266922370572,1.30112410359;5.33439715014,331.776062687,,,1,available,outputs/archives/reward-ppo-v1-20260922/data/outputs/reward_matrix/reward-ppo-v1/push_recovery_frequency_seed0/comparison.csv,outputs/safe_matrix/time-safe-v1/push_recovery_clean_ppo_seed0/comparison.csv
+seed,load,push_recovery,fd_reward,0,torque_rms;power,42.3705865711;4186.78641748,36.8648831699;1695.09318145,1.14934818526;2.46994469879,180.964644203,,,1,available,outputs/archives/reward-ppo-v1-20260922/data/outputs/reward_matrix/reward-ppo-v1/push_recovery_frequency_seed0/comparison.csv,outputs/safe_matrix/time-safe-v1/push_recovery_clean_ppo_seed0/comparison.csv
+seed,hf,push_recovery,fd_reward,0,torque_hf;speed_hf,339.666465204;1.32733273226,162.044431907;0.775953020225,2.09613166714;1.71058388545,190.33577763,,,1,available,outputs/archives/reward-ppo-v1-20260922/data/outputs/reward_matrix/reward-ppo-v1/push_recovery_frequency_seed0/comparison.csv,outputs/safe_matrix/time-safe-v1/push_recovery_clean_ppo_seed0/comparison.csv
+seed,tracking,push_recovery,fd_reward,1,tracking_xy;tracking_yaw,0.19409376722;1.77587704349,0.113592766067;0.462861617278,1.70868070161;3.83673430072,277.270750116,,,1,available,outputs/archives/reward-ppo-v1-20260922/data/outputs/reward_matrix/reward-ppo-v1/push_recovery_frequency_seed1/comparison.csv,outputs/safe_matrix/time-safe-v1/push_recovery_clean_ppo_seed1/comparison.csv
+seed,load,push_recovery,fd_reward,1,torque_rms;power,34.5344535401;3330.71426709,41.974140018;4437.66212325,0.822755475759;0.75055607538,78.665577557,,,1,available,outputs/archives/reward-ppo-v1-20260922/data/outputs/reward_matrix/reward-ppo-v1/push_recovery_frequency_seed1/comparison.csv,outputs/safe_matrix/time-safe-v1/push_recovery_clean_ppo_seed1/comparison.csv
+seed,hf,push_recovery,fd_reward,1,torque_hf;speed_hf,307.803427508;1.94826608907,361.782167129;1.91799467986,0.850797677371;1.01578284316,93.3290260267,,,1,available,outputs/archives/reward-ppo-v1-20260922/data/outputs/reward_matrix/reward-ppo-v1/push_recovery_frequency_seed1/comparison.csv,outputs/safe_matrix/time-safe-v1/push_recovery_clean_ppo_seed1/comparison.csv
+seed,tracking,push_recovery,fd_reward,2,tracking_xy;tracking_yaw,0.154632604589;0.772498208898,0.0789956688059;0.431057052963,1.95748206106;1.79210200503,187.479203304,,,1,available,outputs/archives/reward-ppo-v1-20260922/data/outputs/reward_matrix/reward-ppo-v1/push_recovery_frequency_seed2/comparison.csv,outputs/safe_matrix/time-safe-v1/push_recovery_clean_ppo_seed2/comparison.csv
+seed,load,push_recovery,fd_reward,2,torque_rms;power,54.3750575766;1760.17169858,50.7554434964;2045.60843775,1.07131479563;0.860463647931,96.5889221782,,,1,available,outputs/archives/reward-ppo-v1-20260922/data/outputs/reward_matrix/reward-ppo-v1/push_recovery_frequency_seed2/comparison.csv,outputs/safe_matrix/time-safe-v1/push_recovery_clean_ppo_seed2/comparison.csv
+seed,hf,push_recovery,fd_reward,2,torque_hf;speed_hf,139.746891126;0.545415148091,289.871663114;0.820627653857,0.482099180115;0.664631694445,57.336543728,,,1,available,outputs/archives/reward-ppo-v1-20260922/data/outputs/reward_matrix/reward-ppo-v1/push_recovery_frequency_seed2/comparison.csv,outputs/safe_matrix/time-safe-v1/push_recovery_clean_ppo_seed2/comparison.csv
+seed,tracking,push_recovery,td_constraint,0,tracking_xy;tracking_yaw,0.0772837227643;0.2647038019,0.0963562860748;0.266922370572,0.802062075165;0.991688337446,89.6875206306,,,1,available,outputs/safe_matrix/time-safe-v1/push_recovery_ppo_lagrangian_seed0/comparison.csv,outputs/safe_matrix/time-safe-v1/push_recovery_clean_ppo_seed0/comparison.csv
+seed,load,push_recovery,td_constraint,0,torque_rms;power,33.0617076205;1708.64322546,36.8648831699;1695.09318145,0.896834732071;1.00799368682,95.2414209444,,,1,available,outputs/safe_matrix/time-safe-v1/push_recovery_ppo_lagrangian_seed0/comparison.csv,outputs/safe_matrix/time-safe-v1/push_recovery_clean_ppo_seed0/comparison.csv
+seed,hf,push_recovery,td_constraint,0,torque_hf;speed_hf,218.713067647;1.0180423584,162.044431907;0.775953020225,1.349710478;1.31198968476,133.085008138,,,1,available,outputs/safe_matrix/time-safe-v1/push_recovery_ppo_lagrangian_seed0/comparison.csv,outputs/safe_matrix/time-safe-v1/push_recovery_clean_ppo_seed0/comparison.csv
+seed,tracking,push_recovery,td_constraint,1,tracking_xy;tracking_yaw,0.0838744811723;0.491228928664,0.113592766067;0.462861617278,0.738378719671;1.06128680869,89.9832764179,,,1,available,outputs/safe_matrix/time-safe-v1/push_recovery_ppo_lagrangian_seed1/comparison.csv,outputs/safe_matrix/time-safe-v1/push_recovery_clean_ppo_seed1/comparison.csv
+seed,load,push_recovery,td_constraint,1,torque_rms;power,36.5713641224;1332.67825608,41.974140018;4437.66212325,0.871283225975;0.300310888722,58.5797057349,,,1,available,outputs/safe_matrix/time-safe-v1/push_recovery_ppo_lagrangian_seed1/comparison.csv,outputs/safe_matrix/time-safe-v1/push_recovery_clean_ppo_seed1/comparison.csv
+seed,hf,push_recovery,td_constraint,1,torque_hf;speed_hf,136.268123851;1.07089694602,361.782167129;1.91799467986,0.376657934615;0.558341979395,46.7499957005,,,1,available,outputs/safe_matrix/time-safe-v1/push_recovery_ppo_lagrangian_seed1/comparison.csv,outputs/safe_matrix/time-safe-v1/push_recovery_clean_ppo_seed1/comparison.csv
+seed,tracking,push_recovery,td_constraint,2,tracking_xy;tracking_yaw,0.0989378739847;0.185929769912,0.0789956688059;0.431057052963,1.25244681741;0.431334480282,84.1890648844,,,1,available,outputs/safe_matrix/time-safe-v1/push_recovery_ppo_lagrangian_seed2/comparison.csv,outputs/safe_matrix/time-safe-v1/push_recovery_clean_ppo_seed2/comparison.csv
+seed,load,push_recovery,td_constraint,2,torque_rms;power,33.2316670692;1119.86612818,50.7554434964;2045.60843775,0.6547409456;0.547448919117,60.1094932358,,,1,available,outputs/safe_matrix/time-safe-v1/push_recovery_ppo_lagrangian_seed2/comparison.csv,outputs/safe_matrix/time-safe-v1/push_recovery_clean_ppo_seed2/comparison.csv
+seed,hf,push_recovery,td_constraint,2,torque_hf;speed_hf,89.4204986774;0.509427012504,289.871663114;0.820627653857,0.308483063563;0.62077729176,46.4630177661,,,1,available,outputs/safe_matrix/time-safe-v1/push_recovery_ppo_lagrangian_seed2/comparison.csv,outputs/safe_matrix/time-safe-v1/push_recovery_clean_ppo_seed2/comparison.csv
+seed,tracking,push_recovery,hf_constraint,0,tracking_xy;tracking_yaw,0.101219495162;0.358396638875,0.0963562860748;0.266922370572,1.05047111388;1.34269989476,119.658550432,,,1,available,artifacts/remote_exports/frequency-safe-v1-final-20261024/outputs/safe_matrix/frequency-safe-v1/push_recovery_ppo_lagrangian_hf_seed0/comparison.csv,outputs/safe_matrix/time-safe-v1/push_recovery_clean_ppo_seed0/comparison.csv
+seed,load,push_recovery,hf_constraint,0,torque_rms;power,71.9762960522;887.565262488,36.8648831699;1695.09318145,1.95243521376;0.523608537987,123.802187588,,,1,available,artifacts/remote_exports/frequency-safe-v1-final-20261024/outputs/safe_matrix/frequency-safe-v1/push_recovery_ppo_lagrangian_hf_seed0/comparison.csv,outputs/safe_matrix/time-safe-v1/push_recovery_clean_ppo_seed0/comparison.csv
+seed,hf,push_recovery,hf_constraint,0,torque_hf;speed_hf,26.6650212714;0.0669311559556,162.044431907;0.775953020225,0.164553764407;0.0862567116966,12.5405238052,,,1,available,artifacts/remote_exports/frequency-safe-v1-final-20261024/outputs/safe_matrix/frequency-safe-v1/push_recovery_ppo_lagrangian_hf_seed0/comparison.csv,outputs/safe_matrix/time-safe-v1/push_recovery_clean_ppo_seed0/comparison.csv
+seed,tracking,push_recovery,hf_constraint,1,tracking_xy;tracking_yaw,0.108998594061;0.265028634777,0.113592766067;0.462861617278,0.959555769575;0.572587194281,76.6071481928,,,1,available,artifacts/remote_exports/frequency-safe-v1-final-20261024/outputs/safe_matrix/frequency-safe-v1/push_recovery_ppo_lagrangian_hf_seed1/comparison.csv,outputs/safe_matrix/time-safe-v1/push_recovery_clean_ppo_seed1/comparison.csv
+seed,load,push_recovery,hf_constraint,1,torque_rms;power,62.4116088373;1802.11339039,41.974140018;4437.66212325,1.48690619535;0.406095223191,94.6500709272,,,1,available,artifacts/remote_exports/frequency-safe-v1-final-20261024/outputs/safe_matrix/frequency-safe-v1/push_recovery_ppo_lagrangian_hf_seed1/comparison.csv,outputs/safe_matrix/time-safe-v1/push_recovery_clean_ppo_seed1/comparison.csv
+seed,hf,push_recovery,hf_constraint,1,torque_hf;speed_hf,39.0447875329;0.264793996739,361.782167129;1.91799467986,0.107923471858;0.138057732652,12.2990602255,,,1,available,artifacts/remote_exports/frequency-safe-v1-final-20261024/outputs/safe_matrix/frequency-safe-v1/push_recovery_ppo_lagrangian_hf_seed1/comparison.csv,outputs/safe_matrix/time-safe-v1/push_recovery_clean_ppo_seed1/comparison.csv
+seed,tracking,push_recovery,hf_constraint,2,tracking_xy;tracking_yaw,0.0722952518213;0.157588113532,0.0789956688059;0.431057052963,0.915179944852;0.365585280299,64.0382612575,,,1,available,artifacts/remote_exports/frequency-safe-v1-final-20261024/outputs/safe_matrix/frequency-safe-v1/push_recovery_ppo_lagrangian_hf_seed2/comparison.csv,outputs/safe_matrix/time-safe-v1/push_recovery_clean_ppo_seed2/comparison.csv
+seed,load,push_recovery,hf_constraint,2,torque_rms;power,60.3609819498;1848.04991297,50.7554434964;2045.60843775,1.18925139437;0.903423098411,104.633724639,,,1,available,artifacts/remote_exports/frequency-safe-v1-final-20261024/outputs/safe_matrix/frequency-safe-v1/push_recovery_ppo_lagrangian_hf_seed2/comparison.csv,outputs/safe_matrix/time-safe-v1/push_recovery_clean_ppo_seed2/comparison.csv
+seed,hf,push_recovery,hf_constraint,2,torque_hf;speed_hf,63.5763759517;0.296763368865,289.871663114;0.820627653857,0.219325943311;0.361629744587,29.0477843949,,,1,available,artifacts/remote_exports/frequency-safe-v1-final-20261024/outputs/safe_matrix/frequency-safe-v1/push_recovery_ppo_lagrangian_hf_seed2/comparison.csv,outputs/safe_matrix/time-safe-v1/push_recovery_clean_ppo_seed2/comparison.csv
+seed,tracking,push_recovery,action_projection,0,tracking_xy;tracking_yaw,0.502483314599;0.0903651728123,0.0963562860748;0.266922370572,5.21484726185;0.338544770971,277.669601641,,,1,available,outputs/safe_matrix/time-safe-v1/push_recovery_clean_ppo_projection_seed0/comparison.csv,outputs/safe_matrix/time-safe-v1/push_recovery_clean_ppo_seed0/comparison.csv
+seed,load,push_recovery,action_projection,0,torque_rms;power,6.2981172563;31.1683428961,36.8648831699;1695.09318145,0.170843271828;0.0183873920544,9.46153319413,,,1,available,outputs/safe_matrix/time-safe-v1/push_recovery_clean_ppo_projection_seed0/comparison.csv,outputs/safe_matrix/time-safe-v1/push_recovery_clean_ppo_seed0/comparison.csv
+seed,hf,push_recovery,action_projection,0,torque_hf;speed_hf,14.9162097025;0.0200654845756,162.044431907;0.775953020225,0.0920501218525;0.0258591487534,5.8954635303,,,1,available,outputs/safe_matrix/time-safe-v1/push_recovery_clean_ppo_projection_seed0/comparison.csv,outputs/safe_matrix/time-safe-v1/push_recovery_clean_ppo_seed0/comparison.csv
+seed,tracking,push_recovery,action_projection,1,tracking_xy;tracking_yaw,0.282360239917;0.448072953171,0.113592766067;0.462861617278,2.4857237806;0.96804949135,172.688663598,,,1,available,outputs/safe_matrix/time-safe-v1/push_recovery_clean_ppo_projection_seed1/comparison.csv,outputs/safe_matrix/time-safe-v1/push_recovery_clean_ppo_seed1/comparison.csv
+seed,load,push_recovery,action_projection,1,torque_rms;power,17.2114176491;1122.0802787,41.974140018;4437.66212325,0.410048130629;0.252853923426,33.1451027028,,,1,available,outputs/safe_matrix/time-safe-v1/push_recovery_clean_ppo_projection_seed1/comparison.csv,outputs/safe_matrix/time-safe-v1/push_recovery_clean_ppo_seed1/comparison.csv
+seed,hf,push_recovery,action_projection,1,torque_hf;speed_hf,28.6776882953;0.151781750122,361.782167129;1.91799467986,0.079267832693;0.0791356470983,7.92017398956,,,1,available,outputs/safe_matrix/time-safe-v1/push_recovery_clean_ppo_projection_seed1/comparison.csv,outputs/safe_matrix/time-safe-v1/push_recovery_clean_ppo_seed1/comparison.csv
+seed,tracking,push_recovery,action_projection,2,tracking_xy;tracking_yaw,0.440213544113;0.44874255008,0.0789956688059;0.431057052963,5.57262886393;1.04102820496,330.682853444,,,1,available,outputs/safe_matrix/time-safe-v1/push_recovery_clean_ppo_projection_seed2/comparison.csv,outputs/safe_matrix/time-safe-v1/push_recovery_clean_ppo_seed2/comparison.csv
+seed,load,push_recovery,action_projection,2,torque_rms;power,13.2634703456;379.660535339,50.7554434964;2045.60843775,0.261321139801;0.185597853594,22.3459496697,,,1,available,outputs/safe_matrix/time-safe-v1/push_recovery_clean_ppo_projection_seed2/comparison.csv,outputs/safe_matrix/time-safe-v1/push_recovery_clean_ppo_seed2/comparison.csv
+seed,hf,push_recovery,action_projection,2,torque_hf;speed_hf,18.3477193927;0.0766792675199,289.871663114;0.820627653857,0.0632960089843;0.0934397800995,7.83678945419,,,1,available,outputs/safe_matrix/time-safe-v1/push_recovery_clean_ppo_projection_seed2/comparison.csv,outputs/safe_matrix/time-safe-v1/push_recovery_clean_ppo_seed2/comparison.csv
+summary,hf,abrupt,action_projection,,torque_hf;speed_hf,,,,,5.68475447689,4.35463190909,3,available,,
+summary,hf,abrupt,clean_ppo,,torque_hf;speed_hf,,,,,100,0,3,available,,
+summary,hf,abrupt,fd_reward,,torque_hf;speed_hf,,,,,297.981792559,327.061372609,3,available,,
+summary,hf,abrupt,hf_constraint,,torque_hf;speed_hf,,,,,19.0932995797,2.04907991354,3,available,,
+summary,hf,abrupt,td_constraint,,torque_hf;speed_hf,,,,,60.6763532385,25.1500369726,3,available,,
+summary,hf,abrupt,td_reward,,torque_hf;speed_hf,,,,,116.435820339,11.0248098155,3,available,,
+summary,hf,aggressive,action_projection,,torque_hf;speed_hf,,,,,1.72177507995,0.327318006107,3,available,,
+summary,hf,aggressive,clean_ppo,,torque_hf;speed_hf,,,,,100,0,3,available,,
+summary,hf,aggressive,fd_reward,,torque_hf;speed_hf,,,,,122.243306195,50.1894933935,3,available,,
+summary,hf,aggressive,hf_constraint,,torque_hf;speed_hf,,,,,12.67566042,1.17386244946,3,available,,
+summary,hf,aggressive,td_constraint,,torque_hf;speed_hf,,,,,17.4395968657,10.4658129858,3,available,,
+summary,hf,aggressive,td_reward,,torque_hf;speed_hf,,,,,115.601707669,44.7513836705,3,available,,
+summary,hf,nominal,action_projection,,torque_hf;speed_hf,,,,,4.49247216459,1.30946958708,3,available,,
+summary,hf,nominal,clean_ppo,,torque_hf;speed_hf,,,,,100,0,3,available,,
+summary,hf,nominal,fd_reward,,torque_hf;speed_hf,,,,,102.102171146,16.72430181,3,available,,
+summary,hf,nominal,hf_constraint,,torque_hf;speed_hf,,,,,21.2957165955,4.6763220683,3,available,,
+summary,hf,nominal,td_constraint,,torque_hf;speed_hf,,,,,55.4856952559,11.8861793,3,available,,
+summary,hf,nominal,td_reward,,torque_hf;speed_hf,,,,,101.266006718,113.087881059,3,available,,
+summary,hf,push_recovery,action_projection,,torque_hf;speed_hf,,,,,7.21747565802,1.14565496314,3,available,,
+summary,hf,push_recovery,clean_ppo,,torque_hf;speed_hf,,,,,100,0,3,available,,
+summary,hf,push_recovery,fd_reward,,torque_hf;speed_hf,,,,,113.667115795,68.7926411483,3,available,,
+summary,hf,push_recovery,hf_constraint,,torque_hf;speed_hf,,,,,17.9624561419,9.60093500779,3,available,,
+summary,hf,push_recovery,td_constraint,,torque_hf;speed_hf,,,,,75.4326738683,49.928592251,3,available,,
+summary,hf,push_recovery,td_reward,,torque_hf;speed_hf,,,,,126.943912386,87.5740311054,3,available,,
+summary,load,abrupt,action_projection,,torque_rms;power,,,,,20.8645911638,11.78801346,3,available,,
+summary,load,abrupt,clean_ppo,,torque_rms;power,,,,,100,0,3,available,,
+summary,load,abrupt,fd_reward,,torque_rms;power,,,,,143.402290552,70.552998347,3,available,,
+summary,load,abrupt,hf_constraint,,torque_rms;power,,,,,98.996533484,30.7694327678,3,available,,
+summary,load,abrupt,td_constraint,,torque_rms;power,,,,,68.8397846155,11.2010676686,3,available,,
+summary,load,abrupt,td_reward,,torque_rms;power,,,,,117.565530434,44.2110252319,3,available,,
+summary,load,aggressive,action_projection,,torque_rms;power,,,,,14.7744773308,4.33960161372,3,available,,
+summary,load,aggressive,clean_ppo,,torque_rms;power,,,,,100,0,3,available,,
+summary,load,aggressive,fd_reward,,torque_rms;power,,,,,121.210877483,28.9962478427,3,available,,
+summary,load,aggressive,hf_constraint,,torque_rms;power,,,,,69.9780873691,9.29885542165,3,available,,
+summary,load,aggressive,td_constraint,,torque_rms;power,,,,,37.524147827,13.9301279514,3,available,,
+summary,load,aggressive,td_reward,,torque_rms;power,,,,,120.199227218,39.8616536995,3,available,,
+summary,load,nominal,action_projection,,torque_rms;power,,,,,19.6843389667,3.27971771714,3,available,,
+summary,load,nominal,clean_ppo,,torque_rms;power,,,,,100,0,3,available,,
+summary,load,nominal,fd_reward,,torque_rms;power,,,,,106.264576586,25.3713429494,3,available,,
+summary,load,nominal,hf_constraint,,torque_rms;power,,,,,118.427327224,40.8141296936,3,available,,
+summary,load,nominal,td_constraint,,torque_rms;power,,,,,79.7605515007,24.0972425928,3,available,,
+summary,load,nominal,td_reward,,torque_rms;power,,,,,146.20215665,122.386589001,3,available,,
+summary,load,push_recovery,action_projection,,torque_rms;power,,,,,21.6508618555,11.8570749542,3,available,,
+summary,load,push_recovery,clean_ppo,,torque_rms;power,,,,,100,0,3,available,,
+summary,load,push_recovery,fd_reward,,torque_rms;power,,,,,118.739714646,54.628453798,3,available,,
+summary,load,push_recovery,hf_constraint,,torque_rms;power,,,,,107.695327718,14.8152467582,3,available,,
+summary,load,push_recovery,td_constraint,,torque_rms;power,,,,,71.3102066384,20.7391495985,3,available,,
+summary,load,push_recovery,td_reward,,torque_rms;power,,,,,93.5965474591,7.36258533346,3,available,,
+summary,tracking,abrupt,action_projection,,tracking_xy;tracking_yaw,,,,,146.310981871,58.5647643868,3,available,,
+summary,tracking,abrupt,clean_ppo,,tracking_xy;tracking_yaw,,,,,100,0,3,available,,
+summary,tracking,abrupt,fd_reward,,tracking_xy;tracking_yaw,,,,,180.546862413,118.369533583,3,available,,
+summary,tracking,abrupt,hf_constraint,,tracking_xy;tracking_yaw,,,,,77.0792907217,14.6775612681,3,available,,
+summary,tracking,abrupt,td_constraint,,tracking_xy;tracking_yaw,,,,,117.106481457,87.0580964414,3,available,,
+summary,tracking,abrupt,td_reward,,tracking_xy;tracking_yaw,,,,,92.3339228983,56.9579884101,3,available,,
+summary,tracking,aggressive,action_projection,,tracking_xy;tracking_yaw,,,,,108.441417661,17.4841205177,3,available,,
+summary,tracking,aggressive,clean_ppo,,tracking_xy;tracking_yaw,,,,,100,0,3,available,,
+summary,tracking,aggressive,fd_reward,,tracking_xy;tracking_yaw,,,,,103.043888801,60.6432187086,3,available,,
+summary,tracking,aggressive,hf_constraint,,tracking_xy;tracking_yaw,,,,,43.9069171471,10.6881443306,3,available,,
+summary,tracking,aggressive,td_constraint,,tracking_xy;tracking_yaw,,,,,66.5233734812,26.4817302082,3,available,,
+summary,tracking,aggressive,td_reward,,tracking_xy;tracking_yaw,,,,,92.1308964951,24.7181232387,3,available,,
+summary,tracking,nominal,action_projection,,tracking_xy;tracking_yaw,,,,,241.105502557,65.1454931474,3,available,,
+summary,tracking,nominal,clean_ppo,,tracking_xy;tracking_yaw,,,,,100,0,3,available,,
+summary,tracking,nominal,fd_reward,,tracking_xy;tracking_yaw,,,,,97.5063993737,5.39943975354,3,available,,
+summary,tracking,nominal,hf_constraint,,tracking_xy;tracking_yaw,,,,,117.746953513,42.0735598377,3,available,,
+summary,tracking,nominal,td_constraint,,tracking_xy;tracking_yaw,,,,,133.346647935,27.9297460412,3,available,,
+summary,tracking,nominal,td_reward,,tracking_xy;tracking_yaw,,,,,115.068446381,23.1521235263,3,available,,
+summary,tracking,push_recovery,action_projection,,tracking_xy;tracking_yaw,,,,,260.347039561,80.4089197419,3,available,,
+summary,tracking,push_recovery,clean_ppo,,tracking_xy;tracking_yaw,,,,,100,0,3,available,,
+summary,tracking,push_recovery,fd_reward,,tracking_xy;tracking_yaw,,,,,265.508672036,72.8639538282,3,available,,
+summary,tracking,push_recovery,hf_constraint,,tracking_xy;tracking_yaw,,,,,86.7679866274,29.1690952933,3,available,,
+summary,tracking,push_recovery,td_constraint,,tracking_xy;tracking_yaw,,,,,87.9532873109,3.26326458151,3,available,,
+summary,tracking,push_recovery,td_reward,,tracking_xy;tracking_yaw,,,,,117.977089789,50.1417378893,3,available,,
+seed,tracking,Peg Insertion,clean_ppo,0,,,,,,,,0,unavailable_manipulation_experiments_incomplete,,
+seed,tracking,Peg Insertion,clean_ppo,1,,,,,,,,0,unavailable_manipulation_experiments_incomplete,,
+seed,tracking,Peg Insertion,clean_ppo,2,,,,,,,,0,unavailable_manipulation_experiments_incomplete,,
+summary,tracking,Peg Insertion,clean_ppo,,,,,,,,,0,unavailable_manipulation_experiments_incomplete,,
+seed,tracking,Peg Insertion,td_reward,0,,,,,,,,0,unavailable_manipulation_experiments_incomplete,,
+seed,tracking,Peg Insertion,td_reward,1,,,,,,,,0,unavailable_manipulation_experiments_incomplete,,
+seed,tracking,Peg Insertion,td_reward,2,,,,,,,,0,unavailable_manipulation_experiments_incomplete,,
+summary,tracking,Peg Insertion,td_reward,,,,,,,,,0,unavailable_manipulation_experiments_incomplete,,
+seed,tracking,Peg Insertion,fd_reward,0,,,,,,,,0,unavailable_manipulation_experiments_incomplete,,
+seed,tracking,Peg Insertion,fd_reward,1,,,,,,,,0,unavailable_manipulation_experiments_incomplete,,
+seed,tracking,Peg Insertion,fd_reward,2,,,,,,,,0,unavailable_manipulation_experiments_incomplete,,
+summary,tracking,Peg Insertion,fd_reward,,,,,,,,,0,unavailable_manipulation_experiments_incomplete,,
+seed,tracking,Peg Insertion,td_constraint,0,,,,,,,,0,unavailable_manipulation_experiments_incomplete,,
+seed,tracking,Peg Insertion,td_constraint,1,,,,,,,,0,unavailable_manipulation_experiments_incomplete,,
+seed,tracking,Peg Insertion,td_constraint,2,,,,,,,,0,unavailable_manipulation_experiments_incomplete,,
+summary,tracking,Peg Insertion,td_constraint,,,,,,,,,0,unavailable_manipulation_experiments_incomplete,,
+seed,tracking,Peg Insertion,hf_constraint,0,,,,,,,,0,unavailable_manipulation_experiments_incomplete,,
+seed,tracking,Peg Insertion,hf_constraint,1,,,,,,,,0,unavailable_manipulation_experiments_incomplete,,
+seed,tracking,Peg Insertion,hf_constraint,2,,,,,,,,0,unavailable_manipulation_experiments_incomplete,,
+summary,tracking,Peg Insertion,hf_constraint,,,,,,,,,0,unavailable_manipulation_experiments_incomplete,,
+seed,tracking,Peg Insertion,action_projection,0,,,,,,,,0,unavailable_manipulation_experiments_incomplete,,
+seed,tracking,Peg Insertion,action_projection,1,,,,,,,,0,unavailable_manipulation_experiments_incomplete,,
+seed,tracking,Peg Insertion,action_projection,2,,,,,,,,0,unavailable_manipulation_experiments_incomplete,,
+summary,tracking,Peg Insertion,action_projection,,,,,,,,,0,unavailable_manipulation_experiments_incomplete,,
+seed,tracking,Gear Meshing,clean_ppo,0,,,,,,,,0,unavailable_manipulation_experiments_incomplete,,
+seed,tracking,Gear Meshing,clean_ppo,1,,,,,,,,0,unavailable_manipulation_experiments_incomplete,,
+seed,tracking,Gear Meshing,clean_ppo,2,,,,,,,,0,unavailable_manipulation_experiments_incomplete,,
+summary,tracking,Gear Meshing,clean_ppo,,,,,,,,,0,unavailable_manipulation_experiments_incomplete,,
+seed,tracking,Gear Meshing,td_reward,0,,,,,,,,0,unavailable_manipulation_experiments_incomplete,,
+seed,tracking,Gear Meshing,td_reward,1,,,,,,,,0,unavailable_manipulation_experiments_incomplete,,
+seed,tracking,Gear Meshing,td_reward,2,,,,,,,,0,unavailable_manipulation_experiments_incomplete,,
+summary,tracking,Gear Meshing,td_reward,,,,,,,,,0,unavailable_manipulation_experiments_incomplete,,
+seed,tracking,Gear Meshing,fd_reward,0,,,,,,,,0,unavailable_manipulation_experiments_incomplete,,
+seed,tracking,Gear Meshing,fd_reward,1,,,,,,,,0,unavailable_manipulation_experiments_incomplete,,
+seed,tracking,Gear Meshing,fd_reward,2,,,,,,,,0,unavailable_manipulation_experiments_incomplete,,
+summary,tracking,Gear Meshing,fd_reward,,,,,,,,,0,unavailable_manipulation_experiments_incomplete,,
+seed,tracking,Gear Meshing,td_constraint,0,,,,,,,,0,unavailable_manipulation_experiments_incomplete,,
+seed,tracking,Gear Meshing,td_constraint,1,,,,,,,,0,unavailable_manipulation_experiments_incomplete,,
+seed,tracking,Gear Meshing,td_constraint,2,,,,,,,,0,unavailable_manipulation_experiments_incomplete,,
+summary,tracking,Gear Meshing,td_constraint,,,,,,,,,0,unavailable_manipulation_experiments_incomplete,,
+seed,tracking,Gear Meshing,hf_constraint,0,,,,,,,,0,unavailable_manipulation_experiments_incomplete,,
+seed,tracking,Gear Meshing,hf_constraint,1,,,,,,,,0,unavailable_manipulation_experiments_incomplete,,
+seed,tracking,Gear Meshing,hf_constraint,2,,,,,,,,0,unavailable_manipulation_experiments_incomplete,,
+summary,tracking,Gear Meshing,hf_constraint,,,,,,,,,0,unavailable_manipulation_experiments_incomplete,,
+seed,tracking,Gear Meshing,action_projection,0,,,,,,,,0,unavailable_manipulation_experiments_incomplete,,
+seed,tracking,Gear Meshing,action_projection,1,,,,,,,,0,unavailable_manipulation_experiments_incomplete,,
+seed,tracking,Gear Meshing,action_projection,2,,,,,,,,0,unavailable_manipulation_experiments_incomplete,,
+summary,tracking,Gear Meshing,action_projection,,,,,,,,,0,unavailable_manipulation_experiments_incomplete,,
+seed,tracking,Nut Threading,clean_ppo,0,,,,,,,,0,unavailable_manipulation_experiments_incomplete,,
+seed,tracking,Nut Threading,clean_ppo,1,,,,,,,,0,unavailable_manipulation_experiments_incomplete,,
+seed,tracking,Nut Threading,clean_ppo,2,,,,,,,,0,unavailable_manipulation_experiments_incomplete,,
+summary,tracking,Nut Threading,clean_ppo,,,,,,,,,0,unavailable_manipulation_experiments_incomplete,,
+seed,tracking,Nut Threading,td_reward,0,,,,,,,,0,unavailable_manipulation_experiments_incomplete,,
+seed,tracking,Nut Threading,td_reward,1,,,,,,,,0,unavailable_manipulation_experiments_incomplete,,
+seed,tracking,Nut Threading,td_reward,2,,,,,,,,0,unavailable_manipulation_experiments_incomplete,,
+summary,tracking,Nut Threading,td_reward,,,,,,,,,0,unavailable_manipulation_experiments_incomplete,,
+seed,tracking,Nut Threading,fd_reward,0,,,,,,,,0,unavailable_manipulation_experiments_incomplete,,
+seed,tracking,Nut Threading,fd_reward,1,,,,,,,,0,unavailable_manipulation_experiments_incomplete,,
+seed,tracking,Nut Threading,fd_reward,2,,,,,,,,0,unavailable_manipulation_experiments_incomplete,,
+summary,tracking,Nut Threading,fd_reward,,,,,,,,,0,unavailable_manipulation_experiments_incomplete,,
+seed,tracking,Nut Threading,td_constraint,0,,,,,,,,0,unavailable_manipulation_experiments_incomplete,,
+seed,tracking,Nut Threading,td_constraint,1,,,,,,,,0,unavailable_manipulation_experiments_incomplete,,
+seed,tracking,Nut Threading,td_constraint,2,,,,,,,,0,unavailable_manipulation_experiments_incomplete,,
+summary,tracking,Nut Threading,td_constraint,,,,,,,,,0,unavailable_manipulation_experiments_incomplete,,
+seed,tracking,Nut Threading,hf_constraint,0,,,,,,,,0,unavailable_manipulation_experiments_incomplete,,
+seed,tracking,Nut Threading,hf_constraint,1,,,,,,,,0,unavailable_manipulation_experiments_incomplete,,
+seed,tracking,Nut Threading,hf_constraint,2,,,,,,,,0,unavailable_manipulation_experiments_incomplete,,
+summary,tracking,Nut Threading,hf_constraint,,,,,,,,,0,unavailable_manipulation_experiments_incomplete,,
+seed,tracking,Nut Threading,action_projection,0,,,,,,,,0,unavailable_manipulation_experiments_incomplete,,
+seed,tracking,Nut Threading,action_projection,1,,,,,,,,0,unavailable_manipulation_experiments_incomplete,,
+seed,tracking,Nut Threading,action_projection,2,,,,,,,,0,unavailable_manipulation_experiments_incomplete,,
+summary,tracking,Nut Threading,action_projection,,,,,,,,,0,unavailable_manipulation_experiments_incomplete,,
+seed,tracking,Stack Cube,clean_ppo,0,,,,,,,,0,unavailable_manipulation_experiments_incomplete,,
+seed,tracking,Stack Cube,clean_ppo,1,,,,,,,,0,unavailable_manipulation_experiments_incomplete,,
+seed,tracking,Stack Cube,clean_ppo,2,,,,,,,,0,unavailable_manipulation_experiments_incomplete,,
+summary,tracking,Stack Cube,clean_ppo,,,,,,,,,0,unavailable_manipulation_experiments_incomplete,,
+seed,tracking,Stack Cube,td_reward,0,,,,,,,,0,unavailable_manipulation_experiments_incomplete,,
+seed,tracking,Stack Cube,td_reward,1,,,,,,,,0,unavailable_manipulation_experiments_incomplete,,
+seed,tracking,Stack Cube,td_reward,2,,,,,,,,0,unavailable_manipulation_experiments_incomplete,,
+summary,tracking,Stack Cube,td_reward,,,,,,,,,0,unavailable_manipulation_experiments_incomplete,,
+seed,tracking,Stack Cube,fd_reward,0,,,,,,,,0,unavailable_manipulation_experiments_incomplete,,
+seed,tracking,Stack Cube,fd_reward,1,,,,,,,,0,unavailable_manipulation_experiments_incomplete,,
+seed,tracking,Stack Cube,fd_reward,2,,,,,,,,0,unavailable_manipulation_experiments_incomplete,,
+summary,tracking,Stack Cube,fd_reward,,,,,,,,,0,unavailable_manipulation_experiments_incomplete,,
+seed,tracking,Stack Cube,td_constraint,0,,,,,,,,0,unavailable_manipulation_experiments_incomplete,,
+seed,tracking,Stack Cube,td_constraint,1,,,,,,,,0,unavailable_manipulation_experiments_incomplete,,
+seed,tracking,Stack Cube,td_constraint,2,,,,,,,,0,unavailable_manipulation_experiments_incomplete,,
+summary,tracking,Stack Cube,td_constraint,,,,,,,,,0,unavailable_manipulation_experiments_incomplete,,
+seed,tracking,Stack Cube,hf_constraint,0,,,,,,,,0,unavailable_manipulation_experiments_incomplete,,
+seed,tracking,Stack Cube,hf_constraint,1,,,,,,,,0,unavailable_manipulation_experiments_incomplete,,
+seed,tracking,Stack Cube,hf_constraint,2,,,,,,,,0,unavailable_manipulation_experiments_incomplete,,
+summary,tracking,Stack Cube,hf_constraint,,,,,,,,,0,unavailable_manipulation_experiments_incomplete,,
+seed,tracking,Stack Cube,action_projection,0,,,,,,,,0,unavailable_manipulation_experiments_incomplete,,
+seed,tracking,Stack Cube,action_projection,1,,,,,,,,0,unavailable_manipulation_experiments_incomplete,,
+seed,tracking,Stack Cube,action_projection,2,,,,,,,,0,unavailable_manipulation_experiments_incomplete,,
+summary,tracking,Stack Cube,action_projection,,,,,,,,,0,unavailable_manipulation_experiments_incomplete,,
+seed,load,Peg Insertion,clean_ppo,0,,,,,,,,0,unavailable_manipulation_experiments_incomplete,,
+seed,load,Peg Insertion,clean_ppo,1,,,,,,,,0,unavailable_manipulation_experiments_incomplete,,
+seed,load,Peg Insertion,clean_ppo,2,,,,,,,,0,unavailable_manipulation_experiments_incomplete,,
+summary,load,Peg Insertion,clean_ppo,,,,,,,,,0,unavailable_manipulation_experiments_incomplete,,
+seed,load,Peg Insertion,td_reward,0,,,,,,,,0,unavailable_manipulation_experiments_incomplete,,
+seed,load,Peg Insertion,td_reward,1,,,,,,,,0,unavailable_manipulation_experiments_incomplete,,
+seed,load,Peg Insertion,td_reward,2,,,,,,,,0,unavailable_manipulation_experiments_incomplete,,
+summary,load,Peg Insertion,td_reward,,,,,,,,,0,unavailable_manipulation_experiments_incomplete,,
+seed,load,Peg Insertion,fd_reward,0,,,,,,,,0,unavailable_manipulation_experiments_incomplete,,
+seed,load,Peg Insertion,fd_reward,1,,,,,,,,0,unavailable_manipulation_experiments_incomplete,,
+seed,load,Peg Insertion,fd_reward,2,,,,,,,,0,unavailable_manipulation_experiments_incomplete,,
+summary,load,Peg Insertion,fd_reward,,,,,,,,,0,unavailable_manipulation_experiments_incomplete,,
+seed,load,Peg Insertion,td_constraint,0,,,,,,,,0,unavailable_manipulation_experiments_incomplete,,
+seed,load,Peg Insertion,td_constraint,1,,,,,,,,0,unavailable_manipulation_experiments_incomplete,,
+seed,load,Peg Insertion,td_constraint,2,,,,,,,,0,unavailable_manipulation_experiments_incomplete,,
+summary,load,Peg Insertion,td_constraint,,,,,,,,,0,unavailable_manipulation_experiments_incomplete,,
+seed,load,Peg Insertion,hf_constraint,0,,,,,,,,0,unavailable_manipulation_experiments_incomplete,,
+seed,load,Peg Insertion,hf_constraint,1,,,,,,,,0,unavailable_manipulation_experiments_incomplete,,
+seed,load,Peg Insertion,hf_constraint,2,,,,,,,,0,unavailable_manipulation_experiments_incomplete,,
+summary,load,Peg Insertion,hf_constraint,,,,,,,,,0,unavailable_manipulation_experiments_incomplete,,
+seed,load,Peg Insertion,action_projection,0,,,,,,,,0,unavailable_manipulation_experiments_incomplete,,
+seed,load,Peg Insertion,action_projection,1,,,,,,,,0,unavailable_manipulation_experiments_incomplete,,
+seed,load,Peg Insertion,action_projection,2,,,,,,,,0,unavailable_manipulation_experiments_incomplete,,
+summary,load,Peg Insertion,action_projection,,,,,,,,,0,unavailable_manipulation_experiments_incomplete,,
+seed,load,Gear Meshing,clean_ppo,0,,,,,,,,0,unavailable_manipulation_experiments_incomplete,,
+seed,load,Gear Meshing,clean_ppo,1,,,,,,,,0,unavailable_manipulation_experiments_incomplete,,
+seed,load,Gear Meshing,clean_ppo,2,,,,,,,,0,unavailable_manipulation_experiments_incomplete,,
+summary,load,Gear Meshing,clean_ppo,,,,,,,,,0,unavailable_manipulation_experiments_incomplete,,
+seed,load,Gear Meshing,td_reward,0,,,,,,,,0,unavailable_manipulation_experiments_incomplete,,
+seed,load,Gear Meshing,td_reward,1,,,,,,,,0,unavailable_manipulation_experiments_incomplete,,
+seed,load,Gear Meshing,td_reward,2,,,,,,,,0,unavailable_manipulation_experiments_incomplete,,
+summary,load,Gear Meshing,td_reward,,,,,,,,,0,unavailable_manipulation_experiments_incomplete,,
+seed,load,Gear Meshing,fd_reward,0,,,,,,,,0,unavailable_manipulation_experiments_incomplete,,
+seed,load,Gear Meshing,fd_reward,1,,,,,,,,0,unavailable_manipulation_experiments_incomplete,,
+seed,load,Gear Meshing,fd_reward,2,,,,,,,,0,unavailable_manipulation_experiments_incomplete,,
+summary,load,Gear Meshing,fd_reward,,,,,,,,,0,unavailable_manipulation_experiments_incomplete,,
+seed,load,Gear Meshing,td_constraint,0,,,,,,,,0,unavailable_manipulation_experiments_incomplete,,
+seed,load,Gear Meshing,td_constraint,1,,,,,,,,0,unavailable_manipulation_experiments_incomplete,,
+seed,load,Gear Meshing,td_constraint,2,,,,,,,,0,unavailable_manipulation_experiments_incomplete,,
+summary,load,Gear Meshing,td_constraint,,,,,,,,,0,unavailable_manipulation_experiments_incomplete,,
+seed,load,Gear Meshing,hf_constraint,0,,,,,,,,0,unavailable_manipulation_experiments_incomplete,,
+seed,load,Gear Meshing,hf_constraint,1,,,,,,,,0,unavailable_manipulation_experiments_incomplete,,
+seed,load,Gear Meshing,hf_constraint,2,,,,,,,,0,unavailable_manipulation_experiments_incomplete,,
+summary,load,Gear Meshing,hf_constraint,,,,,,,,,0,unavailable_manipulation_experiments_incomplete,,
+seed,load,Gear Meshing,action_projection,0,,,,,,,,0,unavailable_manipulation_experiments_incomplete,,
+seed,load,Gear Meshing,action_projection,1,,,,,,,,0,unavailable_manipulation_experiments_incomplete,,
+seed,load,Gear Meshing,action_projection,2,,,,,,,,0,unavailable_manipulation_experiments_incomplete,,
+summary,load,Gear Meshing,action_projection,,,,,,,,,0,unavailable_manipulation_experiments_incomplete,,
+seed,load,Nut Threading,clean_ppo,0,,,,,,,,0,unavailable_manipulation_experiments_incomplete,,
+seed,load,Nut Threading,clean_ppo,1,,,,,,,,0,unavailable_manipulation_experiments_incomplete,,
+seed,load,Nut Threading,clean_ppo,2,,,,,,,,0,unavailable_manipulation_experiments_incomplete,,
+summary,load,Nut Threading,clean_ppo,,,,,,,,,0,unavailable_manipulation_experiments_incomplete,,
+seed,load,Nut Threading,td_reward,0,,,,,,,,0,unavailable_manipulation_experiments_incomplete,,
+seed,load,Nut Threading,td_reward,1,,,,,,,,0,unavailable_manipulation_experiments_incomplete,,
+seed,load,Nut Threading,td_reward,2,,,,,,,,0,unavailable_manipulation_experiments_incomplete,,
+summary,load,Nut Threading,td_reward,,,,,,,,,0,unavailable_manipulation_experiments_incomplete,,
+seed,load,Nut Threading,fd_reward,0,,,,,,,,0,unavailable_manipulation_experiments_incomplete,,
+seed,load,Nut Threading,fd_reward,1,,,,,,,,0,unavailable_manipulation_experiments_incomplete,,
+seed,load,Nut Threading,fd_reward,2,,,,,,,,0,unavailable_manipulation_experiments_incomplete,,
+summary,load,Nut Threading,fd_reward,,,,,,,,,0,unavailable_manipulation_experiments_incomplete,,
+seed,load,Nut Threading,td_constraint,0,,,,,,,,0,unavailable_manipulation_experiments_incomplete,,
+seed,load,Nut Threading,td_constraint,1,,,,,,,,0,unavailable_manipulation_experiments_incomplete,,
+seed,load,Nut Threading,td_constraint,2,,,,,,,,0,unavailable_manipulation_experiments_incomplete,,
+summary,load,Nut Threading,td_constraint,,,,,,,,,0,unavailable_manipulation_experiments_incomplete,,
+seed,load,Nut Threading,hf_constraint,0,,,,,,,,0,unavailable_manipulation_experiments_incomplete,,
+seed,load,Nut Threading,hf_constraint,1,,,,,,,,0,unavailable_manipulation_experiments_incomplete,,
+seed,load,Nut Threading,hf_constraint,2,,,,,,,,0,unavailable_manipulation_experiments_incomplete,,
+summary,load,Nut Threading,hf_constraint,,,,,,,,,0,unavailable_manipulation_experiments_incomplete,,
+seed,load,Nut Threading,action_projection,0,,,,,,,,0,unavailable_manipulation_experiments_incomplete,,
+seed,load,Nut Threading,action_projection,1,,,,,,,,0,unavailable_manipulation_experiments_incomplete,,
+seed,load,Nut Threading,action_projection,2,,,,,,,,0,unavailable_manipulation_experiments_incomplete,,
+summary,load,Nut Threading,action_projection,,,,,,,,,0,unavailable_manipulation_experiments_incomplete,,
+seed,load,Stack Cube,clean_ppo,0,,,,,,,,0,unavailable_manipulation_experiments_incomplete,,
+seed,load,Stack Cube,clean_ppo,1,,,,,,,,0,unavailable_manipulation_experiments_incomplete,,
+seed,load,Stack Cube,clean_ppo,2,,,,,,,,0,unavailable_manipulation_experiments_incomplete,,
+summary,load,Stack Cube,clean_ppo,,,,,,,,,0,unavailable_manipulation_experiments_incomplete,,
+seed,load,Stack Cube,td_reward,0,,,,,,,,0,unavailable_manipulation_experiments_incomplete,,
+seed,load,Stack Cube,td_reward,1,,,,,,,,0,unavailable_manipulation_experiments_incomplete,,
+seed,load,Stack Cube,td_reward,2,,,,,,,,0,unavailable_manipulation_experiments_incomplete,,
+summary,load,Stack Cube,td_reward,,,,,,,,,0,unavailable_manipulation_experiments_incomplete,,
+seed,load,Stack Cube,fd_reward,0,,,,,,,,0,unavailable_manipulation_experiments_incomplete,,
+seed,load,Stack Cube,fd_reward,1,,,,,,,,0,unavailable_manipulation_experiments_incomplete,,
+seed,load,Stack Cube,fd_reward,2,,,,,,,,0,unavailable_manipulation_experiments_incomplete,,
+summary,load,Stack Cube,fd_reward,,,,,,,,,0,unavailable_manipulation_experiments_incomplete,,
+seed,load,Stack Cube,td_constraint,0,,,,,,,,0,unavailable_manipulation_experiments_incomplete,,
+seed,load,Stack Cube,td_constraint,1,,,,,,,,0,unavailable_manipulation_experiments_incomplete,,
+seed,load,Stack Cube,td_constraint,2,,,,,,,,0,unavailable_manipulation_experiments_incomplete,,
+summary,load,Stack Cube,td_constraint,,,,,,,,,0,unavailable_manipulation_experiments_incomplete,,
+seed,load,Stack Cube,hf_constraint,0,,,,,,,,0,unavailable_manipulation_experiments_incomplete,,
+seed,load,Stack Cube,hf_constraint,1,,,,,,,,0,unavailable_manipulation_experiments_incomplete,,
+seed,load,Stack Cube,hf_constraint,2,,,,,,,,0,unavailable_manipulation_experiments_incomplete,,
+summary,load,Stack Cube,hf_constraint,,,,,,,,,0,unavailable_manipulation_experiments_incomplete,,
+seed,load,Stack Cube,action_projection,0,,,,,,,,0,unavailable_manipulation_experiments_incomplete,,
+seed,load,Stack Cube,action_projection,1,,,,,,,,0,unavailable_manipulation_experiments_incomplete,,
+seed,load,Stack Cube,action_projection,2,,,,,,,,0,unavailable_manipulation_experiments_incomplete,,
+summary,load,Stack Cube,action_projection,,,,,,,,,0,unavailable_manipulation_experiments_incomplete,,
+seed,hf,Peg Insertion,clean_ppo,0,,,,,,,,0,unavailable_manipulation_experiments_incomplete,,
+seed,hf,Peg Insertion,clean_ppo,1,,,,,,,,0,unavailable_manipulation_experiments_incomplete,,
+seed,hf,Peg Insertion,clean_ppo,2,,,,,,,,0,unavailable_manipulation_experiments_incomplete,,
+summary,hf,Peg Insertion,clean_ppo,,,,,,,,,0,unavailable_manipulation_experiments_incomplete,,
+seed,hf,Peg Insertion,td_reward,0,,,,,,,,0,unavailable_manipulation_experiments_incomplete,,
+seed,hf,Peg Insertion,td_reward,1,,,,,,,,0,unavailable_manipulation_experiments_incomplete,,
+seed,hf,Peg Insertion,td_reward,2,,,,,,,,0,unavailable_manipulation_experiments_incomplete,,
+summary,hf,Peg Insertion,td_reward,,,,,,,,,0,unavailable_manipulation_experiments_incomplete,,
+seed,hf,Peg Insertion,fd_reward,0,,,,,,,,0,unavailable_manipulation_experiments_incomplete,,
+seed,hf,Peg Insertion,fd_reward,1,,,,,,,,0,unavailable_manipulation_experiments_incomplete,,
+seed,hf,Peg Insertion,fd_reward,2,,,,,,,,0,unavailable_manipulation_experiments_incomplete,,
+summary,hf,Peg Insertion,fd_reward,,,,,,,,,0,unavailable_manipulation_experiments_incomplete,,
+seed,hf,Peg Insertion,td_constraint,0,,,,,,,,0,unavailable_manipulation_experiments_incomplete,,
+seed,hf,Peg Insertion,td_constraint,1,,,,,,,,0,unavailable_manipulation_experiments_incomplete,,
+seed,hf,Peg Insertion,td_constraint,2,,,,,,,,0,unavailable_manipulation_experiments_incomplete,,
+summary,hf,Peg Insertion,td_constraint,,,,,,,,,0,unavailable_manipulation_experiments_incomplete,,
+seed,hf,Peg Insertion,hf_constraint,0,,,,,,,,0,unavailable_manipulation_experiments_incomplete,,
+seed,hf,Peg Insertion,hf_constraint,1,,,,,,,,0,unavailable_manipulation_experiments_incomplete,,
+seed,hf,Peg Insertion,hf_constraint,2,,,,,,,,0,unavailable_manipulation_experiments_incomplete,,
+summary,hf,Peg Insertion,hf_constraint,,,,,,,,,0,unavailable_manipulation_experiments_incomplete,,
+seed,hf,Peg Insertion,action_projection,0,,,,,,,,0,unavailable_manipulation_experiments_incomplete,,
+seed,hf,Peg Insertion,action_projection,1,,,,,,,,0,unavailable_manipulation_experiments_incomplete,,
+seed,hf,Peg Insertion,action_projection,2,,,,,,,,0,unavailable_manipulation_experiments_incomplete,,
+summary,hf,Peg Insertion,action_projection,,,,,,,,,0,unavailable_manipulation_experiments_incomplete,,
+seed,hf,Gear Meshing,clean_ppo,0,,,,,,,,0,unavailable_manipulation_experiments_incomplete,,
+seed,hf,Gear Meshing,clean_ppo,1,,,,,,,,0,unavailable_manipulation_experiments_incomplete,,
+seed,hf,Gear Meshing,clean_ppo,2,,,,,,,,0,unavailable_manipulation_experiments_incomplete,,
+summary,hf,Gear Meshing,clean_ppo,,,,,,,,,0,unavailable_manipulation_experiments_incomplete,,
+seed,hf,Gear Meshing,td_reward,0,,,,,,,,0,unavailable_manipulation_experiments_incomplete,,
+seed,hf,Gear Meshing,td_reward,1,,,,,,,,0,unavailable_manipulation_experiments_incomplete,,
+seed,hf,Gear Meshing,td_reward,2,,,,,,,,0,unavailable_manipulation_experiments_incomplete,,
+summary,hf,Gear Meshing,td_reward,,,,,,,,,0,unavailable_manipulation_experiments_incomplete,,
+seed,hf,Gear Meshing,fd_reward,0,,,,,,,,0,unavailable_manipulation_experiments_incomplete,,
+seed,hf,Gear Meshing,fd_reward,1,,,,,,,,0,unavailable_manipulation_experiments_incomplete,,
+seed,hf,Gear Meshing,fd_reward,2,,,,,,,,0,unavailable_manipulation_experiments_incomplete,,
+summary,hf,Gear Meshing,fd_reward,,,,,,,,,0,unavailable_manipulation_experiments_incomplete,,
+seed,hf,Gear Meshing,td_constraint,0,,,,,,,,0,unavailable_manipulation_experiments_incomplete,,
+seed,hf,Gear Meshing,td_constraint,1,,,,,,,,0,unavailable_manipulation_experiments_incomplete,,
+seed,hf,Gear Meshing,td_constraint,2,,,,,,,,0,unavailable_manipulation_experiments_incomplete,,
+summary,hf,Gear Meshing,td_constraint,,,,,,,,,0,unavailable_manipulation_experiments_incomplete,,
+seed,hf,Gear Meshing,hf_constraint,0,,,,,,,,0,unavailable_manipulation_experiments_incomplete,,
+seed,hf,Gear Meshing,hf_constraint,1,,,,,,,,0,unavailable_manipulation_experiments_incomplete,,
+seed,hf,Gear Meshing,hf_constraint,2,,,,,,,,0,unavailable_manipulation_experiments_incomplete,,
+summary,hf,Gear Meshing,hf_constraint,,,,,,,,,0,unavailable_manipulation_experiments_incomplete,,
+seed,hf,Gear Meshing,action_projection,0,,,,,,,,0,unavailable_manipulation_experiments_incomplete,,
+seed,hf,Gear Meshing,action_projection,1,,,,,,,,0,unavailable_manipulation_experiments_incomplete,,
+seed,hf,Gear Meshing,action_projection,2,,,,,,,,0,unavailable_manipulation_experiments_incomplete,,
+summary,hf,Gear Meshing,action_projection,,,,,,,,,0,unavailable_manipulation_experiments_incomplete,,
+seed,hf,Nut Threading,clean_ppo,0,,,,,,,,0,unavailable_manipulation_experiments_incomplete,,
+seed,hf,Nut Threading,clean_ppo,1,,,,,,,,0,unavailable_manipulation_experiments_incomplete,,
+seed,hf,Nut Threading,clean_ppo,2,,,,,,,,0,unavailable_manipulation_experiments_incomplete,,
+summary,hf,Nut Threading,clean_ppo,,,,,,,,,0,unavailable_manipulation_experiments_incomplete,,
+seed,hf,Nut Threading,td_reward,0,,,,,,,,0,unavailable_manipulation_experiments_incomplete,,
+seed,hf,Nut Threading,td_reward,1,,,,,,,,0,unavailable_manipulation_experiments_incomplete,,
+seed,hf,Nut Threading,td_reward,2,,,,,,,,0,unavailable_manipulation_experiments_incomplete,,
+summary,hf,Nut Threading,td_reward,,,,,,,,,0,unavailable_manipulation_experiments_incomplete,,
+seed,hf,Nut Threading,fd_reward,0,,,,,,,,0,unavailable_manipulation_experiments_incomplete,,
+seed,hf,Nut Threading,fd_reward,1,,,,,,,,0,unavailable_manipulation_experiments_incomplete,,
+seed,hf,Nut Threading,fd_reward,2,,,,,,,,0,unavailable_manipulation_experiments_incomplete,,
+summary,hf,Nut Threading,fd_reward,,,,,,,,,0,unavailable_manipulation_experiments_incomplete,,
+seed,hf,Nut Threading,td_constraint,0,,,,,,,,0,unavailable_manipulation_experiments_incomplete,,
+seed,hf,Nut Threading,td_constraint,1,,,,,,,,0,unavailable_manipulation_experiments_incomplete,,
+seed,hf,Nut Threading,td_constraint,2,,,,,,,,0,unavailable_manipulation_experiments_incomplete,,
+summary,hf,Nut Threading,td_constraint,,,,,,,,,0,unavailable_manipulation_experiments_incomplete,,
+seed,hf,Nut Threading,hf_constraint,0,,,,,,,,0,unavailable_manipulation_experiments_incomplete,,
+seed,hf,Nut Threading,hf_constraint,1,,,,,,,,0,unavailable_manipulation_experiments_incomplete,,
+seed,hf,Nut Threading,hf_constraint,2,,,,,,,,0,unavailable_manipulation_experiments_incomplete,,
+summary,hf,Nut Threading,hf_constraint,,,,,,,,,0,unavailable_manipulation_experiments_incomplete,,
+seed,hf,Nut Threading,action_projection,0,,,,,,,,0,unavailable_manipulation_experiments_incomplete,,
+seed,hf,Nut Threading,action_projection,1,,,,,,,,0,unavailable_manipulation_experiments_incomplete,,
+seed,hf,Nut Threading,action_projection,2,,,,,,,,0,unavailable_manipulation_experiments_incomplete,,
+summary,hf,Nut Threading,action_projection,,,,,,,,,0,unavailable_manipulation_experiments_incomplete,,
+seed,hf,Stack Cube,clean_ppo,0,,,,,,,,0,unavailable_manipulation_experiments_incomplete,,
+seed,hf,Stack Cube,clean_ppo,1,,,,,,,,0,unavailable_manipulation_experiments_incomplete,,
+seed,hf,Stack Cube,clean_ppo,2,,,,,,,,0,unavailable_manipulation_experiments_incomplete,,
+summary,hf,Stack Cube,clean_ppo,,,,,,,,,0,unavailable_manipulation_experiments_incomplete,,
+seed,hf,Stack Cube,td_reward,0,,,,,,,,0,unavailable_manipulation_experiments_incomplete,,
+seed,hf,Stack Cube,td_reward,1,,,,,,,,0,unavailable_manipulation_experiments_incomplete,,
+seed,hf,Stack Cube,td_reward,2,,,,,,,,0,unavailable_manipulation_experiments_incomplete,,
+summary,hf,Stack Cube,td_reward,,,,,,,,,0,unavailable_manipulation_experiments_incomplete,,
+seed,hf,Stack Cube,fd_reward,0,,,,,,,,0,unavailable_manipulation_experiments_incomplete,,
+seed,hf,Stack Cube,fd_reward,1,,,,,,,,0,unavailable_manipulation_experiments_incomplete,,
+seed,hf,Stack Cube,fd_reward,2,,,,,,,,0,unavailable_manipulation_experiments_incomplete,,
+summary,hf,Stack Cube,fd_reward,,,,,,,,,0,unavailable_manipulation_experiments_incomplete,,
+seed,hf,Stack Cube,td_constraint,0,,,,,,,,0,unavailable_manipulation_experiments_incomplete,,
+seed,hf,Stack Cube,td_constraint,1,,,,,,,,0,unavailable_manipulation_experiments_incomplete,,
+seed,hf,Stack Cube,td_constraint,2,,,,,,,,0,unavailable_manipulation_experiments_incomplete,,
+summary,hf,Stack Cube,td_constraint,,,,,,,,,0,unavailable_manipulation_experiments_incomplete,,
+seed,hf,Stack Cube,hf_constraint,0,,,,,,,,0,unavailable_manipulation_experiments_incomplete,,
+seed,hf,Stack Cube,hf_constraint,1,,,,,,,,0,unavailable_manipulation_experiments_incomplete,,
+seed,hf,Stack Cube,hf_constraint,2,,,,,,,,0,unavailable_manipulation_experiments_incomplete,,
+summary,hf,Stack Cube,hf_constraint,,,,,,,,,0,unavailable_manipulation_experiments_incomplete,,
+seed,hf,Stack Cube,action_projection,0,,,,,,,,0,unavailable_manipulation_experiments_incomplete,,
+seed,hf,Stack Cube,action_projection,1,,,,,,,,0,unavailable_manipulation_experiments_incomplete,,
+seed,hf,Stack Cube,action_projection,2,,,,,,,,0,unavailable_manipulation_experiments_incomplete,,
+summary,hf,Stack Cube,action_projection,,,,,,,,,0,unavailable_manipulation_experiments_incomplete,,

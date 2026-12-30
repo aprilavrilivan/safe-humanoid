@@ -51,7 +51,7 @@ class EvaluationWriter:
         self._timeouts += bool(row["truncated"])
         self._pushes += bool(row["push_fired"])
 
-    def close(self) -> dict:
+    def close(self, extra_summary: dict[str, int | float | None] | None = None) -> dict:
         self._handle.close()
         summary = {
             "samples": self._samples,
@@ -63,6 +63,25 @@ class EvaluationWriter:
                 for field, total in self._sums.items()
             },
         }
+        if extra_summary is not None:
+            if not isinstance(extra_summary, dict):
+                raise TypeError("extra evaluation summary must be a mapping")
+            overlap = set(summary) & set(extra_summary)
+            if overlap:
+                raise ValueError(
+                    "extra evaluation summary collides with existing fields: "
+                    + ", ".join(sorted(overlap))
+                )
+            if any(
+                not isinstance(key, str)
+                or value is not None
+                and (isinstance(value, bool) or not isinstance(value, (int, float)))
+                for key, value in extra_summary.items()
+            ):
+                raise ValueError(
+                    "extra evaluation summary requires string keys and numeric/null values"
+                )
+            summary.update(extra_summary)
         (self.output_dir / "summary.json").write_text(
             json.dumps(summary, indent=2, sort_keys=True) + "\n", encoding="utf-8"
         )
