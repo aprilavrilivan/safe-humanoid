@@ -40,13 +40,13 @@ All 100 public AutoMate OBJ pairs were inspected. Three geometry-only representa
 | `00190` | 0.0191 × 0.0191 × 0.0127 | 0.0182 × 0.0181 × 0.0772 | compact plug, tall socket |
 | `00470` | 0.0705 × 0.0990 × 0.0160 | 0.0771 × 0.0974 × 0.0185 | broad, flat pair |
 
-The selection audit includes face counts, grasp poses and disassembly distances in [`automate-selection-audit.json`](../artifacts/manipulation_remote_20261119/automate-selection-audit.json). The comparison image is [`automate-candidates.png`](../artifacts/manipulation_remote_20261119/automate-candidates.png). Only upstream default `00015` was run in physics; non-default IDs still require verified mass/dimension metadata before simulation.
+The selection audit includes face counts, grasp poses and disassembly distances in [`automate-selection-audit.json`](evidence/automate-selection-audit.json). The comparison image is [`automate-candidates.png`](evidence/automate-candidates.png). Only upstream default `00015` was run in physics; non-default IDs still require verified mass/dimension metadata before simulation.
 
 ## Visual and trace artifacts
 
-The Wipe probe has a short [`scene.mp4`](../artifacts/manipulation_remote_20261119/wipe_probe_video_001/scene.mp4), [`first frame`](../artifacts/manipulation_remote_20261119/wipe_probe_video_001/scene_first.png), and [`last frame`](../artifacts/manipulation_remote_20261119/wipe_probe_video_001/scene_last.png). Headless Isaac RGB recording was attempted, but the RTX renderer crashed in `librtx.scenedb.plugin.so`; physics-only Isaac runs remained stable. The AutoMate image is a mesh comparison, not a simulator screenshot.
+The Wipe probe has a short [`scene.mp4`](evidence/wipe_probe_video_001/scene.mp4), [`first frame`](evidence/wipe_probe_video_001/scene_first.png), and [`last frame`](evidence/wipe_probe_video_001/scene_last.png). Headless Isaac RGB recording was attempted, but the RTX renderer crashed in `librtx.scenedb.plugin.so`; physics-only Isaac runs remained stable. The AutoMate image is a mesh comparison, not a simulator screenshot.
 
-Each validated run contains `audit.json`, policy-rate `events.json`, physics-rate `trace/metadata.json`, and `trace/physics.jsonl` under [`artifacts/manipulation_remote_20261119`](../artifacts/manipulation_remote_20261119). Null fields mean unavailable signals and are never replaced by zero. Reset helper steps are separated from policy trace segments.
+Each validated run contains `audit.json`, policy-rate `events.json`, physics-rate `trace/metadata.json`, and `trace/physics.jsonl` under [`evidence/`](evidence/). Null fields mean unavailable signals and are never replaced by zero. Reset helper steps are separated from policy trace segments.
 
 ## Reproducible launch commands
 
