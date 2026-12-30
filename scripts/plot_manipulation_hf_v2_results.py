@@ -18,7 +18,7 @@ DEFAULT_RESULTS = (
     / "manipulation_hf_matrix_v2_20261120"
     / "results.csv"
 )
-DEFAULT_OUTPUT = ROOT / "figs" / "manipulation_hf_v2_final"
+DEFAULT_OUTPUT = ROOT / "results" / "manipulation_baselines" / "hf_v2_final"
 
 TASKS = (
     "peg_insertion",

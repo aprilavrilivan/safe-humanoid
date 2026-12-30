@@ -50,4 +50,4 @@ frequency-status:
 	$(PYTHON) scripts/safe_experiment_matrix.py status --batch-name $(BATCH) --manifest configs/experiments/velocity_frequency_safe_matrix.yaml --methods ppo_lagrangian_hf ppo_lagrangian_load_hf
 
 safe-plot:
-	$(PYTHON) scripts/plot_safe_rl_results.py --evaluation-root outputs/safe_matrix/$(BATCH) --output figs
+	$(PYTHON) scripts/plot_safe_rl_results.py --evaluation-root outputs/safe_matrix/$(BATCH) --output results/locomotion_baselines/time_safe_v1_final

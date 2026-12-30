@@ -27,7 +27,7 @@ DEFAULT_HF_RESULTS = (
     / "manipulation_hf_matrix_v2_20261120"
     / "results.csv"
 )
-DEFAULT_OUTPUT = ROOT / "figs" / "manipulation_completion_v1_final"
+DEFAULT_OUTPUT = ROOT / "results" / "manipulation_baselines" / "completion_v1_final"
 
 TASKS = ("peg_insertion", "gear_meshing", "nut_threading", "stack_cube")
 TASK_LABELS = {

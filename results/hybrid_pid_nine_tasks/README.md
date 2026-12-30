@@ -95,7 +95,7 @@ Validation chose `model_0` in **11/27** runs. This is the checkpoint after the f
 - [Constraint-cost changes](paired_constraint_costs.png), [actuator-load changes](paired_actuator_load.png), and [manipulation physical HF changes](manipulation_physical_hf.png): paired percentage changes; negative is favorable, hatched bars indicate fewer than three validation-guard passes.
 - [Validation guard](validation_guard.png) and [selected checkpoint stage](selected_checkpoint_stage.png): robustness and early-selection diagnostics.
 - Per-task seven-metric dashboards: [Nominal](nominal_metrics.png), [Aggressive](aggressive_metrics.png), [Abrupt](abrupt_metrics.png), [Push recovery](push_recovery_metrics.png), [Peg insertion](peg_insertion_metrics.png), [Gear meshing](gear_meshing_metrics.png), [Nut threading](nut_threading_metrics.png), [Open drawer](open_drawer_metrics.png), [Stack cube](stack_cube_metrics.png).
-- Machine-readable [task aggregates](task_aggregate.csv); source paired seeds in [`artifacts/analysis/hybrid_pid_nine_tasks_20261214/paired_seeds.csv`](../../artifacts/analysis/hybrid_pid_nine_tasks_20261214/paired_seeds.csv).
+- Machine-readable [task aggregates](task_aggregate.csv); source paired seeds in [analysis/paired_seeds.csv](analysis/paired_seeds.csv).
 
 All bars are three-seed means, whiskers are one sample SD, and white dots are individual seeds. Relative changes are computed per matched seed before aggregation. The nine dashboards show absolute metrics; compare absolute values only within the same task and robot.
 

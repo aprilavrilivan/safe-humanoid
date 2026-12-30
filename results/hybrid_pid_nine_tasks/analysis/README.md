@@ -1,6 +1,6 @@
 # Hybrid PID PPO-Lagrangian: paired heldout comparison
 
-All 27 paired runs are complete. Locomotion runs selected with the earlier fall-only guard are excluded; only the revised tracking-aware selections are counted. See the [full report and figures](../../../figs/hybrid_pid_nine_tasks_final/README.md).
+All 27 paired runs are complete. Locomotion runs selected with the earlier fall-only guard are excluded; only the revised tracking-aware selections are counted. See the [full report and figures](../README.md).
 
 Positive success Δpp is better; negative cost/error Δ% is better. Values use mean ± sample SD when at least two paired seeds are available; a single seed is shown as one value. Blank cells mean the metric is unavailable. These policies receive additional fine-tuning after Clean PPO; this is not an equal-total-training-budget comparison. Three seeds alone do not establish statistical significance.
 

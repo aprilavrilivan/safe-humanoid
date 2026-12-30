@@ -11,8 +11,8 @@ from matplotlib.patches import Ellipse, FancyArrowPatch, Rectangle
 
 
 ROOT = Path(__file__).resolve().parents[1]
-BASE_IMAGE = ROOT / "figs" / "assets" / "manipulation_tasks_base_v1.png"
-OUTPUT = ROOT / "figs" / "manipulation_task_overview.png"
+BASE_IMAGE = ROOT / "results" / "illustrations" / "assets" / "manipulation_tasks_base_v1.png"
+OUTPUT = ROOT / "results" / "illustrations" / "manipulation_task_overview.png"
 
 BLUE = "#2563EB"
 ORANGE = "#F59E0B"

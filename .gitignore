@@ -27,10 +27,9 @@ reports/generated/
 # and final figures; the raw run locations are indexed in results/README.md.
 /artifacts/remote_exports/
 /artifacts/subtitles/
-/artifacts/analysis/frequency_safe_diagnostics_20261104/
+/artifacts/analysis/
 /artifacts/manipulation_training_benchmark_20261119/
 /artifacts/manipulation_remote_20261119/gear_remote_001/
-/figs/frequency_safe_v1_final/EXPERIMENT_PROGRESS.md
 
 # Retargeted reference motions may be large or license-restricted.
 data/motions/

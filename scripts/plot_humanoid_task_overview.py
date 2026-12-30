@@ -11,8 +11,8 @@ from matplotlib.patches import FancyArrowPatch, FancyBboxPatch, Rectangle
 
 
 ROOT = Path(__file__).resolve().parents[1]
-BASE_IMAGE = ROOT / "figs" / "assets" / "humanoid_tasks_base_v1.png"
-OUTPUT = ROOT / "figs" / "humanoid_locomotion_task_overview.png"
+BASE_IMAGE = ROOT / "results" / "illustrations" / "assets" / "humanoid_tasks_base_v1.png"
+OUTPUT = ROOT / "results" / "illustrations" / "humanoid_locomotion_task_overview.png"
 
 BLUE = "#2563EB"
 ORANGE = "#F59E0B"

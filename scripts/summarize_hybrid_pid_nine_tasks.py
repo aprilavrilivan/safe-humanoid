@@ -119,7 +119,7 @@ def report(rows: list[dict], output: Path) -> None:
         "All 27 paired runs are complete. Locomotion runs selected with the earlier "
         "fall-only guard are excluded; only the revised tracking-aware selections "
         "are counted. See the [full report and figures]"
-        "(../../../figs/hybrid_pid_nine_tasks_final/README.md)."
+        "(../README.md)."
         if complete else
         "This report is incomplete until all 27 paired runs finish and their JSON "
         "files are copied locally. Locomotion runs selected with the earlier "

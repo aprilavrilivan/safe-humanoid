@@ -70,7 +70,7 @@ def collect_selected_models(host: str, port: int, local: Path) -> None:
 
 
 def summarize(local: Path) -> None:
-    output = PROJECT / "artifacts/analysis/hybrid_pid_nine_tasks_20261214"
+    output = PROJECT / "results/hybrid_pid_nine_tasks/analysis"
     command = [sys.executable, str(PROJECT / "scripts/summarize_hybrid_pid_nine_tasks.py")]
     for name in ROOTS:
         command += ["--root", str(local / name)]

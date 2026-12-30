@@ -15,7 +15,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / "artifacts/remote_exports/hybrid_pid_nine_tasks_20261214"
-OUTPUT = ROOT / "figs/hybrid_pid_nine_tasks_final"
+OUTPUT = ROOT / "results/hybrid_pid_nine_tasks"
 ROOTS = (
     DATA / "hybrid_pid_nine_tasks_v3",
     DATA / "hybrid_pid_nine_tasks_v3_loco_more",
@@ -475,7 +475,7 @@ def report(grouped: dict, output: Path) -> None:
         "- [Constraint-cost changes](paired_constraint_costs.png), [actuator-load changes](paired_actuator_load.png), and [manipulation physical HF changes](manipulation_physical_hf.png): paired percentage changes; negative is favorable, hatched bars indicate fewer than three validation-guard passes.",
         "- [Validation guard](validation_guard.png) and [selected checkpoint stage](selected_checkpoint_stage.png): robustness and early-selection diagnostics.",
         "- Per-task seven-metric dashboards: " + ", ".join(f"[{LABEL[task]}]({task}_metrics.png)" for task in TASKS) + ".",
-        "- Machine-readable [task aggregates](task_aggregate.csv); source paired seeds in [`artifacts/analysis/hybrid_pid_nine_tasks_20261214/paired_seeds.csv`](../../artifacts/analysis/hybrid_pid_nine_tasks_20261214/paired_seeds.csv).",
+        "- Machine-readable [task aggregates](task_aggregate.csv); source paired seeds in [analysis/paired_seeds.csv](analysis/paired_seeds.csv).",
         "", "All bars are three-seed means, whiskers are one sample SD, and white dots are individual seeds. Relative changes are computed per matched seed before aggregation. The nine dashboards show absolute metrics; compare absolute values only within the same task and robot.",
         "", "Regenerate from the repository root:", "",
         "```bash", ".venv-analysis/bin/python scripts/plot_hybrid_pid_results.py", "```", "",

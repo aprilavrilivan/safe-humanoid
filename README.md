@@ -363,7 +363,7 @@ python scripts/plot_safe_rl_results.py \
   --manifest configs/experiments/velocity_frequency_safe_matrix.yaml \
   --evaluation-root outputs/safe_matrix/time-safe-v1 \
                     outputs/safe_matrix/frequency-safe-v1 \
-  --output figs/frequency-safe-v1
+  --output results/locomotion_baselines/frequency_safe_v1_final
 ```
 
 Held-out evaluation now records `time_cost_trace.csv` with the exact same
@@ -545,7 +545,7 @@ PNG dashboards and a complete CSV table with:
 ```bash
 python scripts/plot_safe_rl_results.py \
   --evaluation-root outputs/safe_matrix/time-safe-v1 \
-  --output figs
+  --output results/locomotion_baselines/time_safe_v1_final
 ```
 
 The seven panels are termination rate, XY/yaw tracking error, torque RMS, mean

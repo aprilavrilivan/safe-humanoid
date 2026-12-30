@@ -13,7 +13,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 DEFAULT_RECHECK = ROOT / "artifacts/remote_exports/hybrid_pid_loco_hf_recheck"
-DEFAULT_OUTPUT = ROOT / "artifacts/analysis/hybrid_pid_nine_tasks_20261214/hf_behavior_recheck"
+DEFAULT_OUTPUT = ROOT / "results/hybrid_pid_nine_tasks/analysis/hf_behavior_recheck"
 BASELINE = ROOT / "outputs/safe_matrix/time-safe-v1"
 KEYS = (
     "mean_estimated_torque_high_25_100_power_nm2",

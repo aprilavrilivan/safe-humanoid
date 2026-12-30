@@ -29,7 +29,7 @@ PPO-Lag HF 的 Load 若沿用图中的“Torque RMS 指数与 Power 指数的均
 
 ## Open Drawer 逐 seed 配对变化：Hybrid PID
 
-来源：`artifacts/analysis/hybrid_pid_nine_tasks_20261214/paired_seeds.csv`。Hybrid 的 Clean 引用与上表的 Clean torque RMS / power 值一致。下表是相对各 seed Clean 的百分比变化；正值表示指标增加。
+来源：`results/hybrid_pid_nine_tasks/analysis/paired_seeds.csv`。Hybrid 的 Clean 引用与上表的 Clean torque RMS / power 值一致。下表是相对各 seed Clean 的百分比变化；正值表示指标增加。
 
 | Seed | Success Clean → Hybrid | Peak cost | Weighted HF cost | Torque RMS | Power | Physical Torque HF | Physical Speed HF |
 |---|---:|---:|---:|---:|---:|---:|---:|
@@ -43,8 +43,8 @@ PPO-Lag HF 的 Load 若沿用图中的“Torque RMS 指数与 Power 指数的均
 
 主要来源：
 
-- `figs/manipulation_hf_v2_final/README.md`
-- `figs/hybrid_pid_nine_tasks_final/README.md`
-- `figs/hybrid_pid_nine_tasks_final/task_aggregate.csv`
+- `results/manipulation_baselines/hf_v2_final/README.md`
+- `results/hybrid_pid_nine_tasks/README.md`
+- `results/hybrid_pid_nine_tasks/task_aggregate.csv`
 - `artifacts/remote_exports/manipulation-hf-matrix-v2-final-20261121/manipulation_hf_matrix_v2_20261120/results.csv`
-- `artifacts/analysis/hybrid_pid_nine_tasks_20261214/paired_seeds.csv`
+- `results/hybrid_pid_nine_tasks/analysis/paired_seeds.csv`

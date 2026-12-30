@@ -17,9 +17,10 @@ from pathlib import Path
 
 
 ROOT = Path(__file__).resolve().parents[1]
-LATEX_OUTPUT = ROOT / "paper" / "tables" / "experiment_results.tex"
-CSV_OUTPUT = ROOT / "paper" / "tables" / "experiment_results_composite_scores.csv"
-AUDIT_OUTPUT = ROOT / "paper" / "tables" / "experiment_results_data_audit.md"
+RESULTS_DIR = ROOT / "results" / "locomotion_baselines"
+LATEX_OUTPUT = RESULTS_DIR / "experiment_results.tex"
+CSV_OUTPUT = RESULTS_DIR / "experiment_results_composite_scores.csv"
+AUDIT_OUTPUT = RESULTS_DIR / "experiment_results_data_audit.md"
 
 TASKS = ("nominal", "aggressive", "abrupt", "push_recovery")
 TASK_LABELS = {

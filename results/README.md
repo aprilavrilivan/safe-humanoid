@@ -2,7 +2,7 @@
 
 This is the entry point for the retained comparison: Clean PPO, five baseline
 methods, and Hybrid PID PPO-Lagrangian. The five baselines are the methods in
-[`paper/tables/experiment_results.tex`](../paper/tables/experiment_results.tex).
+the [locomotion comparison table](locomotion_baselines/experiment_results.tex).
 They share implementation components; they are not seven unrelated PPO forks.
 
 | Method ID | Role | Implementation and configuration |
@@ -24,24 +24,28 @@ Peg Insertion, Gear Meshing, Nut Threading, Open Drawer, and Stack Cube.
 ## Studies
 
 [`studies.csv`](studies.csv) records each study's scope and local raw-data
-location. These raw exports, checkpoints, logs, and traces are deliberately
-ignored by Git. Their source paths and run metadata remain on the local disk;
-the versioned summaries and figures below are the portable review surface.
+location. These raw exports, checkpoints, logs, and traces remain in the
+ignored `artifacts/`, `logs/`, and `outputs/` directories. The versioned
+summaries, reports, and figures are grouped here by study.
 
 | Study | Versioned results | Reproduction source |
 | --- | --- | --- |
-| Four-task baseline comparison | [`experiment_results_composite_scores.csv`](../paper/tables/experiment_results_composite_scores.csv), [table](../paper/tables/experiment_results.tex), [data audit](../paper/tables/experiment_results_data_audit.md) | `scripts/build_experiment_results_table.py` reads the three local roots listed in the audit |
-| Nine-task Hybrid versus matched Clean | [paired-seed data](../artifacts/analysis/hybrid_pid_nine_tasks_20261214/paired_seeds.csv), [task aggregates](../figs/hybrid_pid_nine_tasks_final/task_aggregate.csv), [report and figures](../figs/hybrid_pid_nine_tasks_final/README.md) | `scripts/summarize_hybrid_pid_nine_tasks.py` and `scripts/plot_hybrid_pid_results.py` |
-| Manipulation HF and completion follow-ups | [HF report](../figs/manipulation_hf_v2_final/README.md), [completion report](../figs/manipulation_completion_v1_final/README.md) | Raw exports are indexed in `studies.csv` |
+| Four-task baseline comparison | [composite scores](locomotion_baselines/experiment_results_composite_scores.csv), [table](locomotion_baselines/experiment_results.tex), [data audit](locomotion_baselines/experiment_results_data_audit.md), [reward figures](locomotion_baselines/reward_ppo/README.md), [time constraint figures](locomotion_baselines/time_safe_v1_final/README.md), [frequency ablation figures](locomotion_baselines/frequency_safe_v1_final/README.md) | `scripts/build_experiment_results_table.py` reads the three local roots listed in the audit |
+| Nine-task Hybrid versus matched Clean | [paired-seed data](hybrid_pid_nine_tasks/analysis/paired_seeds.csv), [task aggregates](hybrid_pid_nine_tasks/task_aggregate.csv), [report and figures](hybrid_pid_nine_tasks/README.md) | `scripts/summarize_hybrid_pid_nine_tasks.py` and `scripts/plot_hybrid_pid_results.py` |
+| Manipulation HF and completion follow-ups | [HF report](manipulation_baselines/hf_v2_final/README.md), [completion report](manipulation_baselines/completion_v1_final/README.md) | Raw exports are indexed in `studies.csv` |
+
+Task overview illustrations and their source images are in
+[`illustrations/`](illustrations/). They explain the environments rather than
+reporting an experimental comparison.
 
 ## Interpretation and retention
 
 - The paper's baseline table has complete three-seed *locomotion* evaluations.
   Its manipulation cells were never filled, but the later
-  [manipulation completion study](../figs/manipulation_completion_v1_final/README.md)
+  [manipulation completion study](manipulation_baselines/completion_v1_final/README.md)
   separately compares Clean PPO and all five baselines on four tasks. The FD
   Reward locomotion evaluations are retained, but their local checkpoints are
-  missing; see the [audit](../paper/tables/experiment_results_data_audit.md).
+  missing; see the [audit](locomotion_baselines/experiment_results_data_audit.md).
 - Hybrid is a separate exploratory fine-tuning study: each matched Clean policy
   is trained first, then Hybrid receives additional updates. Do not treat it as
   an equal-total-training-budget seven-method comparison.

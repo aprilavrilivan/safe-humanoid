@@ -8,7 +8,7 @@ non-standard dependencies.
 Example:
     python scripts/plot_reward_ppo_results.py \
         --archive outputs/archives/reward-ppo-v1-20260922/data \
-        --output figs
+        --output results/locomotion_baselines/reward_ppo
 """
 
 from __future__ import annotations
@@ -96,7 +96,7 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument(
         "--output",
         type=Path,
-        default=Path("figs"),
+        default=Path("results/locomotion_baselines/reward_ppo"),
         help="Directory that receives PNG figures.",
     )
     parser.add_argument(
@@ -973,9 +973,9 @@ Important interpretation limits:
 Regenerate from the repository root with:
 
 ```bash
-python scripts/plot_reward_ppo_results.py \
-  --archive outputs/archives/reward-ppo-v1-20260922/data \
-  --output figs
+python scripts/plot_reward_ppo_results.py \\
+  --archive outputs/archives/reward-ppo-v1-20260922/data \\
+  --output results/locomotion_baselines/reward_ppo
 ```
 """
     (output_dir / "README.md").write_text(readme, encoding="utf-8")

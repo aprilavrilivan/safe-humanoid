@@ -14,7 +14,6 @@ all seven panels.
 
 ## Files
 
-- `EXPERIMENT_PROGRESS.md`: self-contained project, method, protocol, result, limitation, and next-step context for external analysis.
 - `*_safe_metrics.png`: one seven-metric dashboard per task.
 - `safe_matrix_summary.csv`: all 48 seed-level evaluation rows.
 - `safe_matrix_aggregate.csv`: task/method means, seed SD, and changes from clean PPO.
@@ -61,5 +60,5 @@ python scripts/plot_safe_rl_results.py \
     artifacts/remote_exports/time-safe-v1-final-20261009/outputs/safe_matrix/time-safe-v1 \
     artifacts/remote_exports/frequency-safe-v1-final-20261024/outputs/safe_matrix/frequency-safe-v1 \
   --manifest configs/experiments/velocity_frequency_safe_matrix.yaml \
-  --output figs/frequency_safe_v1_final
+  --output results/locomotion_baselines/frequency_safe_v1_final
 ```

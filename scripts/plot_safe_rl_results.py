@@ -63,7 +63,10 @@ def main() -> int:
         "--evaluation-root", type=Path, nargs="+", required=True,
         help="one or more roots; use old load baselines plus a new HF batch",
     )
-    parser.add_argument("--output", type=Path, default=ROOT / "figs")
+    parser.add_argument(
+        "--output", type=Path,
+        default=ROOT / "results" / "locomotion_baselines" / "time_safe_v1_final",
+    )
     parser.add_argument(
         "--manifest", type=Path,
         default=ROOT / "configs" / "experiments" / "velocity_safe_matrix.yaml",
