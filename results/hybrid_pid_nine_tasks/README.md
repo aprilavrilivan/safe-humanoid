@@ -91,6 +91,7 @@ Validation chose `model_0` in **11/27** runs. This is the checkpoint after the f
 
 ## 6. Figures and data
 
+- [Eight-task, seven-method comparison heatmap](eight_task_heatmap/HEATMAP_NOTES.md), with its source values, figure exports, and regeneration script. Open Drawer is excluded from this historical layout.
 - [Locomotion task performance](locomotion_performance.png) and [manipulation success](manipulation_success.png): absolute heldout means, seed SD, and seed dots.
 - [Constraint-cost changes](paired_constraint_costs.png), [actuator-load changes](paired_actuator_load.png), and [manipulation physical HF changes](manipulation_physical_hf.png): paired percentage changes; negative is favorable, hatched bars indicate fewer than three validation-guard passes.
 - [Validation guard](validation_guard.png) and [selected checkpoint stage](selected_checkpoint_stage.png): robustness and early-selection diagnostics.
